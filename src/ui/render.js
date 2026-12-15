@@ -3,7 +3,7 @@ import { S } from '../engine/state.js';
 import { CFG } from '../data/config.js';
 import { XS } from '../data/xinsi.js';
 import { OFF } from '../data/offices.js';
-import { nm, others, valid, noteTxt } from '../engine/helpers.js';
+import { others, valid, noteTxt, nmK, rdK } from '../engine/helpers.js';
 import { skillOK } from '../engine/actions.js';
 import { taskProg } from '../engine/game.js';
 import { $, esc } from './dom.js';
@@ -37,22 +37,88 @@ export function renderStatic() {
 export function render() {
   const G = S.G; if (!G) return;
   $('status').textContent = (G.over ? '本局结束' : '第 ' + G.round + ' / ' + CFG.maxRounds + ' 轮 · 目标 ' + CFG.target + ' 声望') + ' · ' + (G.mode === 'seal' ? '密封上疏' : '跟风递减');
-  if (G.ev) { $('evtTag').textContent = '第 ' + G.round + ' 轮朝局事件'; $('evtName').textContent = G.ev.k; $('optA').textContent = G.ev.A; $('optB').textContent = G.ev.B; }
+  renderTable();
+  renderMe();
+  $('hist').innerHTML = G.hist.slice().reverse().map(h => '<tr><td>' + h.r + '</td><td>' + esc(h.w) + '</td><td>' + esc(h.o) + '</td><td class="' + (h.sg > 0 ? 'up' : h.sg < 0 ? 'dn' : '') + '">' + (h.sg > 0 ? '受赏' : h.sg < 0 ? '受罚' : '无事') + '</td></tr>').join('');
+}
 
-  // 我的面板
-  const me = G.me;
+/* ---------- 桌面 ---------- */
+
+// 手机上点开查看的那个人
+let selId = null;
+export function selectSeat(id) { selId = selId === id ? null : id; render(); }
+
+// 记录每个人上一次的声望，变了就让卡片闪一下
+let flashGame = 0, prevF = {}, flashAt = {};
+const FLASH_MS = 1200;
+function flashClass(p) {
+  const G = S.G, now = Date.now();
+  if (flashGame !== G.id) { flashGame = G.id; prevF = {}; flashAt = {}; selId = null; }
+  if (prevF[p.id] !== undefined && prevF[p.id] !== p.f) flashAt[p.id] = { t: now, up: p.f > prevF[p.id] };
+  prevF[p.id] = p.f;
+  const fl = flashAt[p.id];
+  if (!fl || now - fl.t >= FLASH_MS) return { cls: '', style: '' };
+  // 重画时卡片是新建的，用负的延迟让动画接着上次的进度播，不会从头再闪
+  return { cls: fl.up ? ' fup' : ' fdn', style: ' style="animation-delay:-' + (now - fl.t) + 'ms"' };
+}
+
+// 一张人物卡。pos 是座位编号，0 是你自己，1 到 5 从你左手边顺时针数
+function seatHTML(p, pos, full) {
+  const G = S.G, me = G.me;
+  const known = G.over || (me && me.know.fac[p.id]);
+  const facCls = known ? (p.fac === '严党' ? ' yan' : ' qing') : '';
+  const fl = full ? { cls: '', style: '' } : flashClass(p);
+  const delta = p.f !== p.f0 ? '<span class="d ' + (p.f > p.f0 ? 'up' : 'dn') + '">本轮' + (p.f > p.f0 ? '+' : '') + (p.f - p.f0) + '</span>' : '';
+  const pills = [];
+  if (p.human) pills.push('<span class="pill">你</span>');
+  if (known && (G.over || p !== me)) pills.push('<span class="pill' + facCls + '">' + p.fac + '</span>');
+  pills.push('<span class="pill">' + (p.off ? esc(p.off) : '无官职') + '</span>');
+  if (p.human || G.over) pills.push('<span class="pill">财富 ' + p.w + '</span>');
+  const acts = (p.alog || []).slice(-3).map(x => '<span class="ch' + (x.r === G.round ? ' cur' : '') + '">' + x.r + ' ' + esc(x.t) + '</span>').join('') || '<span class="mute">还没行动</span>';
+  const cls = 'seat' + (full ? ' full' : ' pos' + pos) + (p === G.turn ? ' now' : '') + (p.human ? ' you' : '') + (!full && p.id === selId ? ' sel' : '') + fl.cls;
+  return '<div class="' + cls + '" data-id="' + p.id + '"' + fl.style + (full ? '' : ' title="' + esc(p.c.k + ' · ' + p.c.s + '：' + p.c.d) + '"') + '>'
+    + '<div class="seal' + facCls + (p.c.k.length > 2 ? ' n3' : '') + '">' + esc(p.c.k) + '</div>'
+    + '<div class="sk">' + esc(p.c.s) + ' · ' + p.c.t + '</div>'
+    + '<div class="sd">' + esc(p.c.d) + '</div>'
+    + '<div class="nums"><span>声望 <span class="f">' + p.f + '</span></span>' + delta + '</div>'
+    + '<div class="nums off">' + pills.join('') + '</div>'
+    + '<div class="a">' + acts + '</div>'
+    + '</div>';
+}
+
+function centerHTML() {
+  const G = S.G, me = G.me;
+  let xs;
+  if (G.over) xs = G.xs.map(k => '<span class="xopen">' + nmK(k) + '（' + rdK(k) + '）</span>').join('');
+  else {
+    const pk = me ? me.know.peek : [];
+    xs = '<span class="mute">心思牌</span>' + G.xs.map(k => pk.includes(k) ? '<span class="xopen">' + nmK(k) + '</span>' : '<span class="xcard" title="扣着的心思牌"></span>').join('');
+  }
+  const ev = G.ev;
+  const event = ev
+    ? '<div class="event"><div class="tag">第 ' + G.round + ' 轮朝局事件</div><h2>' + esc(ev.k) + '</h2><div class="opts"><div class="opt"><b>甲</b>' + esc(ev.A) + '</div><div class="opt"><b>乙</b>' + esc(ev.B) + '</div></div></div>'
+    : '<div class="event"><h2>准备中</h2></div>';
+  const pool = '<div class="pool"><span class="mute">官职池</span>' + (G.pool.length ? G.pool.map(o => '<span class="ch" title="' + esc(OFF[o]) + '">' + esc(o) + '</span>').join('') : '<span class="mute">空</span>') + '</div>';
+  return '<div id="center"><div class="emperor"><span><b>嘉靖</b>　第 ' + G.round + ' / ' + CFG.maxRounds + ' 轮</span><span>' + xs + '</span></div>' + event + pool + '</div>';
+}
+
+function renderTable() {
+  const G = S.G, n = G.ps.length;
+  const anchor = G.me || G.ps[0];
+  const seats = G.ps.map(p => seatHTML(p, (p.id - anchor.id + n) % n, false)).join('');
+  const sel = selId !== null && selId !== anchor.id ? G.ps[selId] : null;
+  $('table').innerHTML = centerHTML() + seats + '<div id="seatDetail">' + (sel ? seatHTML(sel, 0, true) : '') + '</div>';
+}
+
+/* ---------- 我的面板 ---------- */
+function renderMe() {
+  const G = S.G, me = G.me;
   if (me) {
-    $('meName').textContent = me.c.k;
-    $('meFac').innerHTML = '<span class="fac ' + (me.fac === '严党' ? 'yan' : 'qing') + '">' + me.fac + '</span>';
-    $('meSkill').textContent = '技能 ' + me.c.s + '（' + me.c.t + '）　' + me.c.d;
-    $('meOffice').textContent = me.off ? '官职 ' + me.off + '　' + OFF[me.off] : '官职 无';
-    $('meW').textContent = me.w; $('meF').textContent = me.f;
     const tm = G.ps.filter(q => q !== me && me.know.fac[q.id]).map(q => q.c.k + '是' + q.fac);
     $('meTask').innerHTML = '<b>' + me.fac + '任务 ' + esc(G.task[me.fac].k) + '</b>　' + esc(G.task[me.fac].d) + '<br><span class="mute">' + esc(taskProg(me.fac)) + '。对方不知道你们的任务。</span>';
     $('meTeam').textContent = tm.length ? '已知 ' + tm.join('，') : '你不知道谁和你同阵营';
   }
 
-  // 动作按钮
   const pd = G.pend;
   $('turnMsg').textContent = G.over ? '本局已结束。' : pd ? '轮到你了，选一个动作。' + (pd.canDbl ? '' : '（隐忍，可连做两个）') : (G.turn ? '等待 ' + G.turn.c.k + ' 行动……' : '');
   const btns = pd ? Object.keys(H).map(k => '<button ' + (k === '上疏' ? 'class="pri" ' : '') + 'data-a="' + k + '"' + (H[k].ok(pd.p) ? '' : ' disabled') + '>' + k + '</button>').join('')
@@ -79,21 +145,6 @@ export function render() {
   $('acts').innerHTML = btns;
   $('acts').querySelectorAll('button').forEach(b => b.onclick = () => clickAct(b.dataset.a));
   $('notes').innerHTML = G.notes.slice(-8).reverse().map(n => '<li>' + esc(noteTxt(n)) + '</li>').join('');
-
-  // 朝堂人物卡
-  $('plist').innerHTML = G.ps.map(p => {
-    const kf = G.over || (me && me.know.fac[p.id] && p !== me) ? ' · ' + p.fac : '';
-    const delta = p.f !== p.f0 ? '<span class="d ' + (p.f > p.f0 ? 'up' : 'dn') + '">本轮' + (p.f > p.f0 ? '+' : '') + (p.f - p.f0) + '</span>' : '';
-    const acts = (p.alog || []).slice(-6).map(x => '<span class="ch' + (x.r === G.round ? ' cur' : '') + '">' + x.r + ' ' + esc(x.t) + '</span>').join('') || '<span class="mute">还没行动</span>';
-    return '<div class="pc' + (p === G.turn ? ' now' : '') + (p.human ? ' you' : '') + '"><h4>' + esc(nm(p)) + '</h4>'
-      + '<div class="s">' + esc(p.c.s) + '：' + esc(p.c.d) + '</div>'
-      + '<div class="s">' + (p.off ? esc(p.off) : '无官职') + esc(kf) + '</div>'
-      + '<div>声望 <span class="f">' + p.f + '</span>' + delta + (G.over ? '　财富 ' + p.w : '') + '</div>'
-      + '<div class="a">' + acts + '</div></div>';
-  }).join('');
-
-  // 上疏记录
-  $('hist').innerHTML = G.hist.slice().reverse().map(h => '<tr><td>' + h.r + '</td><td>' + esc(h.w) + '</td><td>' + esc(h.o) + '</td><td class="' + (h.sg > 0 ? 'up' : h.sg < 0 ? 'dn' : '') + '">' + (h.sg > 0 ? '受赏' : h.sg < 0 ? '受罚' : '无事') + '</td></tr>').join('');
 }
 
 export function renderLog() {

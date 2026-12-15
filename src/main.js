@@ -3,7 +3,7 @@ import './ui/style.css';
 import { S, hooks } from './engine/state.js';
 import { newGame } from './engine/game.js';
 import { $, ask, toast, tip, resetTips } from './ui/dom.js';
-import { render, renderLog, renderStatic, record } from './ui/render.js';
+import { render, renderLog, renderStatic, record, selectSeat } from './ui/render.js';
 import { humanTurn } from './ui/human.js';
 
 Object.assign(hooks, {
@@ -17,7 +17,8 @@ Object.assign(hooks, {
   },
 });
 
-$('btnCopy').onclick = async () => {
+$('btnCopy').onclick = async e => {
+  e.preventDefault(); // 按钮在朝报标题里，不让它顺带折叠朝报
   const t = record();
   try {
     await navigator.clipboard.writeText(t);
@@ -37,5 +38,14 @@ $('btnSpeed').onclick = e => {
   S.speed = S.speed === 500 ? 150 : S.speed === 150 ? 900 : 500;
   e.target.textContent = '速度 ' + (S.speed === 150 ? '快' : S.speed === 900 ? '慢' : '正常');
 };
+
+// 手机上点别人的小卡，在下面展开看详情
+$('table').onclick = e => {
+  const s = e.target.closest('.seat[data-id]');
+  if (!s || s.classList.contains('full') || s.classList.contains('pos0')) return;
+  if (matchMedia('(max-width:699px)').matches) selectSeat(+s.dataset.id);
+};
+// 手机上朝报默认折叠
+if (matchMedia('(max-width:699px)').matches) $('logBox').open = false;
 
 newGame();
