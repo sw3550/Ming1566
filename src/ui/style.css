@@ -68,6 +68,7 @@ main.wrap{display:grid;gap:18px;padding-block:18px;grid-template-columns:minmax(
 .seat .f{font-size:20px;font-weight:600}
 .pill{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12px}
 .pill.yan{background:var(--red);border-color:var(--red);color:#fff}.pill.qing{background:var(--jade);border-color:var(--jade);color:#fff}
+.pill.decl{border-style:dashed}
 .seat .a{font-size:12px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
 .ch{border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--card)}
 .ch.cur{border-color:var(--jade);color:var(--jade);font-weight:600}
@@ -101,6 +102,7 @@ main.wrap{display:grid;gap:18px;padding-block:18px;grid-template-columns:minmax(
 #meTask{font-size:15px}
 #meTeam{margin-top:4px}
 #acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#acts button.free{border-style:dashed}
 #turnMsg{margin-top:10px;font-weight:600;color:var(--red)}
 #notes{margin:8px 0 0;padding-left:20px;font-size:14px}
 #hint{margin-top:10px;border-left:4px solid var(--gold);padding:6px 10px;background:var(--bg);font-size:14px;display:none}

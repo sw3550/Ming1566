@@ -50,7 +50,8 @@ export async function aiTurn(p, canDbl) {
     const t = G.ps[c.t]; if (t.hit) continue;
     const tr = p.know.truth[t.id]; if (tr && tr.s > t.stamp && !tr.v) continue;
     const k = p.know.fac[t.id]; if (k === p.fac) continue;
-    let s = 4.5 + (p.sus[t.id] || 0) * 2 + trust(p, c.by) * 1.5 + (T.o && t.off === T.o ? 2 : 0);
+    if (!k && (p.sus[t.id] || 0) <= -.3) continue; // 信任的人不弹劾
+    let s = 4.5 + (p.sus[t.id] || 0) * 3 + trust(p, c.by) * 1.5 + (T.o && t.off === T.o ? 2 : 0);
     if (c.by === p.id && tr && tr.v) s += 3;
     if (k && k !== p.fac) s += 2;
     add(s, () => impeach(p, t));
@@ -79,7 +80,8 @@ export async function aiTurn(p, canDbl) {
     if (k === '张居正' && canDbl) add(1.2, () => skill(p));
     if (k === '严嵩' && G.round >= 2) add(4, () => skill(p));
     if (k === '芸娘' && G.round >= 2) { const t = others(p).filter(q => !p.know.fac[q.id]).sort((a, b) => Math.abs(p.sus[b.id] || 0) - Math.abs(p.sus[a.id] || 0))[0]; if (t) add(3.5, () => skill(p, t)); }
-    if (k === '吕芳') { const t = Math.random() < .5 ? p : others(p).sort((a, b) => (p.sus[a.id] || 0) - (p.sus[b.id] || 0))[0]; add(1.3, () => skill(p, t)); }
+    // 庇护只给信任的人，没有信任的人就保自己
+    if (k === '吕芳') { const b = others(p).sort((a, c) => (p.sus[a.id] || 0) - (p.sus[c.id] || 0))[0]; const t = b && (p.sus[b.id] || 0) < -.2 ? b : p; add(1.3, () => skill(p, t)); }
     if (k === '李玉湖') { const t = G.ps.filter(q => !q.off && q.lostImp).sort((a, b) => (a === p ? -1 : 0) || (p.sus[a.id] || 0) - (p.sus[b.id] || 0))[0]; if (t) add(3, () => skill(p, [t, G.pool[0]])); }
   }
 

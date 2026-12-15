@@ -3,6 +3,7 @@ import { S, hooks, sleep } from './state.js';
 import { CFG } from '../data/config.js';
 import { nm, isC, byC, others, log, big, stat, valid, note, act, amend, askP, nmK, rdK } from './helpers.js';
 import { aiClaim } from '../ai/ai.js';
+import { relate } from './declare.js';
 
 // 第一次遇到某个动作时的新手提示
 export const tipAudit = () => hooks.tip('audit', '查账', '查账是私下看一个人上次行动以来有没有收孝敬。查的人看完要公开说结果，但他可以说谎。收孝敬来钱快，但在收钱的人下一次行动前都可能被查出来。');
@@ -71,6 +72,7 @@ export async function impeach(att, t) {
   await tipImpeach();
   act(att, '弹劾' + t.c.k); log(nm(att) + ' 弹劾 ' + nm(t));
   if (!t.human) t.sus[att.id] = (t.sus[att.id] || 0) + .5;
+  relate(att, t, -CFG.hitW);
   await sleep(S.speed);
 
   // 押错，算诬告
@@ -83,7 +85,7 @@ export async function impeach(att, t) {
 
   t.bribed = false; t.hit = true;
   // 吕芳庇护
-  if (t.prot) { stat('庇护'); amend(att, '弹劾' + t.c.k + ' 被保'); big('吕芳暗中周全，' + nm(t) + ' 免于处罚'); return; }
+  if (t.prot) { stat('庇护'); relate(byC('吕芳'), t, CFG.sideW); amend(att, '弹劾' + t.c.k + ' 被保'); big('吕芳暗中周全，' + nm(t) + ' 免于处罚'); return; }
 
   // 弹劾有功、查账举发有功、徐阶借刀
   att.f += CFG.impGain; log(nm(att) + ' 弹劾有功，声望 +' + CFG.impGain);
@@ -98,8 +100,8 @@ export async function impeach(att, t) {
     const pen = penOf(att, qi), half = Math.ceil(pen / 2);
     let yes;
     if (qi.human) yes = await hooks.ask('肝胆', nm(t) + ' 被弹劾成功。要替他挡下吗？你会 −' + half + ' 声望，再 +1 声望。', [{ l: '替他挡下', v: true }, { l: '不管', v: false }]);
-    else { const k = qi.know.fac[t.id]; yes = k ? k === qi.fac : ((qi.sus[t.id] || 0) < -.2 || Math.random() < .12); }
-    if (yes) { stat('肝胆'); amend(att, '弹劾' + t.c.k + ' 被挡'); qi.f += 1 - half; big(nm(qi) + ' 挺身而出，替 ' + nm(t) + ' 挡下弹劾'); log('齐大柱声望 −' + half + ' +1'); return; }
+    else { const k = qi.know.fac[t.id]; yes = k ? k === qi.fac : (qi.sus[t.id] || 0) < -.2; }
+    if (yes) { stat('肝胆'); relate(qi, t, CFG.sideW); amend(att, '弹劾' + t.c.k + ' 被挡'); qi.f += 1 - half; big(nm(qi) + ' 挺身而出，替 ' + nm(t) + ' 挡下弹劾'); log('齐大柱声望 −' + half + ' +1'); return; }
   }
 
   let pen = penOf(att, t);
@@ -109,7 +111,7 @@ export async function impeach(att, t) {
     let to;
     if (t.human) to = await askP('推诿', '把 ' + sh + ' 点声望惩罚转给谁？', others(t));
     else to = others(t).sort((a, b) => (t.sus[b.id] || 0) - (t.sus[a.id] || 0))[0];
-    if (to) { stat('推诿'); to.f -= sh; pen -= sh; log(nm(t) + ' 推诿，' + nm(to) + ' 声望 −' + sh, 'g'); }
+    if (to) { stat('推诿'); relate(t, to, -CFG.hitW); to.f -= sh; pen -= sh; log(nm(t) + ' 推诿，' + nm(to) + ' 声望 −' + sh, 'g'); }
   }
 
   amend(att, '弹劾' + t.c.k + ' 成功'); t.f -= pen;
@@ -168,7 +170,7 @@ export async function skill(p, arg) {
   if (k === '严嵩') { p.used.sk = true; const x = G.xs.find(x => !p.know.peek.includes(x)); p.know.peek.push(x); log(nm(p) + ' 在揣摩圣意'); note(p, '揣摩得知嘉靖心思之一是 ' + nmK(x) + '（' + rdK(x) + '）'); }
   if (k === '吕芳') { arg.prot = true; log(nm(p) + ' 进宫面圣'); note(p, '你暗中保了 ' + arg.c.k); }
   if (k === '芸娘') { p.used.sk = true; p.know.fac[arg.id] = arg.fac; log(nm(p) + ' 与 ' + nm(arg) + ' 夜谈'); note(p, arg.c.k + ' 是' + arg.fac); }
-  if (k === '李玉湖') { const [t, o] = arg; G.pool.splice(G.pool.indexOf(o), 1); t.off = o; t.lostImp = false; log(nm(p) + ' 营救，' + nm(t) + ' 官复 ' + o); }
+  if (k === '李玉湖') { const [t, o] = arg; G.pool.splice(G.pool.indexOf(o), 1); t.off = o; t.lostImp = false; log(nm(p) + ' 营救，' + nm(t) + ' 官复 ' + o); relate(p, t, CFG.sideW); }
 }
 
 // 现在能不能用主动技能

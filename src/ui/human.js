@@ -8,6 +8,7 @@ import {
   income, memorial, audit, impeach, donate, buy, buyCost, mizou, skill, skillOK,
   salaryAmt, bribeAmt, donCost, donFame, tipAudit, tipImpeach, tipMizou,
 } from '../engine/actions.js';
+import { changeDecl, otherFac } from '../engine/declare.js';
 import { ask, tip } from './dom.js';
 
 // 对某人掌握的线索，弹劾时显示
@@ -89,6 +90,18 @@ export const H = {
       return true;
     },
   },
+  // 改口不占动作，改完还可以接着选动作
+  改口: {
+    free: true,
+    ok: p => !!p.decl,
+    run: async p => {
+      const o = otherFac(p.decl);
+      const v = await ask('改口', '你现在宣称自己是' + p.decl + '，真实阵营是' + p.fac + '。改口免费，不占这回合的动作，但所有人都会在朝报里看到。', [
+        { l: '改口宣称' + o + (o === p.fac ? '（真话）' : '（说谎）'), v: o },
+      ], 1);
+      if (!v) return false; changeDecl(p, v); return true;
+    },
+  },
   密奏: {
     ok: p => !p.used.mz,
     run: async p => {
@@ -128,5 +141,6 @@ export async function clickAct(name) {
   G.busy = true;
   const done = name === '技能' ? await humanSkill(pd.p, pd.canDbl) : await H[name].run(pd.p);
   G.busy = false;
+  if (H[name] && H[name].free) { hooks.render(); return; } // 不占动作，回合继续
   if (done && G.pend === pd) { G.pend = null; hooks.render(); pd.res(); } else hooks.render();
 }

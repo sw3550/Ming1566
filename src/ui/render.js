@@ -20,6 +20,7 @@ export function renderStatic() {
     '每轮翻一张朝局事件。每人每回合只做一个动作。',
     '<b>收钱</b> 俸禄 ' + CFG.salary + ' 财富，孝敬 ' + CFG.bribe + ' 财富。别人只看到你收了钱。孝敬的痕迹保留到你下一次行动之前。',
     '<b>上疏</b> 先押 ' + CFG.stake + ' 声望，选甲或乙。轮末按嘉靖的两张心思算，每张顺着 +' + CFG.memo + '，逆着 −' + CFG.memo + '。合计受赏收回押注，受罚押注没收，无事收回押注。<br>' + mode,
+    '<b>宣称</b> 开局每人公开宣称自己是严党还是清流，可以说谎，说谎没有惩罚。轮到你时可以随时改口，免费，不占动作，但会写进朝报。',
     '<b>查账</b> 私下看一个人上次行动以来有没有收孝敬，再公开说结果，可以说谎。你说他收了，之后他被弹劾成功，你 +' + CFG.claimGain + ' 声望。',
     '<b>弹劾</b> 对方上次行动以来收了孝敬就成功，对方 −' + CFG.impPen + ' 声望并丢官职，你 +' + CFG.impGain + ' 声望。押错算诬告，你 −' + CFG.falsePen + ' 声望。',
     '<b>捐输</b> ' + CFG.donCost + ' 财富换 ' + CFG.donFame + ' 声望，或 ' + CFG.buyCost + ' 财富从池子买官职（旧官职交回）。',
@@ -72,6 +73,7 @@ function seatHTML(p, pos, full) {
   const pills = [];
   if (p.human) pills.push('<span class="pill">你</span>');
   if (known && (G.over || p !== me)) pills.push('<span class="pill' + facCls + '">' + p.fac + '</span>');
+  if (p.decl) pills.push('<span class="pill decl" title="公开宣称的阵营，可能是假的">称' + p.decl + (p.dchg ? '·改口' + p.dchg + '次' : '') + '</span>');
   pills.push('<span class="pill">' + (p.off ? esc(p.off) : '无官职') + '</span>');
   if (p.human || G.over) pills.push('<span class="pill">财富 ' + p.w + '</span>');
   const acts = (p.alog || []).slice(-3).map(x => '<span class="ch' + (x.r === G.round ? ' cur' : '') + '">' + x.r + ' ' + esc(x.t) + '</span>').join('') || '<span class="mute">还没行动</span>';
@@ -116,12 +118,12 @@ function renderMe() {
   if (me) {
     const tm = G.ps.filter(q => q !== me && me.know.fac[q.id]).map(q => q.c.k + '是' + q.fac);
     $('meTask').innerHTML = '<b>' + me.fac + '任务 ' + esc(G.task[me.fac].k) + '</b>　' + esc(G.task[me.fac].d) + '<br><span class="mute">' + esc(taskProg(me.fac)) + '。对方不知道你们的任务。</span>';
-    $('meTeam').textContent = tm.length ? '已知 ' + tm.join('，') : '你不知道谁和你同阵营';
+    $('meTeam').textContent = (me.decl ? '你宣称' + me.decl + (me.decl === me.fac ? '（真话）' : '（说谎）') + '。' : '') + (tm.length ? '已知 ' + tm.join('，') : '你不知道谁和你同阵营');
   }
 
   const pd = G.pend;
   $('turnMsg').textContent = G.over ? '本局已结束。' : pd ? '轮到你了，选一个动作。' + (pd.canDbl ? '' : '（隐忍，可连做两个）') : (G.turn ? '等待 ' + G.turn.c.k + ' 行动……' : '');
-  const btns = pd ? Object.keys(H).map(k => '<button ' + (k === '上疏' ? 'class="pri" ' : '') + 'data-a="' + k + '"' + (H[k].ok(pd.p) ? '' : ' disabled') + '>' + k + '</button>').join('')
+  const btns = pd ? Object.keys(H).map(k => '<button ' + (k === '上疏' ? 'class="pri" ' : H[k].free ? 'class="free" title="不占动作" ' : '') + 'data-a="' + k + '"' + (H[k].ok(pd.p) ? '' : ' disabled') + '>' + k + '</button>').join('')
     + (pd.p.c.t === '主动' ? '<button data-a="技能"' + (skillOK(pd.p) ? '' : ' disabled') + '>' + pd.p.c.s + '</button>' : '') : '';
 
   // 眼下要紧的事
@@ -157,9 +159,9 @@ export function record() {
   L.push('大明王朝1566 原型 本局记录');
   L.push('上疏规则 ' + (G.mode === 'seal' ? '密封上疏' : '跟风递减'));
   L.push(G.over ? '状态 已结束' : '状态 进行中，第 ' + G.round + ' 轮');
-  if (me) L.push('我 ' + me.c.k + '，' + me.fac + '，官职 ' + (me.off || '无') + '，财富 ' + me.w + '，声望 ' + me.f);
+  if (me) L.push('我 ' + me.c.k + '，' + me.fac + '，宣称 ' + (me.decl || '未宣称') + '，官职 ' + (me.off || '无') + '，财富 ' + me.w + '，声望 ' + me.f);
   if (me) L.push('我方任务 ' + G.task[me.fac].k + '，' + G.task[me.fac].d + '，' + (G.tk[me.fac].done ? '已完成' : '未完成'));
-  L.push('座位 ' + G.ps.map(p => p.c.k + '（声望' + p.f + (G.over ? '，' + p.fac + '，财富' + p.w : '') + '）').join('，'));
+  L.push('座位 ' + G.ps.map(p => p.c.k + '（' + (p.decl ? '宣称' + p.decl + '，' : '') + '声望' + p.f + (G.over ? '，' + p.fac + '，财富' + p.w : '') + '）').join('，'));
   L.push(''); L.push('【技能触发次数】'); G.ps.forEach(p => L.push(p.c.k + ' ' + p.c.s + ' ' + (G.stats[p.c.s] || 0) + ' 次'));
   if (G.notes.length) { L.push(''); L.push('【我的私人笔记】'); G.notes.forEach(n => L.push(noteTxt(n))); }
   L.push(''); L.push('【朝报】'); G.log.slice().reverse().forEach(l => L.push(l.t));

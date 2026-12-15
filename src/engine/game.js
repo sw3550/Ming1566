@@ -9,6 +9,7 @@ import { TASKS } from '../data/tasks.js';
 import { nm, isC, others, log, big, stat, note, askP, nmK, rdK } from './helpers.js';
 import { base, stance } from './infer.js';
 import { aiTurn } from '../ai/ai.js';
+import { aiDecl, declareAll, relate } from './declare.js';
 
 export const FACS = ['严党', '清流'];
 
@@ -38,7 +39,7 @@ export function newGame() {
     id: i, c, fac: facs[i], human: i === hi, w: CFG.startW, f: CFG.startF, off: null, lostImp: false,
     bribed: false, bribeR: 0, stamp: 0, earned: false, memo: null, prot: false, dbl: false, used: {},
     hit: false, f0: CFG.startF, forget: new Set(), checked: new Map(),
-    know: { peek: [], fac: {}, truth: {} }, sus: {}, act: '',
+    know: { peek: [], fac: {}, truth: {} }, sus: {}, dadj: {}, decl: null, dchg: 0, act: '',
   }));
   G.me = G.ps.find(p => p.human) || null;
   G.ps.forEach(p => { p.know.fac[p.id] = p.fac; });
@@ -53,7 +54,10 @@ async function run(id) {
     G.round++; G.ev = G.deck[G.round - 1];
     G.ps.forEach(p => { p.memo = null; p.prot = false; p.f0 = p.f; p.act = ''; if (p.off === '户部尚书') p.w += 1; });
     log('第 ' + G.round + ' 轮　' + G.ev.k, 'r'); hooks.render();
-    if (G.round === 1 && G.me) await openingTips();
+    if (G.round === 1) {
+      if (G.me) await openingTips();
+      await openingDecl();
+    }
 
     // 每轮从不同的人开始
     const st = (G.round - 1) % CFG.n, order = G.ps.slice(st).concat(G.ps.slice(0, st));
@@ -79,8 +83,23 @@ async function run(id) {
 async function openingTips() {
   const G = S.G, me = G.me, T = G.task[me.fac];
   await hooks.tip('start', '开局', '你扮演' + me.c.k + '，属于' + me.fac + '。六人中三人是严党，三人是清流，你不知道别人属于哪一方。两个阵营的声望加在一起比，先到 ' + CFG.target + ' 的一方获胜，最多打 ' + CFG.maxRounds + ' 轮。' + (me.c.t === '触发' ? '你的技能' + me.c.s + '会在条件满足时自动生效。' + me.c.d + '。' : ''));
+  await hooks.tip('decl', '宣称阵营', '开局每人都要公开宣称自己的阵营，可以说谎，说谎没有惩罚。电脑大约每三人里有一人说谎。把大家的宣称和他们之后护谁、打谁对照着看，慢慢就能分出谁是哪一方。');
   await hooks.tip('task', '阵营任务', '你们阵营有一个秘密任务，' + T.k + '。' + T.d + '。完成后阵营加 ' + CFG.taskGain + ' 分。只有本阵营知道任务内容，任务进度显示在你的面板上。');
   await hooks.tip('xinsi', '嘉靖的心思', '嘉靖这局心里有两张心思牌，没人知道是哪两张。每轮会翻开一个朝局事件。上疏时选甲或乙，顺着他的心思受赏，逆着受罚。上疏要先押 1 声望，主张到轮末才揭晓。');
+}
+
+// 开局宣称：电脑按概率说谎，真人自己选
+async function openingDecl() {
+  const G = S.G;
+  G.ps.forEach(p => { if (!p.human) p.decl = aiDecl(p); });
+  if (G.me) {
+    const me = G.me, o = me.fac === '严党' ? '清流' : '严党';
+    G.me.decl = await hooks.ask('宣称阵营', '开局每个人都要公开说自己是哪一方。你可以说真话，也可以说谎。之后轮到你时可以随时免费改口，改口会写进朝报。', [
+      { l: '宣称' + me.fac + '（真话）', v: me.fac },
+      { l: '宣称' + o + '（说谎）', v: o },
+    ]);
+  }
+  declareAll(); hooks.render();
 }
 
 /* ---------- 轮末结算 ---------- */
@@ -113,7 +132,7 @@ async function settle() {
         let t;
         if (p.human) t = await askP('裕邸旧臣', '让谁也加 1 声望？', others(p));
         else t = others(p).sort((a, c) => (p.sus[a.id] || 0) - (p.sus[c.id] || 0))[0];
-        if (t) { t.f += 1; log(nm(p) + ' 提携 ' + nm(t) + '，声望 +1'); }
+        if (t) { t.f += 1; log(nm(p) + ' 提携 ' + nm(t) + '，声望 +1'); relate(p, t, CFG.sideW); }
       }
     } else if (b < 0) {
       if (isC(p, '胡宗宪')) stat('周旋');
@@ -199,6 +218,17 @@ export function totals() {
 }
 
 /* ---------- 结束 ---------- */
+// 测试用：结束时电脑对别人阵营的判断，有多少是对的（只算有倾向、又没有直接看过阵营的）
+function readRate() {
+  const G = S.G; let ok = 0, n = 0;
+  G.ps.forEach(q => { if (q.human) return; G.ps.forEach(t => {
+    if (t === q || q.know.fac[t.id]) return;
+    const s = q.sus[t.id] || 0; if (!s) return;
+    n++; if ((s < 0) === (t.fac === q.fac)) ok++;
+  }); });
+  return { ok, n };
+}
+
 function end(t) {
   const G = S.G;
   G.over = true; G.pend = null; G.turn = null;
@@ -206,12 +236,13 @@ function end(t) {
   log('游戏结束。严党 ' + t.严党 + '，清流 ' + t.清流 + '。' + (w ? w + '胜。' : '平局。'), 'r');
   const xsT = G.xs.map(k => nmK(k) + '（' + rdK(k) + '）').join('、');
   log('嘉靖这局的心思是 ' + xsT + '。', 'g');
-  log('阵营：' + G.ps.map(p => p.c.k + p.fac).join('，'));
+  log('阵营：' + G.ps.map(p => p.c.k + p.fac + (p.decl && p.decl !== p.fac ? '（宣称' + p.decl + '）' : '')).join('，'));
   log('任务：' + FACS.map(f => f + ' ' + G.task[f].k + '（' + G.task[f].d + '）' + (G.tk[f].done ? '完成' : '未完成')).join('；'));
   G.result = {
     t, w, xsT, rounds: G.round, evid: G.evid.length,
     p0: G.ps[0].f, avg: G.ps.slice(1).reduce((a, p) => a + p.f, 0) / (G.ps.length - 1),
     stats: { ...G.stats }, tasks: { 严党: G.tk.严党.done, 清流: G.tk.清流.done },
+    liars: G.ps.filter(p => p.decl0 !== p.fac).length, read: readRate(),
   };
   hooks.render();
   hooks.gameOver(G.result);

@@ -13,7 +13,7 @@ S.mode = process.argv[3] || 'seal';
 const problems = [];
 const check = (cond, msg) => { if (!cond) problems.push(msg); };
 
-let wins = { 严党: 0, 清流: 0, 平局: 0 }, rounds = 0, evid = 0, tasks = 0, mzRight = 0;
+let wins = { 严党: 0, 清流: 0, 平局: 0 }, rounds = 0, evid = 0, tasks = 0, mzRight = 0, liars = 0, readOk = 0, readN = 0;
 const skills = {};
 
 for (let g = 0; g < N; g++) {
@@ -26,9 +26,11 @@ for (let g = 0; g < N; g++) {
   check(G.ps.filter(p => p.off).length + G.pool.length === 8, `第 ${g + 1} 局官职总数不是 8`);
   check(new Set(G.ps.filter(p => p.off).map(p => p.off)).size === G.ps.filter(p => p.off).length, `第 ${g + 1} 局有两人握着同一个官职`);
   check(G.ps.every(p => Number.isFinite(p.f)), `第 ${g + 1} 局声望出现非数字`);
+  check(G.ps.every(p => p.decl === '严党' || p.decl === '清流'), `第 ${g + 1} 局有人没有宣称阵营`);
 
   wins[r.w || '平局']++;
   rounds += r.rounds; evid += r.evid; mzRight += G.mzOk;
+  liars += r.liars; readOk += r.read.ok; readN += r.read.n;
   tasks += (r.tasks.严党 ? 1 : 0) + (r.tasks.清流 ? 1 : 0);
   for (const [k, v] of Object.entries(r.stats)) skills[k] = (skills[k] || 0) + v;
 }
@@ -37,6 +39,7 @@ const pct = x => (100 * x / N).toFixed(0) + '%';
 console.log(`模拟 ${N} 局（${S.mode === 'seal' ? '密封上疏' : '跟风递减'}）`);
 console.log(`严党胜 ${pct(wins.严党)}，清流胜 ${pct(wins.清流)}，平局 ${pct(wins.平局)}`);
 console.log(`平均 ${(rounds / N).toFixed(1)} 轮结束，每局上疏 ${(evid / N).toFixed(1)} 次，密奏猜中 ${(mzRight / N).toFixed(1)} 次，阵营任务完成 ${(tasks / N).toFixed(2)} 个`);
+console.log(`每局开局说谎 ${(liars / N).toFixed(1)} 人；结束时电脑对别人阵营有倾向的判断里，看对 ${(100 * readOk / Math.max(1, readN)).toFixed(0)}%（共 ${(readN / N).toFixed(1)} 个判断）`);
 console.log('每局技能平均触发：' + Object.entries(skills).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${(v / N).toFixed(2)}`).join('，'));
 
 if (problems.length) {
