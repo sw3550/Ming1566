@@ -1,15 +1,15 @@
 {
   "name": "大明王朝 1566 · 美术图录",
-  "revision": 2,
+  "revision": 3,
   "sourceCommit": "937f21e2eb97f2b73d3448d933c5291f8a1d757f",
   "pathBase": "repository root",
   "generator": "OpenAI built-in image_gen",
-  "scope": "原画与静态样张，尚未接入游戏。preferred 为推荐文件，original 为保留的首版，alternates 为其余对照稿。visual 描述推荐图。targetSize 和 aspect 是设计目标，widthCSS 是建议展示宽度。实际图片尺寸请读每个文件的 width 和 height。图片由 PNG 原图转为 WebP（质量 90，尺寸不变），PNG 原图不入库。prompts 按制作顺序排列，修图沿用上一轮输出。",
+  "scope": "游戏美术图录。preferred 为推荐文件，original 为保留的首版，alternates 为其余对照稿。visual 描述推荐图。targetSize 和 aspect 是设计目标，widthCSS 是建议展示宽度。实际图片尺寸见各文件的 width 和 height。图录保留原尺寸 WebP（质量 90），PNG 原图不入库。prompts 按制作顺序排列，修图沿用上一轮输出。",
   "count": 81,
-  "fileCount": 108,
-  "changedItems": 26,
-  "totalBytes": 27235198,
-  "preferredBytes": 22306304,
+  "fileCount": 119,
+  "changedItems": 34,
+  "totalBytes": 30428832,
+  "preferredBytes": 22263570,
   "items": [
     {
       "id": "P01",
@@ -81,6 +81,23 @@
       "usage": "左上柔光，胸像留住冠帽。座位缩图优先看清眼神，人名始终保留。服色与本局阵营、官职无关。",
       "widthCSS": 60,
       "preferred": {
+        "path": "assets/visual/portraits/zhang-juzheng-v2.webp",
+        "width": 1122,
+        "height": 1402,
+        "alpha": false,
+        "bytes": 299718,
+        "sha256": "8be39d91db558deadd050677fd7942f5ddfc7e5f6ec08b1ad9a3d32f658d379a",
+        "reference": "assets/visual/portraits/zhang-juzheng.webp",
+        "prompts": [
+          "Edit the supplied original painted game portrait (image 1, edit target and style reference) for a matching set of character cards, Ming China around 1566. Retain the precise naturalistic fine ink and mineral color painting, matte aged-silk texture, softly mottled warm umber paper background, soft window light from upper left, and believable Chinese features. One full-bleed portrait, vertical 4:5, centered, clear silhouette at thumbnail size. Leave breathing room above the entire headdress, shoulders to both edges. No lettering, stamps, UI, borders, watermark, modern items, Qing styling, fantasy or actor likeness. Refine 张居正 into a strikingly handsome, charismatic Chinese statesman of about forty. Keep the original three-quarter turn to the right, black gauze Ming official cap with both horizontal wings fully in frame, dark ink-blue round collar and ivory lining. Keep his important full long dark beard, more abundant and beautifully groomed with a clean tapered outline and elegant dark moustache. Give him a strong sculpted jawline, straight nose, elegant dark brows, clear intelligent almond eyes with fine catchlights, smooth but naturally textured warm complexion, subtle confident expression and balanced cheekbones. An imposing, attractive, mature and scholarly man. Neatly tailored subtly damasked indigo robe. No cosmetics, modern hair, grey beard, plastic retouching or teenage appearance. Chest-up with headroom, eyes near 39% height."
+        ]
+      },
+      "purpose": "凭人物辨认座位与技能",
+      "visual": "眉目清朗，侧首凝视。浓密长髯梳理齐整，乌纱与靛青圆领相衬。",
+      "targetSize": "1024×1280",
+      "aspect": "4:5",
+      "reuse": false,
+      "original": {
         "path": "assets/visual/portraits/zhang-juzheng.webp",
         "width": 1122,
         "height": 1402,
@@ -92,11 +109,7 @@
           "Use attached style board as visual direction only. Make ONE standalone game asset, no collage, no frame, no UI. Vertical 4:5 full bleed single original Chinese character portrait of 张居正, exactly the rich naturalistic fine painted skin and aged silk texture of top row. Entire hat with breathing room, no specific badges, no dragons. New distinct face unlike examples. Ming China, Jiajing era circa 1566. Restrained historical board-game illustration, mineral pigments and fine ink, matte surface, muted earth and indigo. 4:5. Eye-level chest bust, eyes at 39%, warm grey paper ground, soft upper-left window, restrained expression, distinct jaw and collar, small-scale value grouping. Fine arched brows, long groomed black beard, three-quarter right, lowered eyelids, ink-blue round collar, black winged cap. No letters, numerals, writing, labels, watermark, modern objects, Qing dress, fantasy, anime or dramatic effects."
         ]
       },
-      "purpose": "凭人物辨认座位与技能",
-      "visual": "乌髯收束，侧首垂眼。深靛衣领配偏斜肩线，姿态有所保留。",
-      "targetSize": "1024×1280",
-      "aspect": "4:5",
-      "reuse": false
+      "reason": "保留长髯和官帽，提亮眼神，眉峰和下颏更利落。"
     },
     {
       "id": "P04",
@@ -197,15 +210,15 @@
       "usage": "左上柔光，胸像留住冠帽。座位缩图优先看清眼神，人名始终保留。服色与本局阵营、官职无关。",
       "widthCSS": 60,
       "preferred": {
-        "path": "assets/visual/portraits/hu-zongxian-v2.webp",
+        "path": "assets/visual/portraits/hu-zongxian-v3.webp",
         "width": 1122,
         "height": 1402,
         "alpha": false,
-        "bytes": 334242,
-        "sha256": "7338d74efe1211193e15970a9bb28a63cb24cb4e1a143c3b57006047b9bf1d06",
-        "reference": "assets/visual/portraits/hu-zongxian.webp",
+        "bytes": 335952,
+        "sha256": "4177440a5b233cdbb18db2cc0e9ef10e3f50bd3fd8f2e9ffcb3e12abc19798ab",
+        "reference": "assets/visual/portraits/hu-zongxian-v2.webp",
         "prompts": [
-          "Use case: identity-preserve. The attached image is the edit target. Same Chinese character in the same Ming historical board-game series in 1566. Keep recognizable identity, age, expression family, face proportions, and the original matte ink and mineral pigment rendering, neutral warm brown textured background and upper left natural light. Turn this man himself to the viewer’s left in a clear three-quarter pose, a weathered negotiator who is pausing before an answer. Emphasize his distinctive tired eyes, slight raised eyebrow and broader, squared, graying close-cut beard, with strong cheekbones and tanned skin. His dignified black double-height Ming gauze cap with short rounded lateral wings follows his head in perspective. Dark peacock blue-green round collar robe with a lighter ash inner collar. Aim for a strong oblique silhouette significantly different from a symmetrical front-facing official. Portrait 4:5 full bleed, include the complete headdress, upper chest, eyes 39% down the frame, readable at thumbnail size. No writing, frames, symbols, fantasy elements, Qing features or modern accessories."
+          "Edit the supplied original painted game portrait (image 1, edit target and style reference) for a matching set of character cards, Ming China around 1566. Retain the precise naturalistic fine ink and mineral color painting, matte aged-silk texture, softly mottled warm umber paper background, soft window light from upper left, and believable Chinese features. One full-bleed portrait, vertical 4:5, centered, clear silhouette at thumbnail size. Leave breathing room above the entire headdress, shoulders to both edges. No lettering, stamps, UI, borders, watermark, modern items, Qing styling, fantasy or actor likeness. Restyle 胡宗宪 as a military commander in his early fifties. Preserve his powerful weathered face, short salt-and-pepper beard, stern three-quarter gaze to the left. Replace the entire winged civil cap and scholar's robe with the field dress of a Ming general: a low domed dark iron helmet with a short brass finial, restrained bronze trim and red cloth at the nape, layered dark steel shoulder armor over an indigo studded brigandine coat, deep brick-red cloth collar. Wide commanding shoulders, practical, restrained, realistic and well-kept. Eyes near 39% of height, chest-up. No horizontal hat wings, horns, weapons, plume, animal heads or battle scene."
         ]
       },
       "original": {
@@ -220,12 +233,27 @@
           "Use attached style board as visual direction only. Make ONE standalone game asset, no collage, no frame, no UI. Vertical 4:5 full bleed single original Chinese character portrait of 胡宗宪, exactly the rich naturalistic fine painted skin and aged silk texture of top row. Entire hat with breathing room, no specific badges, no dragons. New distinct face unlike examples. Ming China, Jiajing era circa 1566. Restrained historical board-game illustration, mineral pigments and fine ink, matte surface, muted earth and indigo. 4:5. Eye-level chest bust, eyes at 39%, warm grey paper ground, soft upper-left window, restrained expression, distinct jaw and collar, small-scale value grouping. Wind-worn temples, squared beard, tired eyes turning left, heavy indigo official robe, winged cap. No letters, numerals, writing, labels, watermark, modern objects, Qing dress, fantasy, anime or dramatic effects."
         ]
       },
-      "reason": "借侧身、风霜与短方髯区分胡宗宪和海瑞。",
+      "reason": "保留侧望和短髯，换上盔甲，突出领兵时的形象。",
       "purpose": "凭人物辨认座位与技能",
-      "visual": "朝画左侧身，短方髯和风霜眼角突出。厚实的深青袍拉低重心。",
+      "visual": "半侧身望向左方，铜边盔、深青甲片和红领衬出风霜中的短方髯。",
       "targetSize": "1024×1280",
       "aspect": "4:5",
-      "reuse": false
+      "reuse": false,
+      "alternates": [
+        {
+          "path": "assets/visual/portraits/hu-zongxian-v2.webp",
+          "width": 1122,
+          "height": 1402,
+          "alpha": false,
+          "bytes": 334242,
+          "sha256": "7338d74efe1211193e15970a9bb28a63cb24cb4e1a143c3b57006047b9bf1d06",
+          "reference": "assets/visual/portraits/hu-zongxian.webp",
+          "prompts": [
+            "Use case: identity-preserve. The attached image is the edit target. Same Chinese character in the same Ming historical board-game series in 1566. Keep recognizable identity, age, expression family, face proportions, and the original matte ink and mineral pigment rendering, neutral warm brown textured background and upper left natural light. Turn this man himself to the viewer’s left in a clear three-quarter pose, a weathered negotiator who is pausing before an answer. Emphasize his distinctive tired eyes, slight raised eyebrow and broader, squared, graying close-cut beard, with strong cheekbones and tanned skin. His dignified black double-height Ming gauze cap with short rounded lateral wings follows his head in perspective. Dark peacock blue-green round collar robe with a lighter ash inner collar. Aim for a strong oblique silhouette significantly different from a symmetrical front-facing official. Portrait 4:5 full bleed, include the complete headdress, upper chest, eyes 39% down the frame, readable at thumbnail size. No writing, frames, symbols, fantasy elements, Qing features or modern accessories."
+          ],
+          "reason": "第二版用侧身区分海瑞，乌纱和青袍仍容易看作文官。"
+        }
+      ]
     },
     {
       "id": "P08",
@@ -239,6 +267,23 @@
       "usage": "左上柔光，胸像留住冠帽。座位缩图优先看清眼神，人名始终保留。服色与本局阵营、官职无关。",
       "widthCSS": 60,
       "preferred": {
+        "path": "assets/visual/portraits/lyu-fang-v2.webp",
+        "width": 1122,
+        "height": 1402,
+        "alpha": false,
+        "bytes": 236526,
+        "sha256": "958c5f0e0fd9e74c3740431fc9042ee71605c5c15aa7274536f6f40fe386f497",
+        "reference": "assets/visual/portraits/lyu-fang.webp",
+        "prompts": [
+          "Edit the supplied original painted game portrait (image 1, edit target and style reference) for a matching set of character cards, Ming China around 1566. Retain the precise naturalistic fine ink and mineral color painting, matte aged-silk texture, softly mottled warm umber paper background, soft window light from upper left, and believable Chinese features. One full-bleed portrait, vertical 4:5, centered, clear silhouette at thumbnail size. Leave breathing room above the entire headdress, shoulders to both edges. No lettering, stamps, UI, borders, watermark, modern items, Qing styling, fantasy or actor likeness. Dress 吕芳, the elderly senior palace eunuch, in a clearly RED Ming inner court uniform. Keep this man's exact broad clean-shaven face, older age, subtle knowing half-smile, steady gaze and chest-up framing. Change the black robe to opulent, rich vermilion-red round-collared silk with darker woven chrysanthemum damask, fine restrained gold floral threads at collar and shoulders, pale cream undercollar. His black gauze Ming attendant hat should have a rounded crown and a slightly raised back ridge (内使帽). No horizontal wings, dragon, crown, rank patch, moustache or beard. Quiet senior authority."
+        ]
+      },
+      "purpose": "凭人物辨认座位与技能",
+      "visual": "年长无须，眉眼平和。圆顶黑帽下，朱红圆领衫织有细密的金色花纹。",
+      "targetSize": "1024×1280",
+      "aspect": "4:5",
+      "reuse": false,
+      "original": {
         "path": "assets/visual/portraits/lyu-fang.webp",
         "width": 1122,
         "height": 1402,
@@ -251,11 +296,7 @@
           "Repaint the attached portrait retaining face, age, pigment, paper background and framing while correcting costume and appearance. Lü Fang, elderly Chinese palace eunuch, completely hairless cheeks upper lip and chin, full soft rounded face, subtle wrinkles around gentle wary eyes, dark rich charcoal figured silk, compact black domed court cap with no wings or side projections. No text or border. Vertical 4:5 Ming China 1566 restrained painted realism."
         ]
       },
-      "purpose": "凭人物辨认座位与技能",
-      "visual": "平静的年长面孔，深笑纹，颏下无须。乌色圆帽和墨色花绸。",
-      "targetSize": "1024×1280",
-      "aspect": "4:5",
-      "reuse": false
+      "reason": "改穿红色内官服，用较繁的花纹和稳重神情区分吕芳与杨金水。"
     },
     {
       "id": "P09",
@@ -269,6 +310,23 @@
       "usage": "左上柔光，胸像留住冠帽。座位缩图优先看清眼神，人名始终保留。服色与本局阵营、官职无关。",
       "widthCSS": 60,
       "preferred": {
+        "path": "assets/visual/portraits/yang-jinshui-v2.webp",
+        "width": 1122,
+        "height": 1402,
+        "alpha": false,
+        "bytes": 232062,
+        "sha256": "73dfb1e65094e065f6e614930efafb3a74295488b1a02b0df08e8f41dfe19166",
+        "reference": "assets/visual/portraits/yang-jinshui.webp",
+        "prompts": [
+          "Edit the supplied original painted game portrait (image 1, edit target and style reference) for a matching set of character cards, Ming China around 1566. Retain the precise naturalistic fine ink and mineral color painting, matte aged-silk texture, softly mottled warm umber paper background, soft window light from upper left, and believable Chinese features. One full-bleed portrait, vertical 4:5, centered, clear silhouette at thumbnail size. Leave breathing room above the entire headdress, shoulders to both edges. No lettering, stamps, UI, borders, watermark, modern items, Qing styling, fantasy or actor likeness. Dress 杨金水 as a younger Ming palace eunuch in a clearly RED inner court uniform. Retain his exact lean clean-shaven face, taut mouth, sharp watchful glance to the right, chest-up scale and pose. Change all of the navy outer garment to a fine, distinct cinnabar red round-collared silk robe with subtle tonal geometric weave, crimson piping and one narrow antiqued gold key-fret thread around the neck, ivory undercollar. His neat black gauze attendant cap has a rounded top and a small, slightly taller rear section (内使帽). Keep this uniform spare and crisp, no horizontal wings, dragon, crown, rank patch, beard or moustache."
+        ]
+      },
+      "purpose": "凭人物辨认座位与技能",
+      "visual": "清瘦无须，向右侧目。黑帽后部稍高，朱红圆领衣只镶一道窄金边。",
+      "targetSize": "1024×1280",
+      "aspect": "4:5",
+      "reuse": false,
+      "original": {
         "path": "assets/visual/portraits/yang-jinshui.webp",
         "width": 1122,
         "height": 1402,
@@ -281,11 +339,7 @@
           "Repaint the attached portrait retaining face, age, pigment, paper background and framing while correcting costume and appearance. Yang Jinshui, slender adult clean-shaven Chinese palace eunuch, tense brows, wearing a low fitted black court cap devoid of wings, absolutely nothing sticks out sideways, dark blue woven silk, looking obliquely to his left. No text or border. Vertical 4:5 Ming China 1566 restrained painted realism."
         ]
       },
-      "purpose": "凭人物辨认座位与技能",
-      "visual": "瘦削无须，嘴唇紧闭。贴头黑帽与深蓝窄领，眉目保持警觉。",
-      "targetSize": "1024×1280",
-      "aspect": "4:5",
-      "reuse": false
+      "reason": "与吕芳同穿红色内官服，衣纹更简，神情更警觉。"
     },
     {
       "id": "P10",
@@ -299,6 +353,23 @@
       "usage": "左上柔光，胸像留住冠帽。座位缩图优先看清眼神，人名始终保留。服色与本局阵营、官职无关。",
       "widthCSS": 60,
       "preferred": {
+        "path": "assets/visual/portraits/shen-yishi-v2.webp",
+        "width": 1122,
+        "height": 1402,
+        "alpha": false,
+        "bytes": 346540,
+        "sha256": "9e0078dcbfe35083b4cfe699f481049642006eff0d93f54796717eafe6285f9c",
+        "reference": "assets/visual/portraits/shen-yishi.webp",
+        "prompts": [
+          "Edit the supplied original painted game portrait (image 1, edit target and style reference) for a matching set of character cards, Ming China around 1566. Retain the precise naturalistic fine ink and mineral color painting, matte aged-silk texture, softly mottled warm umber paper background, soft window light from upper left, and believable Chinese features. One full-bleed portrait, vertical 4:5, centered, clear silhouette at thumbnail size. Leave breathing room above the entire headdress, shoulders to both edges. No lettering, stamps, UI, borders, watermark, modern items, Qing styling, fantasy or actor likeness. Recast 沈一石 as a prosperous cultivated Jiangnan silk merchant with the air of a scholar. Keep his recognizably intelligent sideways glance, fine moustache, neatly clipped goatee, subtle greying temples, middle age, warm expression and slight turn. Replace coarse brown cap and coarse robe. Dress him in quiet luxury: a fitted black folded scholar's square kerchief (方巾) with one small polished white jade plaque, sumptuous peacock teal silk cross-collar robe with subtle antique-gold woven bamboo sprigs and restrained dark patterned satin edging over immaculate ivory silk layers. The end of a closed bamboo folding fan with a pale jade rivet appears just above the lower foreground, kept away from his face. Refined, prosperous and understated. No civil official wings, rank badge, dragons, written characters, coins or showy jewels. Chest-up portrait, eyes close to 39 percent."
+        ]
+      },
+      "purpose": "凭人物辨认座位与技能",
+      "visual": "玉饰方巾、竹纹绸袍和合拢的折扇，眼神似在打量来客。",
+      "targetSize": "1024×1280",
+      "aspect": "4:5",
+      "reuse": false,
+      "original": {
         "path": "assets/visual/portraits/shen-yishi.webp",
         "width": 1122,
         "height": 1402,
@@ -310,11 +381,7 @@
           "Use attached style board as visual direction only. Make ONE standalone game asset, no collage, no frame, no UI. Vertical 4:5 full bleed single original Chinese character portrait of 沈一石, exactly the rich naturalistic fine painted skin and aged silk texture of top row. Entire hat with breathing room, no specific badges, no dragons. New distinct face unlike examples. Ming China, Jiajing era circa 1566. Restrained historical board-game illustration, mineral pigments and fine ink, matte surface, muted earth and indigo. 4:5. Eye-level chest bust, eyes at 39%, warm grey paper ground, soft upper-left window, restrained expression, distinct jaw and collar, small-scale value grouping. Prosperous merchant interpretation, oval face, short beard, guarded eyes, finely woven chestnut robe, soft folded cap. No letters, numerals, writing, labels, watermark, modern objects, Qing dress, fantasy, anime or dramatic effects."
         ]
       },
-      "purpose": "凭人物辨认座位与技能",
-      "visual": "软巾折角，短须，赭色织物有光泽。略偏头审视对方。",
-      "targetSize": "1024×1280",
-      "aspect": "4:5",
-      "reuse": false
+      "reason": "用精细的绸料表现家资，用方巾和折扇表现儒商气质。"
     },
     {
       "id": "P11",
@@ -386,15 +453,16 @@
       "usage": "左上柔光，胸像留住冠帽。座位缩图优先看清眼神，人名始终保留。服色与本局阵营、官职无关。",
       "widthCSS": 60,
       "preferred": {
-        "path": "assets/visual/portraits/zhu-qi-v2.webp",
+        "path": "assets/visual/portraits/zhu-qi-v3.webp",
         "width": 1122,
         "height": 1402,
         "alpha": false,
-        "bytes": 256200,
-        "sha256": "6b5a1b95b7dd739539a30798a852d2694155f943f36242fcba552ecd773749a8",
-        "reference": "assets/visual/portraits/zhu-qi.webp",
+        "bytes": 218352,
+        "sha256": "a0319742338f2a549f35b085a1c3a5ea1e4e5879a5c88ee73b28ef6193971854",
+        "reference": "assets/visual/portraits/zhu-qi-v2.webp",
         "prompts": [
-          "Use case: identity-preserve. The attached image is the edit target. Same Chinese character in the same Ming historical board-game series in 1566. Keep recognizable identity, age, expression family, face proportions, and the original matte ink and mineral pigment rendering, neutral warm brown textured background and upper left natural light. Retain his distinctive turned-shoulder pose, sharp gaze and thin moustache and change only costume: remove the huge horizontal civil-service hat wings completely. Wear a compact close-fitting black folded cloth cap with a shallow angular crown and fitted dark indigo robe with subtle small-scale ink-on-ink silk weave and a narrow smoke-grey crossing inner collar. No badges, symbols, shiny decoration or armor. Portrait 4:5 full bleed, include the complete headdress, upper chest, eyes 39% down the frame, readable at thumbnail size. No writing, frames, symbols, fantasy elements, Qing features or modern accessories."
+          "Edit the supplied original painted game portrait (image 1, edit target and style reference) for a matching set of character cards, Ming China around 1566. Retain the precise naturalistic fine ink and mineral color painting, matte aged-silk texture, softly mottled warm umber paper background, soft window light from upper left, and believable Chinese features. One full-bleed portrait, vertical 4:5, centered, clear silhouette at thumbnail size. Leave breathing room above the entire headdress, shoulders to both edges. No lettering, stamps, UI, borders, watermark, modern items, Qing styling, fantasy or actor likeness. Change 朱七's clothes and hat to the uniform of a Ming Jinyiwei 锦衣卫 imperial guard, immediately readable at small scale. Black structured Chinese round broad-brimmed guard's hat (大帽) with gently upturned sides, low crown and two thin red chin cords. Disciplined bearing and immaculate deep midnight-blue fitted cross-collared 飞鱼服 brocade uniform. Distinctive embroidered flying fish in antique gold with a curling fish tail above small waves on the upper chest and shoulder, narrow scarlet edging. No horizontal official hat wings, fantasy armor, weapons, text, throne or Qing hat. Keep this younger man's exact lean angular face, sharply raised cheekbones, neat pencil moustache, pointed short goatee, cheek mole, suspicious sidelong gaze toward the viewer and three-quarter turn to the right. Chin slightly lowered, eyes alert and focused in the light under the brim. Hair neatly contained, cool charcoal inner collar. No change to his identity or pose. Chest-up with visible embroidered shoulder, eyes at 39% height.",
+          "Edit the supplied original painted game portrait (image 1, edit target and style reference) for a matching set of character cards, Ming China around 1566. Retain the precise naturalistic fine ink and mineral color painting, matte aged-silk texture, softly mottled warm umber paper background, soft window light from upper left, and believable Chinese features. One full-bleed portrait, vertical 4:5, centered, clear silhouette at thumbnail size. Leave breathing room above the entire headdress, shoulders to both edges. No lettering, stamps, UI, borders, watermark, modern items, Qing styling, fantasy or actor likeness. Make just one precise embroidery correction to this Jinyiwei portrait. Keep the face, hat, red cords, dark blue robe, framing, proportions, pose, background, lighting and colors exactly intact. Replace the embroidered ordinary winged fish motif on chest and shoulder with genuine Ming dynasty FEIYU embroidery (明代飞鱼纹，龙首、卷须、双角、蜿蜒的龙身、鳍、分叉翻卷的鱼尾，非普通鱼). An elegant Chinese dragon's HEAD seen in profile with antler-like horns, long whiskers and open snout, a slender curving scaled dragon body and a split curling FISH TAIL, small fins and one pair of foreclaws over stylized waves. Render as a flat motif stitched into the robe fabric in the same antique-gold thread. No ordinary fish faces, no large bird wings, no other changes."
         ]
       },
       "original": {
@@ -409,12 +477,27 @@
           "Use attached style board as visual direction only. Make ONE standalone game asset, no collage, no frame, no UI. Vertical 4:5 full bleed single original Chinese character portrait of 朱七, exactly the rich naturalistic fine painted skin and aged silk texture of top row. Entire hat with breathing room, no specific badges, no dragons. New distinct face unlike examples. Ming China, Jiajing era circa 1566. Restrained historical board-game illustration, mineral pigments and fine ink, matte surface, muted earth and indigo. 4:5. Eye-level chest bust, eyes at 39%, warm grey paper ground, soft upper-left window, restrained expression, distinct jaw and collar, small-scale value grouping. Compact athletic neck, straight brows, close moustache, firm profile turned back toward viewer, fitted dark cap and high plain collar. No letters, numerals, writing, labels, watermark, modern objects, Qing dress, fantasy, anime or dramatic effects."
         ]
       },
-      "reason": "朱七保留回首的姿态，换窄帽和利落的衣领，减轻与文官的相似度。",
+      "reason": "与齐大柱同用锦衣卫装束，以回望的角度和窄颏区分两人。",
       "purpose": "凭人物辨认座位与技能",
-      "visual": "近侧身回首，颈项紧实，窄黑帽与高领强调动作感。",
+      "visual": "宽檐黑帽、红系带与深靛飞鱼服，侧身回望，肩上露出金色飞鱼纹。",
       "targetSize": "1024×1280",
       "aspect": "4:5",
-      "reuse": false
+      "reuse": false,
+      "alternates": [
+        {
+          "path": "assets/visual/portraits/zhu-qi-v2.webp",
+          "width": 1122,
+          "height": 1402,
+          "alpha": false,
+          "bytes": 256200,
+          "sha256": "6b5a1b95b7dd739539a30798a852d2694155f943f36242fcba552ecd773749a8",
+          "reference": "assets/visual/portraits/zhu-qi.webp",
+          "prompts": [
+            "Use case: identity-preserve. The attached image is the edit target. Same Chinese character in the same Ming historical board-game series in 1566. Keep recognizable identity, age, expression family, face proportions, and the original matte ink and mineral pigment rendering, neutral warm brown textured background and upper left natural light. Retain his distinctive turned-shoulder pose, sharp gaze and thin moustache and change only costume: remove the huge horizontal civil-service hat wings completely. Wear a compact close-fitting black folded cloth cap with a shallow angular crown and fitted dark indigo robe with subtle small-scale ink-on-ink silk weave and a narrow smoke-grey crossing inner collar. No badges, symbols, shiny decoration or armor. Portrait 4:5 full bleed, include the complete headdress, upper chest, eyes 39% down the frame, readable at thumbnail size. No writing, frames, symbols, fantasy elements, Qing features or modern accessories."
+          ],
+          "reason": "第二版保留了观察者的神情，素服和小帽不易辨认锦衣卫身份。"
+        }
+      ]
     },
     {
       "id": "P14",
@@ -428,6 +511,24 @@
       "usage": "左上柔光，胸像留住冠帽。座位缩图优先看清眼神，人名始终保留。服色与本局阵营、官职无关。",
       "widthCSS": 60,
       "preferred": {
+        "path": "assets/visual/portraits/qi-dazhu-v2.webp",
+        "width": 1122,
+        "height": 1402,
+        "alpha": false,
+        "bytes": 243218,
+        "sha256": "737e676561421143cd8c16937cd1891b3b6ddea5bfe5b086f7524137c30c91fe",
+        "reference": "assets/visual/portraits/qi-dazhu.webp",
+        "prompts": [
+          "Edit the supplied original painted game portrait (image 1, edit target and style reference) for a matching set of character cards, Ming China around 1566. Retain the precise naturalistic fine ink and mineral color painting, matte aged-silk texture, softly mottled warm umber paper background, soft window light from upper left, and believable Chinese features. One full-bleed portrait, vertical 4:5, centered, clear silhouette at thumbnail size. Leave breathing room above the entire headdress, shoulders to both edges. No lettering, stamps, UI, borders, watermark, modern items, Qing styling, fantasy or actor likeness. Transform 齐大柱 into a clean, well-groomed military officer of the Ming Jinyiwei 锦衣卫 imperial guard, immediately readable at small scale. Black structured Chinese round broad-brimmed guard's hat (大帽) with gently upturned sides, low crown and two thin red chin cords. Disciplined bearing and immaculate deep midnight-blue fitted cross-collared 飞鱼服 brocade uniform. Distinctive embroidered flying fish in antique gold with a curling fish tail above small waves on the upper chest and shoulder, narrow scarlet edging. No horizontal official hat wings, fantasy armor, weapons, text, throne or Qing hat. Keep this man's recognizable broad square jaw, sun-tanned complexion, strong nose and earnest slightly upturned gaze, but change his mouth to closed, expression brave, dependable and composed. All hair carefully contained under the hat, neat short moustache and closely trimmed chin beard. Remove the entire messy topknot, stubble, stray hair, dirt and tattered rags. Broad shoulders square to viewer, warm brick-red inner collar and a slightly raised chin. Eyes at 39% height, upper chest visible.",
+          "Edit the supplied original painted game portrait (image 1, edit target and style reference) for a matching set of character cards, Ming China around 1566. Retain the precise naturalistic fine ink and mineral color painting, matte aged-silk texture, softly mottled warm umber paper background, soft window light from upper left, and believable Chinese features. One full-bleed portrait, vertical 4:5, centered, clear silhouette at thumbnail size. Leave breathing room above the entire headdress, shoulders to both edges. No lettering, stamps, UI, borders, watermark, modern items, Qing styling, fantasy or actor likeness. Make just one precise embroidery correction to this Jinyiwei portrait. Keep the face, hat, red cords, dark blue robe, framing, proportions, pose, background, lighting and colors exactly intact. Replace the embroidered ordinary winged fish motif on chest and shoulder with genuine Ming dynasty FEIYU embroidery (明代飞鱼纹，龙首、卷须、双角、蜿蜒的龙身、鳍、分叉翻卷的鱼尾，非普通鱼). An elegant Chinese dragon's HEAD seen in profile with antler-like horns, long whiskers and open snout, a slender curving scaled dragon body and a split curling FISH TAIL, small fins and one pair of foreclaws over stylized waves. Render as a flat motif stitched into the robe fabric in the same antique-gold thread. No ordinary fish faces, no large bird wings, no other changes."
+        ]
+      },
+      "purpose": "凭人物辨认座位与技能",
+      "visual": "黑色大帽系红缨，衣领整齐，深靛飞鱼服衬出方颌与微仰的视线。",
+      "targetSize": "1024×1280",
+      "aspect": "4:5",
+      "reuse": false,
+      "original": {
         "path": "assets/visual/portraits/qi-dazhu.webp",
         "width": 1122,
         "height": 1402,
@@ -440,11 +541,7 @@
           "Repaint the attached portrait retaining face, age, pigment, paper background and framing while correcting costume and appearance. Qi Dazhu, rural Chinese laborer. Replace all official headwear with ONLY a low indigo cotton cloth strip tied around his exposed messy hair bun. No hat whatsoever. Dark sunburned face, heavy stubble, eyes lifted with concern, frayed hemp brown jacket. No text or border. Vertical 4:5 Ming China 1566 restrained painted realism."
         ]
       },
-      "purpose": "凭人物辨认座位与技能",
-      "visual": "日晒肤色，发髻扎布，稀疏胡茬。粗麻短衣，抬头关注远处。",
-      "targetSize": "1024×1280",
-      "aspect": "4:5",
-      "reuse": false
+      "reason": "收起散发，修整面须，换上与朱七呼应的锦衣卫装束。"
     },
     {
       "id": "P15",
@@ -458,6 +555,23 @@
       "usage": "左上柔光，胸像留住冠帽。座位缩图优先看清眼神，人名始终保留。服色与本局阵营、官职无关。",
       "widthCSS": 60,
       "preferred": {
+        "path": "assets/visual/portraits/yun-niang-v2.webp",
+        "width": 1122,
+        "height": 1402,
+        "alpha": false,
+        "bytes": 331516,
+        "sha256": "1174a0297dca451715890fcbbd4ca8f398415ebcd3973c67d70bb22c847aa200",
+        "reference": "assets/visual/portraits/yun-niang.webp",
+        "prompts": [
+          "Edit the supplied original painted game portrait (image 1, edit target and style reference) for a matching set of character cards, Ming China around 1566. Retain the precise naturalistic fine ink and mineral color painting, matte aged-silk texture, softly mottled warm umber paper background, soft window light from upper left, and believable Chinese features. One full-bleed portrait, vertical 4:5, centered, clear silhouette at thumbnail size. Leave breathing room above the entire headdress, shoulders to both edges. No lettering, stamps, UI, borders, watermark, modern items, Qing styling, fantasy or actor likeness. Recompose 芸娘 as an exceptionally beautiful adult Chinese musician in her late twenties, quietly playing a guqin (古琴). Refine her original oval face with luminous natural skin, long fine brows, soft rosy lips and poised, slightly downcast eyes following her fingers. Retain her graceful black pinned updo, adding a delicate gold plum-blossom hairpin and a small pearl drop. Beautiful muted celadon silk crossed robe, fine antique-gold flower motifs on the collar, ivory sleeves with a hint of dusty rose. Keep the face prominent for a small portrait, eyes near the upper third. Include both graceful anatomically correct hands, natural wrists, one hand plucking and the other pressing strings, and a clear strip of dark lacquered GUQIN crossing the bottom fifth of the composition at a slight diagonal. Long slim flat Chinese seven-string table zither, seven fine parallel strings, tiny inlaid dots down one edge, no raised individual bridges, no frets. Crop the instrument ends off both sides to stay close. No guzheng, no upright instrument, no other furniture. Quiet elegance, no glamour photography."
+        ]
+      },
+      "purpose": "凭人物辨认座位与技能",
+      "visual": "云髻簪花，青衣绣金。低眉看弦，双手在画面下方抚琴。",
+      "targetSize": "1024×1280",
+      "aspect": "4:5",
+      "reuse": false,
+      "original": {
         "path": "assets/visual/portraits/yun-niang.webp",
         "width": 1122,
         "height": 1402,
@@ -469,11 +583,7 @@
           "Use attached style board as visual direction only. Make ONE standalone game asset, no collage, no frame, no UI. Vertical 4:5 full bleed single original Chinese character portrait of 芸娘, exactly the rich naturalistic fine painted skin and aged silk texture of top row. Entire hat with breathing room, no specific badges, no dragons. Match face of top right. Ming China, Jiajing era circa 1566. Restrained historical board-game illustration, mineral pigments and fine ink, matte surface, muted earth and indigo. 4:5. Eye-level chest bust, eyes at 39%, warm grey paper ground, soft upper-left window, restrained expression, distinct jaw and collar, small-scale value grouping. Adult woman with oval cheeks, listening turn, composed direct eyes, pinned dark bun, single plain hairpin, smoke-blue crossed collar. No letters, numerals, writing, labels, watermark, modern objects, Qing dress, fantasy, anime or dramatic effects."
         ]
       },
-      "purpose": "凭人物辨认座位与技能",
-      "visual": "高髻配一根细簪，烟青交领，听声微侧首。眼神清醒而克制。",
-      "targetSize": "1024×1280",
-      "aspect": "4:5",
-      "reuse": false
+      "reason": "让抚琴姿态呼应“知音”，保留面容、双手和琴弦。"
     },
     {
       "id": "P16",
@@ -487,6 +597,23 @@
       "usage": "左上柔光，胸像留住冠帽。座位缩图优先看清眼神，人名始终保留。服色与本局阵营、官职无关。",
       "widthCSS": 60,
       "preferred": {
+        "path": "assets/visual/portraits/zhao-zhenji-v2.webp",
+        "width": 1122,
+        "height": 1402,
+        "alpha": false,
+        "bytes": 302748,
+        "sha256": "0c3d0710084a31608fa4ea5dc574344dde88dbba27bc93e0e0fbbdc7f08b62c0",
+        "reference": "assets/visual/portraits/zhao-zhenji.webp",
+        "prompts": [
+          "Edit the supplied original painted game portrait (image 1, edit target and style reference) for a matching set of character cards, Ming China around 1566. Retain the precise naturalistic fine ink and mineral color painting, matte aged-silk texture, softly mottled warm umber paper background, soft window light from upper left, and believable Chinese features. One full-bleed portrait, vertical 4:5, centered, clear silhouette at thumbnail size. Leave breathing room above the entire headdress, shoulders to both edges. No lettering, stamps, UI, borders, watermark, modern items, Qing styling, fantasy or actor likeness. Repaint 赵贞吉 a generation younger, a vigorous, intelligent Chinese scholar-official of about fifty, contemporary with the field commander Hu. Keep this man's recognizably high inquisitive brows, intent sidelong look to the viewer's left, small mole, burgundy round-collared robe, cream undercollar, black Ming winged gauze cap entirely in frame, and quiet posture. Fuller firmer cheeks and jawline, just a few fine expression lines, strong dark eyebrows, black hair at the temples and trim dark divided chin beard with only a few silver threads, dark neatly groomed moustache. Remove eye bags, deeply furrowed skin and long white beard. Clear and lively eyes near 39% height. Chest-up portrait."
+        ]
+      },
+      "purpose": "凭人物辨认座位与技能",
+      "visual": "侧目凝神，黑眉、短髯和暗绛圆领衫，鬓角略有银丝。",
+      "targetSize": "1024×1280",
+      "aspect": "4:5",
+      "reuse": false,
+      "original": {
         "path": "assets/visual/portraits/zhao-zhenji.webp",
         "width": 1122,
         "height": 1402,
@@ -498,11 +625,7 @@
           "Use attached style board as visual direction only. Make ONE standalone game asset, no collage, no frame, no UI. Vertical 4:5 full bleed single original Chinese character portrait of 赵贞吉, exactly the rich naturalistic fine painted skin and aged silk texture of top row. Entire hat with breathing room, no specific badges, no dragons. New distinct face unlike examples. Ming China, Jiajing era circa 1566. Restrained historical board-game illustration, mineral pigments and fine ink, matte surface, muted earth and indigo. 4:5. Eye-level chest bust, eyes at 39%, warm grey paper ground, soft upper-left window, restrained expression, distinct jaw and collar, small-scale value grouping. Long mature face, parted greying beard, raised inner brow, head turned left, muted plum official silk and winged cap. No letters, numerals, writing, labels, watermark, modern objects, Qing dress, fantasy, anime or dramatic effects."
         ]
       },
-      "purpose": "凭人物辨认座位与技能",
-      "visual": "较长脸形，花白分髯，眼角抬起。暗紫褐圆领，侧视沉思。",
-      "targetSize": "1024×1280",
-      "aspect": "4:5",
-      "reuse": false
+      "reason": "缩短灰白长须，减轻眼角与面颊的皱纹，使年龄感与胡宗宪相近。"
     },
     {
       "id": "P17",
@@ -516,15 +639,15 @@
       "usage": "左上柔光，胸像留住冠帽。座位缩图优先看清眼神，人名始终保留。服色与本局阵营、官职无关。",
       "widthCSS": 60,
       "preferred": {
-        "path": "assets/visual/portraits/li-yuhu-v2.webp",
+        "path": "assets/visual/portraits/li-yuhu-v3.webp",
         "width": 1122,
         "height": 1402,
         "alpha": false,
-        "bytes": 244432,
-        "sha256": "c22c63d896a4d0ead7a361b1ca0272726d502d961c41942e7920b115a584b7ea",
-        "reference": "assets/visual/portraits/li-yuhu.webp",
+        "bytes": 236056,
+        "sha256": "a9e731e79cf505c5b4af92fd08f5ada9830237231e300108bedf6a922b3bdee5",
+        "reference": "assets/visual/portraits/li-yuhu-v2.webp",
         "prompts": [
-          "Use case: identity-preserve. The attached image is the edit target. Same Chinese character in the same Ming historical board-game series in 1566. Keep recognizable identity, age, expression family, face proportions, and the original matte ink and mineral pigment rendering, neutral warm brown textured background and upper left natural light. Keep his slight forward lean, youth and light ash crossed collar robe. Replace the winged official cap entirely with a folded charcoal soft scholar’s headcloth, a simple neat low ridged square fold over tied-up hair. Nothing whatsoever extends out sideways. Focused gaze directed slightly to the right just off the viewer, alert and thoughtful. Portrait 4:5 full bleed, include the complete headdress, upper chest, eyes 39% down the frame, readable at thumbnail size. No writing, frames, symbols, fantasy elements, Qing features or modern accessories."
+          "Edit the supplied original painted game portrait (image 1, edit target and style reference) for a matching set of character cards, Ming China around 1566. Retain the precise naturalistic fine ink and mineral color painting, matte aged-silk texture, softly mottled warm umber paper background, soft window light from upper left, and believable Chinese features. One full-bleed portrait, vertical 4:5, centered, clear silhouette at thumbnail size. Leave breathing room above the entire headdress, shoulders to both edges. No lettering, stamps, UI, borders, watermark, modern items, Qing styling, fantasy or actor likeness. Replace the male figure completely with 李玉湖, an ordinary Chinese woman of about thirty from a common household in Jiangnan. Keep only the painted style, attentive rightward gaze, lighting, background, and chest-up portrait scale. Her face is clearly feminine, natural, sun-warmed, oval with a strong brow, calm determination and compassion. Her hair is swept back and coiled into a modest, neat low bun visible on one side, secured with a single plain wooden pin, a few fine wisps at the temples. No cap or hat. Dress her in a simple faded woad blue, plain handwoven cotton cross-collar jacket over an unbleached cream inner shirt, narrow dark blue edging. Modest, practical, clean and lived-in. No jewelry, makeup, embroidery, brocade, court dress, men's clothes, or props."
         ]
       },
       "original": {
@@ -539,12 +662,27 @@
           "Use attached style board as visual direction only. Make ONE standalone game asset, no collage, no frame, no UI. Vertical 4:5 full bleed single original Chinese character portrait of 李玉湖, exactly the rich naturalistic fine painted skin and aged silk texture of top row. Entire hat with breathing room, no specific badges, no dragons. New distinct face unlike examples. Ming China, Jiajing era circa 1566. Restrained historical board-game illustration, mineral pigments and fine ink, matte surface, muted earth and indigo. 4:5. Eye-level chest bust, eyes at 39%, warm grey paper ground, soft upper-left window, restrained expression, distinct jaw and collar, small-scale value grouping. Younger adult interpretation, clean jaw, forward attentive lean, soft black scholar cap, pale ash robe and dark collar. No letters, numerals, writing, labels, watermark, modern objects, Qing dress, fantasy, anime or dramatic effects."
         ]
       },
-      "reason": "用素巾、浅色衣领和微侧的视线突出李玉湖的年轻与敏锐。",
+      "reason": "按平民女子重新塑造李玉湖，衣着简朴，发饰从简。",
       "purpose": "凭人物辨认座位与技能",
-      "visual": "年轻成年面孔，净颏，素色方巾，浅灰衣襟。微微侧望，肩背挺直。",
+      "visual": "素蓝布衫、白布里领，低髻上只簪一支木钗，侧望时神色坚定。",
       "targetSize": "1024×1280",
       "aspect": "4:5",
-      "reuse": false
+      "reuse": false,
+      "alternates": [
+        {
+          "path": "assets/visual/portraits/li-yuhu-v2.webp",
+          "width": 1122,
+          "height": 1402,
+          "alpha": false,
+          "bytes": 244432,
+          "sha256": "c22c63d896a4d0ead7a361b1ca0272726d502d961c41942e7920b115a584b7ea",
+          "reference": "assets/visual/portraits/li-yuhu.webp",
+          "prompts": [
+            "Use case: identity-preserve. The attached image is the edit target. Same Chinese character in the same Ming historical board-game series in 1566. Keep recognizable identity, age, expression family, face proportions, and the original matte ink and mineral pigment rendering, neutral warm brown textured background and upper left natural light. Keep his slight forward lean, youth and light ash crossed collar robe. Replace the winged official cap entirely with a folded charcoal soft scholar’s headcloth, a simple neat low ridged square fold over tied-up hair. Nothing whatsoever extends out sideways. Focused gaze directed slightly to the right just off the viewer, alert and thoughtful. Portrait 4:5 full bleed, include the complete headdress, upper chest, eyes 39% down the frame, readable at thumbnail size. No writing, frames, symbols, fantasy elements, Qing features or modern accessories."
+          ],
+          "reason": "第二版仍是戴巾的男子，与人物设定不符。"
+        }
+      ]
     },
     {
       "id": "P18",
@@ -558,6 +696,23 @@
       "usage": "常驻回合栏，与玩家卡分开。",
       "widthCSS": 32,
       "preferred": {
+        "path": "assets/visual/portraits/jiajing-v2.webp",
+        "width": 1122,
+        "height": 1402,
+        "alpha": false,
+        "bytes": 410946,
+        "sha256": "aa8477e464f0ff0e475b71b7b7daca2437c20df7adea6b01a4588a4e0b0b0057",
+        "reference": "assets/visual/portraits/jiajing.webp",
+        "prompts": [
+          "Edit the supplied original painted game portrait (image 1, edit target and style reference) for a matching set of character cards, Ming China around 1566. Retain the precise naturalistic fine ink and mineral color painting, matte aged-silk texture, softly mottled warm umber paper background, soft window light from upper left, and believable Chinese features. One full-bleed portrait, vertical 4:5, centered, clear silhouette at thumbnail size. Leave breathing room above the entire headdress, shoulders to both edges. No lettering, stamps, UI, borders, watermark, modern items, Qing styling, fantasy or actor likeness. Make 嘉靖 instantly recognizable as the emperor even at 56 px. Keep his distinctive eyes, moles, moustache and split beard. Change his expression to calm, intimidating, subtly raised chin with a level inscrutable gaze. Formal strictly frontal symmetric bust, his eyes at 39 percent height. Replace the plain cap with a black Ming imperial yishanguan (翼善冠), compact upturned folded wings behind it, with bright gold openwork paired dragons and a small pearl on its front. Vivid imperial golden-yellow silk round-collar robe with clearly contrasting embroidered front-facing imperial dragon among restrained blue and ivory clouds across upper chest and shoulders, readable as a bold motif. A sliver of gilded carved throne either side behind his shoulders, dissolving into the same quiet background. Keep his face dominant. No horizontal official hat wings, bead curtain or dangling necklaces."
+        ]
+      },
+      "purpose": "固定嘉靖在回合栏的位置",
+      "visual": "正面端坐，翼善冠上双龙戏珠，明黄龙袍与身后的金色椅背相呼应。",
+      "targetSize": "1024×1280",
+      "aspect": "4:5",
+      "reuse": false,
+      "original": {
         "path": "assets/visual/portraits/jiajing.webp",
         "width": 1122,
         "height": 1402,
@@ -571,11 +726,7 @@
           "Keep this painted portrait exactly the same except remove the two protruding ear-like tabs on top entirely. Replace the hat with a smooth uninterrupted rounded black Ming imperial gauze cap, slightly higher dome behind the low front arch, all rear attachments concealed from this front angle. Plain curved uninterrupted silhouette. Preserve face, gold robe, paper, colors, dimensions. No text."
         ]
       },
-      "purpose": "固定嘉靖在回合栏的位置",
-      "visual": "黑色帝帽、克制的赭黄衣料和分须。居中平视，各阶段共用同一神态。",
-      "targetSize": "1024×1280",
-      "aspect": "4:5",
-      "reuse": false
+      "reason": "用冠饰、龙袍和端坐的姿态，让小像也能一眼认出皇帝。"
     },
     {
       "id": "E01",
