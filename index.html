@@ -14,35 +14,28 @@
   <div class="ctl"><button id="btnSpeed">速度 正常</button><button id="btnTip">重看提示</button><button id="btnNew">新开一局</button></div>
 </div></header>
 
-<section id="evt"><div class="wrap">
-  <div class="tag" id="evtTag">朝局事件</div>
-  <h2 id="evtName">准备中</h2>
-  <div class="opts"><div class="opt"><b>甲</b><span id="optA"></span></div><div class="opt"><b>乙</b><span id="optB"></span></div></div>
-</div></section>
-
 <main class="wrap">
 <div class="col">
+  <!-- 桌面：嘉靖、朝局事件、官职池在中间，六个人的卡围着坐。内容由 src/ui/render.js 画 -->
+  <section id="table" aria-label="朝堂"></section>
+
+</div>
+
+<div class="col side">
+  <!-- 我的面板：任务、眼下要紧的事、动作按钮、私人笔记。电脑上在右栏最上面，轮到你时不用往下翻 -->
   <section class="panel" id="me">
-    <div class="row"><span class="big" id="meName"></span><span id="meFac"></span></div>
-    <div class="mute" id="meSkill"></div>
-    <div class="mute" id="meOffice"></div>
     <div id="meTask"></div>
-    <div class="row stats"><span>财富 <span class="stat" id="meW"></span></span><span>声望 <span class="stat" id="meF"></span></span><span class="mute" id="meTeam"></span></div>
+    <div class="mute" id="meTeam"></div>
     <div id="turnMsg"></div>
     <div id="hint"></div>
     <div id="acts"></div>
     <ul id="notes"></ul>
   </section>
-
-  <section class="panel"><h3>朝堂</h3><div id="plist"></div>
-  <p class="mute note">声望公开，财富和阵营不公开。阵营总分只有游戏结束时揭晓。</p></section>
-</div>
-
-<div class="col side">
-  <section class="panel"><div class="loghead"><h3>朝报</h3><button id="btnCopy">复制本局记录</button></div><ul id="log"></ul></section>
+  <details id="logBox" open><summary class="loghead"><span>朝报</span><button id="btnCopy">复制本局记录</button></summary><ul id="log"></ul></details>
   <details><summary>心思牌（8 张里藏着 2 张）</summary><div class="xs" id="xsList"></div></details>
   <details><summary>上疏记录</summary><div class="scroll"><table><thead><tr><th>轮</th><th>人物</th><th>主张</th><th>结果</th></tr></thead><tbody id="hist"></tbody></table></div></details>
   <details><summary>规则速览</summary><div class="xs" id="rules"></div></details>
+  <p class="mute">声望公开，财富和阵营不公开。阵营总分只有游戏结束时揭晓。</p>
 </div>
 </main>
 

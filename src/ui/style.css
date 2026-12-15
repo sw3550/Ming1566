@@ -1,10 +1,10 @@
-/* 颜色在这里统一定义。朱红是严党，青绿是清流。 */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141110);--ink:light-dark(#1b1715,#f1ebe4);--mute:light-dark(#6b625b,#a99f95);--red:#b3261e;--red2:light-dark(#fbe9e7,#3a1714);--jade:light-dark(#1f5f5b,#5fb3ac);--jade2:light-dark(#e3f0ee,#142826);--gold:#d9a400;--line:light-dark(#e6dfd8,#2f2926);--card:light-dark(#fbf9f7,#1d1917)}
+/* 颜色在这里统一定义。朱红是严党，青绿是清流，墨色是还不知道阵营。 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141110);--ink:light-dark(#1b1715,#f1ebe4);--mute:light-dark(#6b625b,#a99f95);--red:#b3261e;--red2:light-dark(#fbe9e7,#3a1714);--jade:light-dark(#1f5f5b,#5fb3ac);--jade2:light-dark(#e3f0ee,#142826);--gold:#d9a400;--line:light-dark(#e6dfd8,#2f2926);--card:light-dark(#fbf9f7,#1d1917);--felt:light-dark(#efe6d8,#221d19);--seal:light-dark(#3b332d,#d8cfc4)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Noto Serif SC",serif;line-height:1.1;margin:0}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 button{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 button:disabled{opacity:.4;cursor:not-allowed}
@@ -20,54 +20,97 @@ header .ctl{display:flex;gap:8px;flex-wrap:wrap}
 header button{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
 #status{font-size:14px;opacity:.9}
 
-/* 朝局事件 */
-#evt{background:var(--jade2);border-bottom:4px solid var(--jade)}
-#evt .wrap{padding-block:20px;display:grid;gap:14px}
-#evt .tag{font-size:14px;color:var(--jade);font-weight:600}
-#evt h2{font-size:clamp(32px,7vw,52px);color:var(--jade)}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.opt{background:var(--bg);border:2px solid var(--jade);border-radius:10px;padding:12px}
-.opt b{font-family:"Noto Serif SC",serif;color:var(--jade);margin-right:6px}
-
-/* 主体布局 */
+/* 主体：左边桌面和我的面板，右边朝报 */
 main.wrap{display:grid;gap:18px;padding-block:18px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){main.wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+@media(min-width:1000px){main.wrap{grid-template-columns:minmax(0,1fr) 340px}}
 .col{display:grid;gap:18px;align-content:start}
 .col.side{gap:14px}
 .panel{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
-.panel h3{font-size:20px;margin-bottom:8px}
-.panel .note{margin:10px 0 0}
+
+/* ---------- 桌面 ----------
+   电脑：四列三行，你坐正下方，其他人按行动顺序顺时针排开。
+   手机：中间区域在最上面，其他五人缩成一排，你的卡放大在下面。
+   s1 到 s5 是从你左手边开始、顺时针数的座位。 */
+#table{display:grid;gap:12px;background:var(--felt);border-radius:16px;padding:14px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-areas:". s3 s4 ." "s2 c c s5" ". s1 me .";align-items:stretch}
+.pos1{grid-area:s1}.pos2{grid-area:s2}.pos3{grid-area:s3}.pos4{grid-area:s4}.pos5{grid-area:s5}.pos0{grid-area:me}
+#center{grid-area:c;display:grid;gap:10px;align-content:center}
+#seatDetail{grid-area:det;display:none}
+
+/* 中间：嘉靖、朝局事件、官职池 */
+.emperor{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--bg);border:1px solid var(--gold);border-radius:10px;padding:8px 12px;font-size:14px}
+.emperor b{font-family:"Noto Serif SC",serif;font-size:18px}
+.xcard{display:inline-block;width:22px;height:30px;border-radius:4px;background:var(--gold);margin-left:4px;vertical-align:middle;border:2px solid var(--bg);outline:1px solid var(--gold)}
+.xopen{display:inline-block;border:1px solid var(--gold);border-radius:6px;padding:0 6px;margin-left:4px}
+.event{background:var(--jade2);border:2px solid var(--jade);border-radius:12px;padding:12px;display:grid;gap:8px}
+.event .tag{font-size:13px;color:var(--jade);font-weight:600}
+.event h2{font-size:clamp(26px,4vw,36px);color:var(--jade)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{background:var(--bg);border:1px solid var(--jade);border-radius:8px;padding:8px;font-size:14px}
+.opt b{font-family:"Noto Serif SC",serif;color:var(--jade);margin-right:6px}
+.pool{font-size:13px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.pool .ch{cursor:help}
+
+/* 人物卡 */
+.seat{position:relative;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);display:grid;gap:6px;justify-items:center;text-align:center;align-content:start;cursor:default}
+.seat.now{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.seat.you{background:var(--red2)}
+.seal{width:60px;height:60px;border:2.5px solid var(--seal);color:var(--seal);border-radius:6px;display:grid;place-items:center;font-family:"Noto Serif SC",serif;font-weight:900;line-height:1.05;font-size:22px;padding:2px}
+.seal.n3{font-size:15px;letter-spacing:-.5px}
+.seal{white-space:nowrap}
+.seal.yan{border-color:var(--red);color:var(--red)}
+.seal.qing{border-color:var(--jade);color:var(--jade)}
+.seat .nm{font-family:"Noto Serif SC",serif;font-size:17px;font-weight:700}
+.seat .sk{font-size:13px;font-weight:600}
+.seat .sd{font-size:12px;color:var(--mute);line-height:1.4}
+.seat .nums{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font-size:13px}
+.seat .f{font-size:20px;font-weight:600}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12px}
+.pill.yan{background:var(--red);border-color:var(--red);color:#fff}.pill.qing{background:var(--jade);border-color:var(--jade);color:#fff}
+.seat .a{font-size:12px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.ch{border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--card)}
+.ch.cur{border-color:var(--jade);color:var(--jade);font-weight:600}
+.d{font-size:13px;font-weight:600;margin-left:4px}
+.up{color:var(--jade);font-weight:600}.dn{color:var(--red);font-weight:600}
+
+/* 声望变化时，卡片闪一下。绿色是加分，红色是扣分 */
+@keyframes flashUp{0%{box-shadow:0 0 0 0 var(--jade)}30%{box-shadow:0 0 0 6px var(--jade)}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes flashDn{0%{box-shadow:0 0 0 0 var(--red);transform:translateX(0)}15%{transform:translateX(-3px)}30%{box-shadow:0 0 0 6px var(--red);transform:translateX(3px)}45%{transform:translateX(0)}100%{box-shadow:0 0 0 0 transparent}}
+.seat.fup{animation:flashUp 1.2s ease-out both}
+.seat.fdn{animation:flashDn 1.2s ease-out both}
+
+/* 手机：上下排列 */
+@media(max-width:699px){
+  #table{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-areas:"c c c c c" "s1 s2 s3 s4 s5" "det det det det det" "me me me me me";gap:8px;padding:10px}
+  .seat:not(.pos0):not(.full){padding:6px 2px;gap:2px;cursor:pointer}
+  .seat:not(.pos0):not(.full) .seal{width:40px;height:40px;font-size:15px;border-width:2px}
+  .seat:not(.pos0):not(.full) .seal.n3{font-size:11px;letter-spacing:-.5px}
+  .seat:not(.pos0):not(.full) :is(.nm,.sk,.sd,.a,.off){display:none}
+  .seat:not(.pos0):not(.full) .f{font-size:16px}
+  .seat.sel{border-color:var(--jade);box-shadow:0 0 0 2px var(--jade)}
+  #seatDetail{display:block}
+  #seatDetail .seat{cursor:default}
+  .pos0 .seal{width:76px;height:76px;font-size:28px}
+  .pos0 .seal.n3{font-size:22px}
+  .event h2{font-size:28px}
+}
+@media(min-width:700px) and (max-width:999px){#table{gap:10px}}
 
 /* 我的面板 */
-#me .row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
-#me .row.stats{margin-top:8px}
-#me .big{font-family:"Noto Serif SC",serif;font-size:28px}
-#meTask{margin-top:6px;font-size:15px}
-.fac{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:600;font-size:14px}
-.fac.yan{background:var(--red);color:#fff}.fac.qing{background:var(--jade);color:#fff}
-.stat{font-size:22px;font-weight:600}
+#meTask{font-size:15px}
+#meTeam{margin-top:4px}
 #acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 #turnMsg{margin-top:10px;font-weight:600;color:var(--red)}
 #notes{margin:8px 0 0;padding-left:20px;font-size:14px}
-#hint{margin-top:10px;border-left:4px solid var(--gold);padding:6px 10px;background:var(--card);font-size:14px;display:none}
+#hint{margin-top:10px;border-left:4px solid var(--gold);padding:6px 10px;background:var(--bg);font-size:14px;display:none}
 #hint.on{display:block}
 #hint ul{margin:4px 0 0;padding-left:18px}
 
-/* 朝堂人物卡 */
-#plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
-.pc{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}
-.pc.now{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
-.pc.you{background:var(--red2)}
-.pc h4{margin:0;font-family:"Noto Serif SC",serif;font-size:18px}
-.pc .s{font-size:13px;color:var(--mute)}
-.pc .f{font-size:20px;font-weight:600}
-.pc .a{font-size:13px;margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}
-.ch{border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--card)}
-.ch.cur{border-color:var(--jade);color:var(--jade);font-weight:600}
-
 /* 朝报和折叠栏 */
-.loghead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-#log{max-height:420px;overflow:auto;font-size:14px;margin:0;padding-left:0;list-style:none}
+.loghead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:"Noto Serif SC",serif;font-size:20px}
+.loghead button{font-family:"Noto Sans SC",system-ui,sans-serif}
+#log{max-height:520px;overflow:auto;font-size:14px;margin:8px 0 0;padding-left:0;list-style:none}
 #log li{padding:5px 0;border-bottom:1px solid var(--line)}
 #log li.r{font-family:"Noto Serif SC",serif;font-weight:700;color:var(--jade);font-size:16px}
 #log li.g{color:var(--red);font-weight:600}
@@ -77,7 +120,6 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 .xs b{font-family:"Noto Serif SC",serif}
 table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
 td,th{text-align:left;padding:5px 4px;border-bottom:1px solid var(--line)}
-.up{color:var(--jade);font-weight:600}.dn{color:var(--red);font-weight:600}
 
 /* 弹窗和提示条 */
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:9}
@@ -90,4 +132,3 @@ td,th{text-align:left;padding:5px 4px;border-bottom:1px solid var(--line)}
 #mbox textarea{width:100%;height:240px;font:14px/1.5 monospace;margin-top:8px}
 #toast{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:8;display:grid;gap:6px;width:min(520px,calc(100% - 24px));pointer-events:none}
 #toast div{background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;font-weight:600;border-left:6px solid var(--gold);box-shadow:0 6px 20px rgba(0,0,0,.25)}
-.d{font-size:13px;font-weight:600;margin-left:6px}
