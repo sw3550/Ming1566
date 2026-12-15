@@ -45,9 +45,14 @@ export function render() {
 
 /* ---------- 桌面 ---------- */
 
+export const narrow = matchMedia('(max-width:699px)');
 // 手机上点开查看的那个人
 let selId = null;
-export function selectSeat(id) { selId = selId === id ? null : id; render(); }
+export function selectSeat(id) {
+  selId = selId === id ? null : id;
+  renderTable();
+  if (selId !== null) $('seatDetail').scrollIntoView({ block: 'nearest' });
+}
 
 // 记录每个人上一次的声望，变了就让卡片闪一下
 let flashGame = 0, prevF = {}, flashAt = {};
@@ -63,54 +68,79 @@ function flashClass(p) {
   return { cls: fl.up ? ' fup' : ' fdn', style: ' style="animation-delay:-' + (now - fl.t) + 'ms"' };
 }
 
-// 一张人物卡。pos 是座位编号，0 是你自己，1 到 5 从你左手边顺时针数
-function seatHTML(p, pos, full) {
+function portrait(name, cls = '') {
+  return '<button class="portrait" data-person="' + esc(name) + '" aria-haspopup="dialog" aria-label="查看'
+    + esc(name) + '的人物志"><img class="face' + cls + '" src="' + FACE[name] + '" alt=""></button>';
+}
+
+function faction(name) {
+  return '<span class="pill ' + (name === '严党' ? 'yan' : 'qing') + '">' + ico(name, 'sm') + name + '</span>';
+}
+
+// 座位 0 是自己，其余从左手边开始顺时针数。小屏的对手卡本身就是展开按钮。
+function seatHTML(p, pos, full = false) {
   const G = S.G, me = G.me;
-  const known = G.over || (me && me.know.fac[p.id]);
+  const known = G.over || me?.know.fac[p.id];
   const facCls = known ? (p.fac === '严党' ? ' yan' : ' qing') : '';
   const fl = full ? { cls: '', style: '' } : flashClass(p);
+  const active = p === G.turn, selected = p.id === selId;
+  const cls = 'seat' + (full ? ' full' : ' pos' + pos) + (active ? ' now' : '') + (p.human ? ' you' : '') + fl.cls;
+  const flag = active ? '<span class="flag" role="img" aria-label="行动中">' + ico('当前回合', 'sm') + '</span>' : '';
   const delta = p.f !== p.f0 ? '<span class="d ' + (p.f > p.f0 ? 'up' : 'dn') + '">本轮' + (p.f > p.f0 ? '+' : '') + (p.f - p.f0) + '</span>' : '';
+  const score = '<span class="nums">' + ico('声望', 'sm') + '<span>声望</span><b class="f">' + p.f + '</b>' + delta + '</span>';
+  const name = esc(p.c.k);
+  if (pos !== 0 && narrow.matches) {
+    return '<button class="' + cls + ' compact" data-id="' + p.id + '" aria-controls="seatDetail" aria-expanded="' + selected + '"' + fl.style + '>'
+      + '<img class="face' + facCls + '" src="' + FACE[p.c.k] + '" alt="">' + flag + '<span class="nm">' + name + '</span>'
+      + score + (known ? faction(p.fac) : '') + '</button>';
+  }
   const pills = [];
-  if (p.human) pills.push('<span class="pill">你</span>');
-  if (known && (G.over || p !== me)) pills.push('<span class="pill' + facCls + '">' + ico(p.fac, 'sm') + p.fac + '</span>');
-  pills.push('<span class="pill">' + (p.off ? ico(p.off, 'sm') + esc(p.off) : '无官职') + '</span>');
-  if (p.human || G.over) pills.push('<span class="pill">' + ico('财富', 'sm') + '财富 ' + p.w + '</span>');
+  if (known && (G.over || p !== me)) pills.push(faction(p.fac));
+  pills.push('<span class="office">' + (p.off ? ico(p.off, 'sm') + esc(p.off) : '无官职') + '</span>');
+  if (p.human || G.over) pills.push('<span>' + ico('财富', 'sm') + '财富 ' + p.w + '</span>');
   const acts = (p.alog || []).slice(-3).map(x => '<span class="ch' + (x.r === G.round ? ' cur' : '') + '">' + x.r + ' ' + esc(x.t) + '</span>').join('') || '<span class="mute">还没行动</span>';
-  const cls = 'seat' + (full ? ' full' : ' pos' + pos) + (p === G.turn ? ' now' : '') + (p.human ? ' you' : '') + (!full && p.id === selId ? ' sel' : '') + fl.cls;
-  return '<div class="' + cls + '" data-id="' + p.id + '"' + fl.style + (full ? '' : ' title="' + esc(p.c.k + ' · ' + p.c.s + '：' + p.c.d) + '"') + '>'
-    + '<img class="face' + facCls + '" src="' + FACE[p.c.k] + '" alt="">'
-    + '<div class="nm">' + esc(p.c.k) + (p === G.turn ? ico('当前回合', 'sm') : '') + '</div>'
-    + '<div class="sk">' + esc(p.c.s) + ' · ' + p.c.t + '</div>'
+  return '<article class="' + cls + '" data-id="' + p.id + '"' + fl.style + '>'
+    + portrait(p.c.k, facCls)
+    + '<div class="identity"><div class="nm">' + name + (p.human ? '<span class="self">你</span>' : '') + flag + '</div>'
+    + score + '</div><div class="off">' + pills.join('') + '</div>'
+    + '<div class="sk"><b>' + esc(p.c.s) + '</b> · ' + p.c.t + '</div>'
     + '<div class="sd">' + esc(p.c.d) + '</div>'
-    + '<div class="nums"><span>' + ico('声望', 'sm') + '声望 <span class="f">' + p.f + '</span></span>' + delta + '</div>'
-    + '<div class="nums off">' + pills.join('') + '</div>'
-    + '<div class="a">' + acts + '</div>'
-    + '</div>';
+    + '<div class="a">' + acts + '</div></article>';
 }
 
 function centerHTML() {
-  const G = S.G, me = G.me;
-  let xs;
-  if (G.over) xs = G.xs.map(k => '<span class="xopen"><img src="' + THOUGHT[nmK(k)] + '" alt="">' + nmK(k) + '（' + rdK(k) + '）</span>').join('');
-  else {
-    const pk = me ? me.know.peek : [];
-    xs = '<span class="mute">心思牌</span>' + G.xs.map(k => pk.includes(k) ? '<span class="xopen"><img src="' + THOUGHT[nmK(k)] + '" alt="">' + nmK(k) + '</span>' : '<img class="xcard" src="' + BACK + '" alt="扣着的心思牌" title="扣着的心思牌">').join('');
-  }
+  const G = S.G, peek = G.me?.know.peek || [];
+  const xs = G.xs.map(k => {
+    if (!G.over && !peek.includes(k)) return '<img class="xcard" src="' + BACK + '" alt="扣着的心思牌">';
+    const name = nmK(k);
+    return '<span class="xopen"><img src="' + THOUGHT[name] + '" alt="">' + name
+      + (G.over ? '（' + rdK(k) + '）' : '') + '</span>';
+  }).join('');
+  const emperor = '<div class="emperor">' + portrait('嘉靖') + '<div class="reign"><b>嘉靖</b><span>第 '
+    + G.round + ' / ' + CFG.maxRounds + ' 轮</span></div><div class="minds">'
+    + (!G.over && !peek.length ? '<span>心思牌</span>' : '') + xs + '</div></div>';
   const ev = G.ev;
   const event = ev
-    ? '<div class="event">' + (EVENT[ev.k] ? '<img class="plate" src="' + EVENT[ev.k] + '" alt="">' : '') + '<div class="tag">第 ' + G.round + ' 轮朝局事件</div><h2>' + esc(ev.k) + '</h2><div class="opts"><div class="opt"><b>甲</b>' + esc(ev.A) + '</div><div class="opt"><b>乙</b>' + esc(ev.B) + '</div></div></div>'
+    ? '<div class="event">' + (EVENT[ev.k] ? '<img class="plate" src="' + EVENT[ev.k] + '" alt="">' : '')
+      + '<div class="heading"><span>朝局事件</span><h2>' + esc(ev.k) + '</h2></div>'
+      + '<div class="opts"><div class="opt"><b>甲</b>' + esc(ev.A) + '</div><div class="opt"><b>乙</b>' + esc(ev.B) + '</div></div></div>'
     : '<div class="event"><h2>准备中</h2></div>';
-  const pool = '<div class="pool"><span class="mute">官职池</span>' + (G.pool.length ? G.pool.map(o => '<span class="ch" title="' + esc(OFF[o]) + '">' + ico(o, 'sm') + esc(o) + '</span>').join('') : '<span class="mute">空</span>') + '</div>';
-  return '<div id="center"><div class="emperor"><span><img class="ruler" src="' + FACE.嘉靖 + '" alt=""><b>嘉靖</b>　第 ' + G.round + ' / ' + CFG.maxRounds + ' 轮</span><span>' + xs + '</span></div>' + event + pool + '</div>';
+  const jobs = G.pool.map(o => '<span class="ch" title="' + esc(OFF[o]) + '">' + ico(o, 'sm') + esc(o) + '</span>');
+  const pool = '<div class="pool"><span class="mute">官职池</span>' + (jobs.join('') || '空') + '</div>';
+  return '<div id="center">' + emperor + '<div class="paper">' + event + pool + '</div></div>';
 }
 
-function renderTable() {
+export function renderTable() {
   const G = S.G, n = G.ps.length;
   const anchor = G.me || G.ps[0];
-  const seats = G.ps.map(p => seatHTML(p, (p.id - anchor.id + n) % n, false)).join('');
-  const sel = selId !== null && selId !== anchor.id ? G.ps[selId] : null;
-  const corners = [1, 2, 3, 4].map(i => '<img class="corner c' + i + '" src="' + CORNER + '" alt="" aria-hidden="true">').join('');
-  $('table').innerHTML = corners + centerHTML() + seats + '<div id="seatDetail">' + (sel ? seatHTML(sel, 0, true) : '') + '</div>';
+  const seats = G.ps.map(p => seatHTML(p, (p.id - anchor.id + n) % n)).join('');
+  const sel = selId !== null && selId !== anchor.id && narrow.matches ? G.ps[selId] : null;
+  const corners = [1, 2, 3, 4].map(i => '<img class="corner c' + i + '" src="' + CORNER + '" alt="">').join('');
+  const table = $('table'), focus = table.contains(document.activeElement) ? document.activeElement.dataset : null;
+  table.innerHTML = corners + centerHTML() + seats + '<div id="seatDetail">' + (sel ? seatHTML(sel, 0, true) : '') + '</div>';
+  // 电脑行动或展开小卡会重画桌面，保留键盘焦点。
+  if (focus?.id) table.querySelector('.compact[data-id="' + focus.id + '"]')?.focus({ preventScroll: true });
+  if (focus?.person) table.querySelector('[data-person="' + focus.person + '"]')?.focus({ preventScroll: true });
 }
 
 /* ---------- 我的面板 ---------- */
@@ -118,12 +148,21 @@ function renderMe() {
   const G = S.G, me = G.me;
   if (me) {
     const tm = G.ps.filter(q => q !== me && me.know.fac[q.id]).map(q => q.c.k + '是' + q.fac);
-    $('meTask').innerHTML = (TASK[G.task[me.fac].k] ? '<img class="taskart" src="' + TASK[G.task[me.fac].k] + '" alt="">' : '') + '<b>' + ico(me.fac, 'sm') + me.fac + '任务 ' + esc(G.task[me.fac].k) + '</b>　' + esc(G.task[me.fac].d) + '<br><span class="mute">' + esc(taskProg(me.fac)) + '。对方不知道你们的任务。</span>';
-    $('meTeam').textContent = tm.length ? '已知 ' + tm.join('，') : '你不知道谁和你同阵营';
+    const task = G.task[me.fac];
+    $('meTask').innerHTML = '<div class="task-head">' + faction(me.fac) + '<span>阵营任务 · ' + (G.over ? '已公开' : '仅己方可见') + '</span></div>'
+      + '<div class="task-body"><div><h2>' + esc(task.k) + '</h2>' + esc(task.d) + '</div>'
+      + (TASK[task.k] ? '<img class="taskart" src="' + TASK[task.k] + '" alt="">' : '') + '</div>'
+      + '<div class="progress">' + esc(taskProg(me.fac)) + '</div>';
+    $('meTeam').textContent = G.over ? '' : (tm.length ? '已知 ' + tm.join('，') : '你不知道谁和你同阵营');
   }
+  $('scores').innerHTML = G.over && G.result
+    ? ['严党', '清流'].map(k => '<div>' + faction(k) + '<strong>' + G.result.t[k] + '</strong></div>').join('')
+      + '<b>' + (G.result.w ? G.result.w + '胜' : '平局') + '</b>'
+    : '';
 
   const pd = G.pend;
-  $('turnMsg').textContent = G.over ? '本局已结束。' : pd ? '轮到你了，选一个动作。' + (pd.canDbl ? '' : '（隐忍，可连做两个）') : (G.turn ? '等待 ' + G.turn.c.k + ' 行动……' : '');
+  $('turnMsg').textContent = G.over ? '本局已结束。' : pd ? (pd.canDbl ? '轮到你了' : '隐忍 · 可连做两个动作') : (G.turn ? '等待 ' + G.turn.c.k + ' 行动……' : '');
+  $('turnInfo').textContent = pd ? me.c.k + '　声望 ' + me.f + '　财富 ' + me.w : '';
   const btns = pd ? Object.keys(H).map(k => '<button ' + (k === '上疏' ? 'class="pri" ' : '') + 'data-a="' + k + '"' + (H[k].ok(pd.p) ? '' : ' disabled') + '>' + ico(k) + k + '</button>').join('')
     + (pd.p.c.t === '主动' ? '<button data-a="技能"' + (skillOK(pd.p) ? '' : ' disabled') + '>' + (ico(pd.p.c.s) || ico('技能')) + pd.p.c.s + '</button>' : '') : '';
 
@@ -140,13 +179,17 @@ function renderMe() {
     if (me2.bribed) L.push('你收的孝敬还在风险期，到你下次行动为止');
     const lr = G.hist.filter(h => h.r === G.round - 1);
     if (lr.length) L.push('上轮上疏：' + lr.map(h => h.w + (h.sg > 0 ? '赏' : h.sg < 0 ? '罚' : '无事')).join('，'));
-    L.push('任务 ' + G.task[me2.fac].k + '：' + taskProg(me2.fac));
     $('hint').innerHTML = '<b>眼下要紧的事</b><ul>' + L.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>';
-    $('hint').classList.add('on');
+    $('hint').classList.toggle('on', L.length > 0);
   } else $('hint').classList.remove('on');
 
-  $('acts').innerHTML = btns;
-  $('acts').querySelectorAll('button').forEach(b => b.onclick = () => clickAct(b.dataset.a));
+  // 取消选择后按钮会重画，键盘焦点应回到触发提问的动作。
+  const acts = $('acts'), focused = document.activeElement?.dataset.a;
+  acts.innerHTML = btns;
+  acts.querySelectorAll('button').forEach(b => {
+    b.onclick = () => clickAct(b.dataset.a);
+    if (b.dataset.a === focused) b.focus({ preventScroll: true });
+  });
   $('notes').innerHTML = G.notes.slice(-8).reverse().map(n => '<li>' + esc(noteTxt(n)) + '</li>').join('');
 }
 
