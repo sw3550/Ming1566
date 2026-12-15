@@ -1,5 +1,12 @@
-/* 颜色在这里统一定义。朱红是严党，青绿是清流，墨色是还不知道阵营。 */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141110);--ink:light-dark(#1b1715,#f1ebe4);--mute:light-dark(#6b625b,#a99f95);--red:#b3261e;--red2:light-dark(#fbe9e7,#3a1714);--jade:light-dark(#1f5f5b,#5fb3ac);--jade2:light-dark(#e3f0ee,#142826);--gold:#d9a400;--line:light-dark(#e6dfd8,#2f2926);--card:light-dark(#fbf9f7,#1d1917);--felt:light-dark(#efe6d8,#221d19);--seal:light-dark(#3b332d,#d8cfc4)}
+/* 颜色在这里统一定义，取自 docs/visual-plan.md：纸色、墨色、朱红、青绿、古铜。
+   朱红是严党，青绿是清流，墨色是还不知道阵营。 */
+:root{color-scheme:light dark;--bg:light-dark(#f7f1e5,#211d1a);--ink:light-dark(#251f1b,#f4ebdd);--mute:light-dark(#62574c,#c9bbaa);--red:#a33429;--red2:light-dark(#f4e0d6,#3a1c17);--jade:light-dark(#215f59,#85d4c6);--jade2:light-dark(#e4ece6,#172826);--gold:#bc934a;--line:light-dark(#dccdb4,#4a3e33);--card:light-dark(#fbf5e9,#2b2420);--felt:light-dark(#4a2f1c,#1a120d);--seal:light-dark(#3b332d,#d8cfc4);--fig:none}
+/* 图标是透明底的黑色剪影，夜间模式下把它调成纸色 */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--fig:brightness(0) invert(90%) sepia(15%) saturate(400%)}}
+:root[data-theme=dark]{--fig:brightness(0) invert(90%) sepia(15%) saturate(400%)}
+img{max-width:100%}
+.ic{width:20px;height:20px;object-fit:contain;vertical-align:-4px;margin-right:4px;filter:var(--fig);flex:none}
+.ic.sm{width:15px;height:15px;vertical-align:-2px;margin-right:3px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
@@ -9,11 +16,12 @@ button{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radiu
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 button:disabled{opacity:.4;cursor:not-allowed}
 button.pri{background:var(--red);color:#fff;border-color:var(--red)}
+button.pri .ic{filter:brightness(0) invert(95%)}
 .mute{color:var(--mute);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* 顶栏 */
-header{background:var(--red);color:#fff}
+header{background:#2c211c;color:#fff3de;border-bottom:3px double var(--gold)}
 header .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-block:14px}
 header h1{font-size:clamp(24px,5vw,36px)}
 header .ctl{display:flex;gap:8px;flex-wrap:wrap}
@@ -31,42 +39,49 @@ main.wrap{display:grid;gap:18px;padding-block:18px;grid-template-columns:minmax(
    电脑：四列三行，你坐正下方，其他人按行动顺序顺时针排开。
    手机：中间区域在最上面，其他五人缩成一排，你的卡放大在下面。
    s1 到 s5 是从你左手边开始、顺时针数的座位。 */
-#table{display:grid;gap:12px;background:var(--felt);border-radius:16px;padding:14px;
+#table{position:relative;display:grid;gap:12px;background:linear-gradient(#20120750,#20120770),url('../../assets/visual/table/table.webp') center/650px,var(--felt);border:1px solid #5c3f26;outline:1px solid #b8975d99;outline-offset:-6px;border-radius:8px;padding:14px;box-shadow:inset 0 0 38px #12080580;
   grid-template-columns:repeat(4,minmax(0,1fr));
   grid-template-areas:". s3 s4 ." "s2 c c s5" ". s1 me .";align-items:stretch}
 .pos1{grid-area:s1}.pos2{grid-area:s2}.pos3{grid-area:s3}.pos4{grid-area:s4}.pos5{grid-area:s5}.pos0{grid-area:me}
-#center{grid-area:c;display:grid;gap:10px;align-content:center}
+#center{grid-area:c;position:relative;display:grid;gap:10px;align-content:center}
+.corner{position:absolute;width:clamp(48px,7vw,96px);opacity:.7;pointer-events:none;filter:brightness(0) invert(68%) sepia(28%) saturate(600%) hue-rotate(355deg)}
+.corner.c1{left:12px;top:12px}.corner.c2{right:12px;top:12px;transform:scaleX(-1)}.corner.c3{left:12px;bottom:12px;transform:scaleY(-1)}.corner.c4{right:12px;bottom:12px;transform:scale(-1)}
 #seatDetail{grid-area:det;display:none}
 
 /* 中间：嘉靖、朝局事件、官职池 */
-.emperor{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--bg);border:1px solid var(--gold);border-radius:10px;padding:8px 12px;font-size:14px}
+.emperor{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#33261deb;color:#ffefd3;border:1px solid var(--gold);border-radius:6px;padding:6px 10px;font-size:14px}
+.emperor .mute{color:#e8d1aa}
+.ruler{width:30px;height:30px;object-fit:cover;object-position:50% 15%;border:1px solid var(--gold);border-radius:3px;vertical-align:middle;margin-right:8px}
 .emperor b{font-family:"Noto Serif SC",serif;font-size:18px}
-.xcard{display:inline-block;width:22px;height:30px;border-radius:4px;background:var(--gold);margin-left:4px;vertical-align:middle;border:2px solid var(--bg);outline:1px solid var(--gold)}
-.xopen{display:inline-block;border:1px solid var(--gold);border-radius:6px;padding:0 6px;margin-left:4px}
-.event{background:var(--jade2);border:2px solid var(--jade);border-radius:12px;padding:12px;display:grid;gap:8px}
+.xcard{display:inline-block;width:22px;height:30px;object-fit:cover;border-radius:3px;margin-left:4px;vertical-align:middle;outline:1px solid var(--gold)}
+.xopen{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--gold);border-radius:6px;padding:1px 6px 1px 2px;margin-left:4px}
+.xopen img{width:24px;height:24px;object-fit:cover;border-radius:3px}
+.event{background:var(--card);border:1px solid var(--gold);border-radius:6px;padding:0 12px 12px;display:grid;gap:8px;overflow:hidden}
+.event .plate{display:block;width:calc(100% + 24px);margin:0 -12px;aspect-ratio:2/1;object-fit:cover;border-bottom:1px solid var(--gold)}
 .event .tag{font-size:13px;color:var(--jade);font-weight:600}
 .event h2{font-size:clamp(26px,4vw,36px);color:var(--jade)}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .opt{background:var(--bg);border:1px solid var(--jade);border-radius:8px;padding:8px;font-size:14px}
 .opt b{font-family:"Noto Serif SC",serif;color:var(--jade);margin-right:6px}
-.pool{font-size:13px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.pool{font-size:13px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
 .pool .ch{cursor:help}
 
 /* 人物卡 */
 .seat{position:relative;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);display:grid;gap:6px;justify-items:center;text-align:center;align-content:start;cursor:default}
 .seat.now{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
 .seat.you{background:var(--red2)}
-.seal{width:60px;height:60px;border:2.5px solid var(--seal);color:var(--seal);border-radius:6px;display:grid;place-items:center;font-family:"Noto Serif SC",serif;font-weight:900;line-height:1.05;font-size:22px;padding:2px}
-.seal.n3{font-size:15px;letter-spacing:-.5px}
-.seal{white-space:nowrap}
-.seal.yan{border-color:var(--red);color:var(--red)}
-.seal.qing{border-color:var(--jade);color:var(--jade)}
-.seat .nm{font-family:"Noto Serif SC",serif;font-size:17px;font-weight:700}
+.seat{border-color:var(--gold);box-shadow:0 2px 5px #180d0690}
+/* 胸像 4:5。看得出阵营时，边框换成阵营色 */
+.face{width:64px;height:80px;object-fit:cover;object-position:50% 20%;border:2px solid var(--seal);border-radius:4px;background:var(--card)}
+.face.yan{border-color:var(--red)}
+.face.qing{border-color:var(--jade)}
+.seat .nm{font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;white-space:nowrap;line-height:1.2}
 .seat .sk{font-size:13px;font-weight:600}
 .seat .sd{font-size:12px;color:var(--mute);line-height:1.4}
 .seat .nums{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font-size:13px}
 .seat .f{font-size:20px;font-weight:600}
 .pill{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12px}
+.pill.yan .ic,.pill.qing .ic{filter:brightness(0) invert(100%)}
 .pill.yan{background:var(--red);border-color:var(--red);color:#fff}.pill.qing{background:var(--jade);border-color:var(--jade);color:#fff}
 .seat .a{font-size:12px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
 .ch{border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--card)}
@@ -84,21 +99,25 @@ main.wrap{display:grid;gap:18px;padding-block:18px;grid-template-columns:minmax(
 @media(max-width:699px){
   #table{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-areas:"c c c c c" "s1 s2 s3 s4 s5" "det det det det det" "me me me me me";gap:8px;padding:10px}
   .seat:not(.pos0):not(.full){padding:6px 2px;gap:2px;cursor:pointer}
-  .seat:not(.pos0):not(.full) .seal{width:40px;height:40px;font-size:15px;border-width:2px}
-  .seat:not(.pos0):not(.full) .seal.n3{font-size:11px;letter-spacing:-.5px}
-  .seat:not(.pos0):not(.full) :is(.nm,.sk,.sd,.a,.off){display:none}
+  .seat:not(.pos0):not(.full) .face{width:40px;height:40px;border-width:2px}
+  .seat:not(.pos0):not(.full) .nm{font-size:13px}
+  .seat:not(.pos0):not(.full) .nm .ic,.seat:not(.pos0):not(.full) .nums .ic{display:none}
+  .seat:not(.pos0):not(.full) :is(.sk,.sd,.a,.off){display:none}
+  .corner{display:none}
+  .event .plate{aspect-ratio:auto;height:140px}
   .seat:not(.pos0):not(.full) .f{font-size:16px}
   .seat.sel{border-color:var(--jade);box-shadow:0 0 0 2px var(--jade)}
   #seatDetail{display:block}
   #seatDetail .seat{cursor:default}
-  .pos0 .seal{width:76px;height:76px;font-size:28px}
-  .pos0 .seal.n3{font-size:22px}
+  .pos0 .face{width:76px;height:95px}
   .event h2{font-size:28px}
 }
 @media(min-width:700px) and (max-width:999px){#table{gap:10px}}
 
 /* 我的面板 */
-#meTask{font-size:15px}
+#meTask{font-size:15px;display:flow-root}
+.taskart{float:right;width:42%;max-width:160px;aspect-ratio:2/1;object-fit:cover;border:1px solid var(--gold);border-radius:4px;margin:0 0 6px 10px}
+#acts button{display:inline-flex;align-items:center}
 #meTeam{margin-top:4px}
 #acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 #turnMsg{margin-top:10px;font-weight:600;color:var(--red)}
@@ -118,6 +137,8 @@ details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;backgr
 summary{cursor:pointer;font-weight:600;min-height:32px}
 .xs{display:grid;gap:6px;font-size:14px;margin-top:8px}
 .xs b{font-family:"Noto Serif SC",serif}
+.xrow{display:grid;grid-template-columns:40px 1fr;gap:8px;align-items:start}
+.xrow img{width:40px;height:40px;object-fit:cover;border-radius:4px}
 table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
 td,th{text-align:left;padding:5px 4px;border-bottom:1px solid var(--line)}
 

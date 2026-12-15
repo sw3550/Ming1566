@@ -8,12 +8,13 @@ import { skillOK } from '../engine/actions.js';
 import { taskProg } from '../engine/game.js';
 import { $, esc } from './dom.js';
 import { H, clickAct } from './human.js';
+import { FACE, EVENT, THOUGHT, TASK, BACK, CORNER, ico } from './art.js';
 
 // 开局画一次：心思牌说明、规则速览
 export function renderStatic() {
   const G = S.G;
   $('xsList').innerHTML = '<div class="mute">每张心思有两种理解，开局随机定一种，谁都不知道是哪种。</div>'
-    + XS.map(x => '<div><b>' + x.k + '</b>　可能是' + x.v[0] + '，' + x.v[1] + '；也可能是' + x.w[0] + '，' + x.w[1] + '。</div>').join('')
+    + XS.map(x => '<div class="xrow"><img src="' + THOUGHT[x.k] + '" alt=""><span><b>' + x.k + '</b>　可能是' + x.v[0] + '，' + x.v[1] + '；也可能是' + x.w[0] + '，' + x.w[1] + '。</span></div>').join('')
     + '<div class="mute">恶贪墨两种理解都会罚本轮收孝敬的人 1 声望。</div>';
   const mode = G.mode === 'seal' ? '本局是密封上疏，主张到轮末才揭晓。' : '本局是跟风递减。一人选对拿全额；n 人选同一主张都对时，每人拿全额×2÷(n+1)，最少 1。受罚不分摊。';
   const R = [
@@ -39,7 +40,7 @@ export function render() {
   $('status').textContent = (G.over ? '本局结束' : '第 ' + G.round + ' / ' + CFG.maxRounds + ' 轮 · 目标 ' + CFG.target + ' 声望') + ' · ' + (G.mode === 'seal' ? '密封上疏' : '跟风递减');
   renderTable();
   renderMe();
-  $('hist').innerHTML = G.hist.slice().reverse().map(h => '<tr><td>' + h.r + '</td><td>' + esc(h.w) + '</td><td>' + esc(h.o) + '</td><td class="' + (h.sg > 0 ? 'up' : h.sg < 0 ? 'dn' : '') + '">' + (h.sg > 0 ? '受赏' : h.sg < 0 ? '受罚' : '无事') + '</td></tr>').join('');
+  $('hist').innerHTML = G.hist.slice().reverse().map(h => '<tr><td>' + h.r + '</td><td>' + esc(h.w) + '</td><td>' + esc(h.o) + '</td><td class="' + (h.sg > 0 ? 'up' : h.sg < 0 ? 'dn' : '') + '">' + ico(h.sg > 0 ? '受赏' : h.sg < 0 ? '受罚' : '无事', 'sm') + (h.sg > 0 ? '受赏' : h.sg < 0 ? '受罚' : '无事') + '</td></tr>').join('');
 }
 
 /* ---------- 桌面 ---------- */
@@ -71,16 +72,17 @@ function seatHTML(p, pos, full) {
   const delta = p.f !== p.f0 ? '<span class="d ' + (p.f > p.f0 ? 'up' : 'dn') + '">本轮' + (p.f > p.f0 ? '+' : '') + (p.f - p.f0) + '</span>' : '';
   const pills = [];
   if (p.human) pills.push('<span class="pill">你</span>');
-  if (known && (G.over || p !== me)) pills.push('<span class="pill' + facCls + '">' + p.fac + '</span>');
-  pills.push('<span class="pill">' + (p.off ? esc(p.off) : '无官职') + '</span>');
-  if (p.human || G.over) pills.push('<span class="pill">财富 ' + p.w + '</span>');
+  if (known && (G.over || p !== me)) pills.push('<span class="pill' + facCls + '">' + ico(p.fac, 'sm') + p.fac + '</span>');
+  pills.push('<span class="pill">' + (p.off ? ico(p.off, 'sm') + esc(p.off) : '无官职') + '</span>');
+  if (p.human || G.over) pills.push('<span class="pill">' + ico('财富', 'sm') + '财富 ' + p.w + '</span>');
   const acts = (p.alog || []).slice(-3).map(x => '<span class="ch' + (x.r === G.round ? ' cur' : '') + '">' + x.r + ' ' + esc(x.t) + '</span>').join('') || '<span class="mute">还没行动</span>';
   const cls = 'seat' + (full ? ' full' : ' pos' + pos) + (p === G.turn ? ' now' : '') + (p.human ? ' you' : '') + (!full && p.id === selId ? ' sel' : '') + fl.cls;
   return '<div class="' + cls + '" data-id="' + p.id + '"' + fl.style + (full ? '' : ' title="' + esc(p.c.k + ' · ' + p.c.s + '：' + p.c.d) + '"') + '>'
-    + '<div class="seal' + facCls + (p.c.k.length > 2 ? ' n3' : '') + '">' + esc(p.c.k) + '</div>'
+    + '<img class="face' + facCls + '" src="' + FACE[p.c.k] + '" alt="">'
+    + '<div class="nm">' + esc(p.c.k) + (p === G.turn ? ico('当前回合', 'sm') : '') + '</div>'
     + '<div class="sk">' + esc(p.c.s) + ' · ' + p.c.t + '</div>'
     + '<div class="sd">' + esc(p.c.d) + '</div>'
-    + '<div class="nums"><span>声望 <span class="f">' + p.f + '</span></span>' + delta + '</div>'
+    + '<div class="nums"><span>' + ico('声望', 'sm') + '声望 <span class="f">' + p.f + '</span></span>' + delta + '</div>'
     + '<div class="nums off">' + pills.join('') + '</div>'
     + '<div class="a">' + acts + '</div>'
     + '</div>';
@@ -89,17 +91,17 @@ function seatHTML(p, pos, full) {
 function centerHTML() {
   const G = S.G, me = G.me;
   let xs;
-  if (G.over) xs = G.xs.map(k => '<span class="xopen">' + nmK(k) + '（' + rdK(k) + '）</span>').join('');
+  if (G.over) xs = G.xs.map(k => '<span class="xopen"><img src="' + THOUGHT[nmK(k)] + '" alt="">' + nmK(k) + '（' + rdK(k) + '）</span>').join('');
   else {
     const pk = me ? me.know.peek : [];
-    xs = '<span class="mute">心思牌</span>' + G.xs.map(k => pk.includes(k) ? '<span class="xopen">' + nmK(k) + '</span>' : '<span class="xcard" title="扣着的心思牌"></span>').join('');
+    xs = '<span class="mute">心思牌</span>' + G.xs.map(k => pk.includes(k) ? '<span class="xopen"><img src="' + THOUGHT[nmK(k)] + '" alt="">' + nmK(k) + '</span>' : '<img class="xcard" src="' + BACK + '" alt="扣着的心思牌" title="扣着的心思牌">').join('');
   }
   const ev = G.ev;
   const event = ev
-    ? '<div class="event"><div class="tag">第 ' + G.round + ' 轮朝局事件</div><h2>' + esc(ev.k) + '</h2><div class="opts"><div class="opt"><b>甲</b>' + esc(ev.A) + '</div><div class="opt"><b>乙</b>' + esc(ev.B) + '</div></div></div>'
+    ? '<div class="event">' + (EVENT[ev.k] ? '<img class="plate" src="' + EVENT[ev.k] + '" alt="">' : '') + '<div class="tag">第 ' + G.round + ' 轮朝局事件</div><h2>' + esc(ev.k) + '</h2><div class="opts"><div class="opt"><b>甲</b>' + esc(ev.A) + '</div><div class="opt"><b>乙</b>' + esc(ev.B) + '</div></div></div>'
     : '<div class="event"><h2>准备中</h2></div>';
-  const pool = '<div class="pool"><span class="mute">官职池</span>' + (G.pool.length ? G.pool.map(o => '<span class="ch" title="' + esc(OFF[o]) + '">' + esc(o) + '</span>').join('') : '<span class="mute">空</span>') + '</div>';
-  return '<div id="center"><div class="emperor"><span><b>嘉靖</b>　第 ' + G.round + ' / ' + CFG.maxRounds + ' 轮</span><span>' + xs + '</span></div>' + event + pool + '</div>';
+  const pool = '<div class="pool"><span class="mute">官职池</span>' + (G.pool.length ? G.pool.map(o => '<span class="ch" title="' + esc(OFF[o]) + '">' + ico(o, 'sm') + esc(o) + '</span>').join('') : '<span class="mute">空</span>') + '</div>';
+  return '<div id="center"><div class="emperor"><span><img class="ruler" src="' + FACE.嘉靖 + '" alt=""><b>嘉靖</b>　第 ' + G.round + ' / ' + CFG.maxRounds + ' 轮</span><span>' + xs + '</span></div>' + event + pool + '</div>';
 }
 
 function renderTable() {
@@ -107,7 +109,8 @@ function renderTable() {
   const anchor = G.me || G.ps[0];
   const seats = G.ps.map(p => seatHTML(p, (p.id - anchor.id + n) % n, false)).join('');
   const sel = selId !== null && selId !== anchor.id ? G.ps[selId] : null;
-  $('table').innerHTML = centerHTML() + seats + '<div id="seatDetail">' + (sel ? seatHTML(sel, 0, true) : '') + '</div>';
+  const corners = [1, 2, 3, 4].map(i => '<img class="corner c' + i + '" src="' + CORNER + '" alt="" aria-hidden="true">').join('');
+  $('table').innerHTML = corners + centerHTML() + seats + '<div id="seatDetail">' + (sel ? seatHTML(sel, 0, true) : '') + '</div>';
 }
 
 /* ---------- 我的面板 ---------- */
@@ -115,14 +118,14 @@ function renderMe() {
   const G = S.G, me = G.me;
   if (me) {
     const tm = G.ps.filter(q => q !== me && me.know.fac[q.id]).map(q => q.c.k + '是' + q.fac);
-    $('meTask').innerHTML = '<b>' + me.fac + '任务 ' + esc(G.task[me.fac].k) + '</b>　' + esc(G.task[me.fac].d) + '<br><span class="mute">' + esc(taskProg(me.fac)) + '。对方不知道你们的任务。</span>';
+    $('meTask').innerHTML = (TASK[G.task[me.fac].k] ? '<img class="taskart" src="' + TASK[G.task[me.fac].k] + '" alt="">' : '') + '<b>' + ico(me.fac, 'sm') + me.fac + '任务 ' + esc(G.task[me.fac].k) + '</b>　' + esc(G.task[me.fac].d) + '<br><span class="mute">' + esc(taskProg(me.fac)) + '。对方不知道你们的任务。</span>';
     $('meTeam').textContent = tm.length ? '已知 ' + tm.join('，') : '你不知道谁和你同阵营';
   }
 
   const pd = G.pend;
   $('turnMsg').textContent = G.over ? '本局已结束。' : pd ? '轮到你了，选一个动作。' + (pd.canDbl ? '' : '（隐忍，可连做两个）') : (G.turn ? '等待 ' + G.turn.c.k + ' 行动……' : '');
-  const btns = pd ? Object.keys(H).map(k => '<button ' + (k === '上疏' ? 'class="pri" ' : '') + 'data-a="' + k + '"' + (H[k].ok(pd.p) ? '' : ' disabled') + '>' + k + '</button>').join('')
-    + (pd.p.c.t === '主动' ? '<button data-a="技能"' + (skillOK(pd.p) ? '' : ' disabled') + '>' + pd.p.c.s + '</button>' : '') : '';
+  const btns = pd ? Object.keys(H).map(k => '<button ' + (k === '上疏' ? 'class="pri" ' : '') + 'data-a="' + k + '"' + (H[k].ok(pd.p) ? '' : ' disabled') + '>' + ico(k) + k + '</button>').join('')
+    + (pd.p.c.t === '主动' ? '<button data-a="技能"' + (skillOK(pd.p) ? '' : ' disabled') + '>' + (ico(pd.p.c.s) || ico('技能')) + pd.p.c.s + '</button>' : '') : '';
 
   // 眼下要紧的事
   if (pd) {

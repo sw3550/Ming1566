@@ -41,8 +41,9 @@ src/
     render.js       把状态画到网页上
     human.js        真人玩家的动作按钮
     dom.js          弹窗、提示条、新手提示
+    art.js          按中文名找美术图（人物、事件、心思牌、图标）
     style.css       样式
-assets/             以后放卡牌图、头像、背景图
+assets/visual/      美术图（WebP），清单见 docs/visual-assets.json
 tests/
   simulate.js       自动对局模拟
 docs/               设计文档
@@ -54,7 +55,8 @@ docs/               设计文档
 - 改人物、心思、事件、官职的文字：`src/data/` 里对应的文件
 - 改技能效果：在 `src/engine/` 里搜人物名
 - 让电脑玩家更爱弹劾或更会猜心思：`src/ai/ai.js`
-- 改界面和图形：`src/ui/render.js` 和 `src/ui/style.css`，图片放 `assets/`
+- 改界面和图形：`src/ui/render.js` 和 `src/ui/style.css`
+- 换图或加图：图片放 `assets/visual/`，再在 `src/ui/art.js` 里登记
 
 改完规则后跑一次 `npm test`，确认没有报错，胜率和平均轮数也没有变得离谱。
 
