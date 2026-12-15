@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大明王朝1566 卡牌原型</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header><div class="wrap">
+  <div><h1>大明王朝1566</h1><div id="status">原型 · 6 人局</div></div>
+  <div class="ctl"><button id="btnSpeed">速度 正常</button><button id="btnTip">重看提示</button><button id="btnNew">新开一局</button></div>
+</div></header>
+
+<section id="evt"><div class="wrap">
+  <div class="tag" id="evtTag">朝局事件</div>
+  <h2 id="evtName">准备中</h2>
+  <div class="opts"><div class="opt"><b>甲</b><span id="optA"></span></div><div class="opt"><b>乙</b><span id="optB"></span></div></div>
+</div></section>
+
+<main class="wrap">
+<div class="col">
+  <section class="panel" id="me">
+    <div class="row"><span class="big" id="meName"></span><span id="meFac"></span></div>
+    <div class="mute" id="meSkill"></div>
+    <div class="mute" id="meOffice"></div>
+    <div id="meTask"></div>
+    <div class="row stats"><span>财富 <span class="stat" id="meW"></span></span><span>声望 <span class="stat" id="meF"></span></span><span class="mute" id="meTeam"></span></div>
+    <div id="turnMsg"></div>
+    <div id="hint"></div>
+    <div id="acts"></div>
+    <ul id="notes"></ul>
+  </section>
+
+  <section class="panel"><h3>朝堂</h3><div id="plist"></div>
+  <p class="mute note">声望公开，财富和阵营不公开。阵营总分只有游戏结束时揭晓。</p></section>
+</div>
+
+<div class="col side">
+  <section class="panel"><div class="loghead"><h3>朝报</h3><button id="btnCopy">复制本局记录</button></div><ul id="log"></ul></section>
+  <details><summary>心思牌（8 张里藏着 2 张）</summary><div class="xs" id="xsList"></div></details>
+  <details><summary>上疏记录</summary><div class="scroll"><table><thead><tr><th>轮</th><th>人物</th><th>主张</th><th>结果</th></tr></thead><tbody id="hist"></tbody></table></div></details>
+  <details><summary>规则速览</summary><div class="xs" id="rules"></div></details>
+</div>
+</main>
+
+<div id="toast" aria-live="polite"></div>
+<div id="modal" role="dialog" aria-modal="true"><div id="mbox"><h3 id="mt"></h3><div id="md" class="mute"></div><div id="mbtns"></div></div></div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
