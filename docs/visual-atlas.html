@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大明王朝 1566 · 素材全览</title>
+<style>
+:root{color-scheme:light;--paper:#f7f0e2;--ink:#2d231d;--clay:#8f3628;--line:#cdbda3;--weak:#715844;--song:"Noto Serif SC","Songti SC",STSong,SimSun,serif}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#29211c;color:var(--ink);font:16px/1.45 "Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif}a{color:inherit;text-decoration:none}
+#plate,nav{max-width:1512px;margin:auto}nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:#f7ecd4;font-size:15px;padding:14px 24px}nav a,nav button{font:inherit;color:inherit;padding:6px 10px;border:1px solid #9b8162;background:transparent;cursor:pointer;border-radius:2px}nav div{display:flex;flex-wrap:wrap;gap:8px}
+#plate{background:var(--paper);padding:0 44px 24px}
+header,footer,.line,figcaption,.stamp,.head,.block-title{display:flex;align-items:center}
+header{background:linear-gradient(100deg,#27180fe0,#372114be),url('../assets/visual/table/table.webp') center/720px;color:#fdf1d8;justify-content:space-between;gap:12px;margin:0 -44px;padding:31px 44px 27px;border-bottom:5px double #b58855}
+.stamp{flex:none;justify-content:center;writing-mode:vertical-rl;letter-spacing:.18em;background:#953626;border:1px solid #edc299;outline:1px solid #bd7753;outline-offset:3px;color:#fff2d7;padding:6px 6px 3px;font:700 21px/1.1 var(--song)}
+h1,h2,figure,p{margin:0}.head{gap:23px}
+h1{font:700 42px/1.1 var(--song);letter-spacing:.08em}h1 i{font:normal 36px Georgia,serif;letter-spacing:.03em}
+.head p{margin-top:8px;font-size:15px;letter-spacing:.26em;color:#e7c798}
+.totals{font-size:15px;color:#e7c798;text-align:right;white-space:nowrap}.totals strong{display:block;font:700 25px/1.25 var(--song);color:#fff0d1;margin-bottom:5px}
+.block-title{gap:13px;margin:22px 0 10px}.block-title h2{font:700 24px/1.3 var(--song);letter-spacing:.07em}
+.block-title .rank{flex:none;font:normal 20px/1.2 Georgia,serif;color:var(--clay);border-right:1px solid var(--line);padding-right:12px}
+.block-title p{margin-left:auto;color:var(--weak);font-size:14px}
+.block-title:after{content:"";height:1px;background:var(--line);order:2;flex:1}
+.block-title p{order:3}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:12px 14px}
+.tile{display:block}.tile:focus-visible,.tile:hover{outline:3px solid var(--clay);outline-offset:3px}
+figure{height:100%}
+.art{display:grid;place-items:center;position:relative;overflow:hidden;background:#eee3cf}
+.art img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.art:after{content:"";position:absolute;inset:0;border:1px solid #60380e40;pointer-events:none}
+figcaption{justify-content:space-between;gap:5px;padding:7px 1px 0;line-height:1.1}
+figcaption b{font:700 19px/1.15 var(--song);letter-spacing:.03em}
+figcaption small{font:14px Georgia,serif;color:var(--weak);letter-spacing:.04em}
+.faces .art{aspect-ratio:4/5}.scenes .art,.tasks .art{aspect-ratio:2}.thoughts .art{aspect-ratio:1}
+.tagline{font-size:13px;color:var(--weak);margin-top:4px;padding-left:1px}
+.icons .grid{gap:9px}.icons figure{padding:11px 4px 10px;background:#efe4d0;border-block:1px solid #dbc7a7}
+.icons .art{width:56px;height:56px;margin:auto;background:transparent}.icons .art:after{border:0}
+.icons .art img{object-fit:contain}.icons figcaption{padding-top:7px;justify-content:center;flex-direction:column;gap:3px;text-align:center}
+.icons b{font:600 16px/1.35 "Noto Sans SC","Microsoft YaHei",sans-serif;letter-spacing:0}
+.icons small{font-size:13px}.pair{display:grid;grid-template-columns:5fr 3fr;gap:20px}
+footer{justify-content:space-between;gap:12px;border-top:3px double var(--line);margin-top:24px;padding-top:16px;color:var(--weak);font-size:14px}
+footer strong{font:700 17px var(--song);color:var(--clay);letter-spacing:.08em}
+@media screen and (max-width:1180px){
+#plate{padding-inline:25px}header{margin-inline:-25px;padding:26px 25px}.grid{gap:14px 10px}.icons b{font-size:14px}
+}
+@media screen and (max-width:970px){
+.grid{grid-template-columns:repeat(4,1fr)}.faces .grid{grid-template-columns:repeat(6,1fr)}
+.scenes .grid,.tasks .grid{grid-template-columns:repeat(3,1fr)}.actions .grid,.skills .grid{grid-template-columns:repeat(5,1fr)}.tools .grid{grid-template-columns:repeat(3,1fr)}.pair{display:block}h1{font-size:35px}.block-title{gap:10px}.block-title h2{font-size:22px}figcaption b{font-size:17px}.totals{display:none}
+}
+@media screen and (max-width:640px){
+#plate{padding-inline:14px}header{margin-inline:-14px;padding:22px 18px}.head{gap:14px}h1{font-size:26px}h1 i{font-size:23px}
+.head p{font-size:13px;letter-spacing:.12em}.stamp{font-size:16px}.faces .grid,.tools .grid{grid-template-columns:repeat(3,1fr)}
+.scenes .grid,.tasks .grid,.actions .grid,.icons .grid{grid-template-columns:repeat(2,1fr)}
+.skills .grid,.tools .grid{grid-template-columns:repeat(3,1fr)}.thoughts .grid{grid-template-columns:repeat(4,1fr)}.thoughts figcaption{flex-direction:column}
+.icons .art{width:44px;height:44px}.tagline{font-size:12px}.block-title p{display:none}.block-title h2{font-size:21px}figcaption b{font-size:16px}figcaption small{font-size:12px}footer,nav{flex-wrap:wrap;font-size:13px}nav{padding:12px}
+}
+@media screen and (max-width:360px){.thoughts .grid{grid-template-columns:repeat(2,1fr)}.faces figcaption{flex-wrap:wrap;gap:2px}.grid{gap:12px 7px}}
+@media print{
+@page{size:A3 portrait;margin:5mm}
+body{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:white}
+nav{display:none}#plate{width:1512px;zoom:.60}section,figure{break-inside:avoid}
+}
+</style>
+</head><body>
+<nav><span>点任一图片可查看大图、提示词与对应的游戏资料。</span><div><a href="visual-gallery.html">图录</a><a href="visual-table.html">牌桌样张</a><a href="visual-atlas.webp" download>下载总览图 ↓</a></div></nav>
+<main id="plate">
+<header><div class="head"><span class="stamp">大明</span><div><h1>大明王朝 <i>1566</i></h1><p>朝堂图录　·　预制美术素材</p></div></div>
+<div class="totals"><strong>八十一项选图</strong>第三版　／　人物、朝局与案头器物</div></header>
+<section class="faces"><div class="block-title"><span class="rank">01</span><h2>人物</h2><p>十七名可扮演人物与嘉靖</p></div>
+<div class="grid" style="--cols:9"><a class="tile" href="visual-gallery.html#P01" data-asset="P01"><figure><div class="art"><img src="../assets/visual/portraits/hai-rui.webp" alt="" width="1122" height="1402"></div><figcaption><b>海瑞</b><small>P01</small></figcaption><p class="tagline">铁面 · 触发</p></figure></a>
+<a class="tile" href="visual-gallery.html#P02" data-asset="P02"><figure><div class="art"><img src="../assets/visual/portraits/gao-gong.webp" alt="" width="1122" height="1402"></div><figcaption><b>高拱</b><small>P02</small></figcaption><p class="tagline">裕邸旧臣 · 触发</p></figure></a>
+<a class="tile" href="visual-gallery.html#P03" data-asset="P03"><figure><div class="art"><img src="../assets/visual/portraits/zhang-juzheng-v2.webp" alt="" width="1122" height="1402"></div><figcaption><b>张居正</b><small>P03</small></figcaption><p class="tagline">隐忍 · 主动</p></figure></a>
+<a class="tile" href="visual-gallery.html#P04" data-asset="P04"><figure><div class="art"><img src="../assets/visual/portraits/xu-jie.webp" alt="" width="1122" height="1402"></div><figcaption><b>徐阶</b><small>P04</small></figcaption><p class="tagline">借刀 · 触发</p></figure></a>
+<a class="tile" href="visual-gallery.html#P05" data-asset="P05"><figure><div class="art"><img src="../assets/visual/portraits/yan-song.webp" alt="" width="1122" height="1402"></div><figcaption><b>严嵩</b><small>P05</small></figcaption><p class="tagline">揣摩 · 主动</p></figure></a>
+<a class="tile" href="visual-gallery.html#P06" data-asset="P06"><figure><div class="art"><img src="../assets/visual/portraits/yan-shifan.webp" alt="" width="1122" height="1402"></div><figcaption><b>严世蕃</b><small>P06</small></figcaption><p class="tagline">巨贪 · 触发</p></figure></a>
+<a class="tile" href="visual-gallery.html#P07" data-asset="P07"><figure><div class="art"><img src="../assets/visual/portraits/hu-zongxian-v3.webp" alt="" width="1122" height="1402"></div><figcaption><b>胡宗宪</b><small>P07</small></figcaption><p class="tagline">周旋 · 触发</p></figure></a>
+<a class="tile" href="visual-gallery.html#P08" data-asset="P08"><figure><div class="art"><img src="../assets/visual/portraits/lyu-fang-v2.webp" alt="" width="1122" height="1402"></div><figcaption><b>吕芳</b><small>P08</small></figcaption><p class="tagline">庇护 · 主动</p></figure></a>
+<a class="tile" href="visual-gallery.html#P09" data-asset="P09"><figure><div class="art"><img src="../assets/visual/portraits/yang-jinshui-v2.webp" alt="" width="1122" height="1402"></div><figcaption><b>杨金水</b><small>P09</small></figcaption><p class="tagline">织造 · 触发</p></figure></a>
+<a class="tile" href="visual-gallery.html#P10" data-asset="P10"><figure><div class="art"><img src="../assets/visual/portraits/shen-yishi-v2.webp" alt="" width="1122" height="1402"></div><figcaption><b>沈一石</b><small>P10</small></figcaption><p class="tagline">商路 · 触发</p></figure></a>
+<a class="tile" href="visual-gallery.html#P11" data-asset="P11"><figure><div class="art"><img src="../assets/visual/portraits/zheng-michang.webp" alt="" width="1122" height="1402"></div><figcaption><b>郑泌昌</b><small>P11</small></figcaption><p class="tagline">推诿 · 触发</p></figure></a>
+<a class="tile" href="visual-gallery.html#P12" data-asset="P12"><figure><div class="art"><img src="../assets/visual/portraits/he-maocai.webp" alt="" width="1122" height="1402"></div><figcaption><b>何茂才</b><small>P12</small></figcaption><p class="tagline">抄没 · 触发</p></figure></a>
+<a class="tile" href="visual-gallery.html#P13" data-asset="P13"><figure><div class="art"><img src="../assets/visual/portraits/zhu-qi-v3.webp" alt="" width="1122" height="1402"></div><figcaption><b>朱七</b><small>P13</small></figcaption><p class="tagline">缇骑 · 触发</p></figure></a>
+<a class="tile" href="visual-gallery.html#P14" data-asset="P14"><figure><div class="art"><img src="../assets/visual/portraits/qi-dazhu-v2.webp" alt="" width="1122" height="1402"></div><figcaption><b>齐大柱</b><small>P14</small></figcaption><p class="tagline">肝胆 · 触发</p></figure></a>
+<a class="tile" href="visual-gallery.html#P15" data-asset="P15"><figure><div class="art"><img src="../assets/visual/portraits/yun-niang-v2.webp" alt="" width="1122" height="1402"></div><figcaption><b>芸娘</b><small>P15</small></figcaption><p class="tagline">知音 · 主动</p></figure></a>
+<a class="tile" href="visual-gallery.html#P16" data-asset="P16"><figure><div class="art"><img src="../assets/visual/portraits/zhao-zhenji-v2.webp" alt="" width="1122" height="1402"></div><figcaption><b>赵贞吉</b><small>P16</small></figcaption><p class="tagline">天子门生 · 触发</p></figure></a>
+<a class="tile" href="visual-gallery.html#P17" data-asset="P17"><figure><div class="art"><img src="../assets/visual/portraits/li-yuhu-v3.webp" alt="" width="1122" height="1402"></div><figcaption><b>李玉湖</b><small>P17</small></figcaption><p class="tagline">营救 · 主动</p></figure></a>
+<a class="tile" href="visual-gallery.html#P18" data-asset="P18"><figure><div class="art"><img src="../assets/visual/portraits/jiajing-v2.webp" alt="" width="1122" height="1402"></div><figcaption><b>嘉靖</b><small>P18</small></figcaption><p class="tagline">皇帝 · 朝局中心</p></figure></a></div></section>
+<section class="scenes"><div class="block-title"><span class="rank">02</span><h2>朝局事件</h2><p>每件朝局共用一幅画，甲乙主张分列</p></div>
+<div class="grid" style="--cols:5"><a class="tile" href="visual-gallery.html#E01" data-asset="E01"><figure><div class="art"><img src="../assets/visual/events/mulberry.webp" alt="" width="1774" height="887"></div><figcaption><b>改稻为桑</b><small>E01</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#E02" data-asset="E02"><figure><div class="art"><img src="../assets/visual/events/flooded-fields-v2.webp" alt="" width="1774" height="887"></div><figcaption><b>毁堤淹田</b><small>E02</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#E03" data-asset="E03"><figure><div class="art"><img src="../assets/visual/events/coastal-alarm.webp" alt="" width="1774" height="887"></div><figcaption><b>倭寇犯境</b><small>E03</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#E04" data-asset="E04"><figure><div class="art"><img src="../assets/visual/events/temple.webp" alt="" width="1774" height="887"></div><figcaption><b>修宫观</b><small>E04</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#E05" data-asset="E05"><figure><div class="art"><img src="../assets/visual/events/omen.webp" alt="" width="1774" height="887"></div><figcaption><b>献祥瑞</b><small>E05</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#E06" data-asset="E06"><figure><div class="art"><img src="../assets/visual/events/northern-alarm.webp" alt="" width="1774" height="887"></div><figcaption><b>北边告急</b><small>E06</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#E07" data-asset="E07"><figure><div class="art"><img src="../assets/visual/events/first-snow.webp" alt="" width="1774" height="887"></div><figcaption><b>天降瑞雪</b><small>E07</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#E08" data-asset="E08"><figure><div class="art"><img src="../assets/visual/events/official-records.webp" alt="" width="1774" height="887"></div><figcaption><b>百官行述</b><small>E08</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#E09" data-asset="E09"><figure><div class="art"><img src="../assets/visual/events/maritime-trade.webp" alt="" width="1774" height="887"></div><figcaption><b>开海禁</b><small>E09</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#E10" data-asset="E10"><figure><div class="art"><img src="../assets/visual/events/stipends-v2.webp" alt="" width="1774" height="887"></div><figcaption><b>宗室请禄</b><small>E10</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#E11" data-asset="E11"><figure><div class="art"><img src="../assets/visual/events/palace-fire.webp" alt="" width="1774" height="887"></div><figcaption><b>宫中失火</b><small>E11</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#E12" data-asset="E12"><figure><div class="art"><img src="../assets/visual/events/exams-v2.webp" alt="" width="1774" height="887"></div><figcaption><b>科场舞弊</b><small>E12</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#E13" data-asset="E13"><figure><div class="art"><img src="../assets/visual/events/yellow-river.webp" alt="" width="1774" height="887"></div><figcaption><b>黄河决口</b><small>E13</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#E14" data-asset="E14"><figure><div class="art"><img src="../assets/visual/events/frontier-pay.webp" alt="" width="1774" height="887"></div><figcaption><b>边将请饷</b><small>E14</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#E15" data-asset="E15"><figure><div class="art"><img src="../assets/visual/events/drought.webp" alt="" width="1774" height="887"></div><figcaption><b>京畿大旱</b><small>E15</small></figcaption></figure></a></div></section>
+<section class="thoughts"><div class="block-title"><span class="rank">03</span><h2>嘉靖的心思</h2><p>每张心思有两种理解</p></div>
+<div class="grid" style="--cols:8"><a class="tile" href="visual-gallery.html#X01" data-asset="X01"><figure><div class="art"><img src="../assets/visual/thoughts/treasury.webp" alt="" width="1254" height="1254"></div><figcaption><b>国库空</b><small>X01</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#X02" data-asset="X02"><figure><div class="art"><img src="../assets/visual/thoughts/longevity.webp" alt="" width="1254" height="1254"></div><figcaption><b>求长生</b><small>X02</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#X03" data-asset="X03"><figure><div class="art"><img src="../assets/visual/thoughts/face.webp" alt="" width="1254" height="1254"></div><figcaption><b>好面子</b><small>X03</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#X04" data-asset="X04"><figure><div class="art"><img src="../assets/visual/thoughts/stability.webp" alt="" width="1254" height="1254"></div><figcaption><b>求安稳</b><small>X04</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#X05" data-asset="X05"><figure><div class="art"><img src="../assets/visual/thoughts/border.webp" alt="" width="1254" height="1254"></div><figcaption><b>防边患</b><small>X05</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#X06" data-asset="X06"><figure><div class="art"><img src="../assets/visual/thoughts/suspicion.webp" alt="" width="1254" height="1254"></div><figcaption><b>疑心重</b><small>X06</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#X07" data-asset="X07"><figure><div class="art"><img src="../assets/visual/thoughts/corruption-v2.webp" alt="" width="1254" height="1254"></div><figcaption><b>恶贪墨</b><small>X07</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#X08" data-asset="X08"><figure><div class="art"><img src="../assets/visual/thoughts/precedent.webp" alt="" width="1254" height="1254"></div><figcaption><b>守祖制</b><small>X08</small></figcaption></figure></a></div></section>
+<section class="tasks"><div class="block-title"><span class="rank">04</span><h2>阵营任务</h2><p>官职与钱粮各三项</p></div>
+<div class="grid" style="--cols:6"><a class="tile" href="visual-gallery.html#T01" data-asset="T01"><figure><div class="art"><img src="../assets/visual/tasks/cabinet.webp" alt="" width="1774" height="887"></div><figcaption><b>把持内阁</b><small>T01</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#T02" data-asset="T02"><figure><div class="art"><img src="../assets/visual/tasks/granary.webp" alt="" width="1774" height="887"></div><figcaption><b>执掌钱粮</b><small>T02</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#T03" data-asset="T03"><figure><div class="art"><img src="../assets/visual/tasks/dispatch.webp" alt="" width="1774" height="887"></div><figcaption><b>耳目天下</b><small>T03</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#T04" data-asset="T04"><figure><div class="art"><img src="../assets/visual/tasks/trade.webp" alt="" width="1774" height="887"></div><figcaption><b>广开财路</b><small>T04</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#T05" data-asset="T05"><figure><div class="art"><img src="../assets/visual/tasks/contribution.webp" alt="" width="1774" height="887"></div><figcaption><b>充盈国库</b><small>T05</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#T06" data-asset="T06"><figure><div class="art"><img src="../assets/visual/tasks/salary.webp" alt="" width="1774" height="887"></div><figcaption><b>两袖清风</b><small>T06</small></figcaption></figure></a></div></section>
+<section class="icons offices"><div class="block-title"><span class="rank">05</span><h2>官职</h2><p>八个官职共用一座官职池</p></div>
+<div class="grid" style="--cols:8"><a class="tile" href="visual-gallery.html#O01" data-asset="O01"><figure><div class="art"><img src="../assets/visual/offices/cabinet-v2.webp" alt="" width="1254" height="1254"></div><figcaption><b>内阁首辅</b><small>O01</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#O02" data-asset="O02"><figure><div class="art"><img src="../assets/visual/offices/revenue-v2.webp" alt="" width="1254" height="1254"></div><figcaption><b>户部尚书</b><small>O02</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#O03" data-asset="O03"><figure><div class="art"><img src="../assets/visual/offices/personnel-v2.webp" alt="" width="1254" height="1254"></div><figcaption><b>吏部尚书</b><small>O03</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#O04" data-asset="O04"><figure><div class="art"><img src="../assets/visual/offices/censorate-v2.webp" alt="" width="1263" height="1246"></div><figcaption><b>都察院</b><small>O04</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#O05" data-asset="O05"><figure><div class="art"><img src="../assets/visual/offices/seal-keeper-v3.webp" alt="" width="1254" height="1254"></div><figcaption><b>司礼监掌印</b><small>O05</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#O06" data-asset="O06"><figure><div class="art"><img src="../assets/visual/offices/zhejiang-v2.webp" alt="" width="1254" height="1254"></div><figcaption><b>浙江巡抚</b><small>O06</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#O07" data-asset="O07"><figure><div class="art"><img src="../assets/visual/offices/weaving-v2.webp" alt="" width="1254" height="1254"></div><figcaption><b>江南织造总管</b><small>O07</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#O08" data-asset="O08"><figure><div class="art"><img src="../assets/visual/offices/guard-v2.webp" alt="" width="1254" height="1254"></div><figcaption><b>锦衣卫</b><small>O08</small></figcaption></figure></a></div></section>
+<section class="icons actions"><div class="block-title"><span class="rank">06</span><h2>行动</h2><p>六个常规动作、通用技能和三个子选项</p></div>
+<div class="grid" style="--cols:10"><a class="tile" href="visual-gallery.html#A01" data-asset="A01"><figure><div class="art"><img src="../assets/visual/actions/receive-v2.webp" alt="" width="1254" height="1254"></div><figcaption><b>收钱</b><small>A01</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#A02" data-asset="A02"><figure><div class="art"><img src="../assets/visual/actions/memorial-v2.webp" alt="" width="1536" height="1024"></div><figcaption><b>上疏</b><small>A02</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#A03" data-asset="A03"><figure><div class="art"><img src="../assets/visual/actions/audit-v2.webp" alt="" width="1254" height="1254"></div><figcaption><b>查账</b><small>A03</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#A04" data-asset="A04"><figure><div class="art"><img src="../assets/visual/actions/impeach-v2.webp" alt="" width="1254" height="1254"></div><figcaption><b>弹劾</b><small>A04</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#A05" data-asset="A05"><figure><div class="art"><img src="../assets/visual/actions/donate-v2.webp" alt="" width="1254" height="1254"></div><figcaption><b>捐输</b><small>A05</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#A06" data-asset="A06"><figure><div class="art"><img src="../assets/visual/actions/secret-v2.webp" alt="" width="1254" height="1254"></div><figcaption><b>密奏</b><small>A06</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#A07" data-asset="A07"><figure><div class="art"><img src="../assets/visual/actions/skill-v2.webp" alt="" width="1254" height="1254"></div><figcaption><b>通用技能</b><small>A07</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#A08" data-asset="A08"><figure><div class="art"><img src="../assets/visual/actions/salary-v2.webp" alt="" width="1254" height="1254"></div><figcaption><b>领俸禄</b><small>A08</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#A09" data-asset="A09"><figure><div class="art"><img src="../assets/visual/actions/gift-v2.webp" alt="" width="1254" height="1254"></div><figcaption><b>收孝敬</b><small>A09</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#A10" data-asset="A10"><figure><div class="art"><img src="../assets/visual/actions/buy-office-v2.webp" alt="" width="1269" height="1240"></div><figcaption><b>买官</b><small>A10</small></figcaption></figure></a></div></section>
+<div class="pair"><section class="icons skills"><div class="block-title"><span class="rank">07</span><h2>主动技能</h2><p>五项专属标记</p></div>
+<div class="grid" style="--cols:5"><a class="tile" href="visual-gallery.html#K01" data-asset="K01"><figure><div class="art"><img src="../assets/visual/skills/patience.webp" alt="" width="1254" height="1254"></div><figcaption><b>隐忍</b><small>K01</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#K02" data-asset="K02"><figure><div class="art"><img src="../assets/visual/skills/insight.webp" alt="" width="1254" height="1254"></div><figcaption><b>揣摩</b><small>K02</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#K03" data-asset="K03"><figure><div class="art"><img src="../assets/visual/skills/shelter.webp" alt="" width="1278" height="1230"></div><figcaption><b>庇护</b><small>K03</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#K04" data-asset="K04"><figure><div class="art"><img src="../assets/visual/skills/harmony.webp" alt="" width="1254" height="1254"></div><figcaption><b>知音</b><small>K04</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#K05" data-asset="K05"><figure><div class="art"><img src="../assets/visual/skills/restore.webp" alt="" width="1254" height="1254"></div><figcaption><b>营救</b><small>K05</small></figcaption></figure></a></div></section>
+<section class="icons tools"><div class="block-title"><span class="rank">08</span><h2>牌桌</h2><p>材质与装饰</p></div>
+<div class="grid" style="--cols:3"><a class="tile" href="visual-gallery.html#D01" data-asset="D01"><figure><div class="art"><img src="../assets/visual/table/table.webp" alt="" width="1254" height="1254"></div><figcaption><b>朝堂底纹</b><small>D01</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#B01" data-asset="B01"><figure><div class="art"><img src="../assets/visual/table/hidden.webp" alt="" width="1074" height="1465"></div><figcaption><b>心思牌背</b><small>B01</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#U01" data-asset="U01"><figure><div class="art"><img src="../assets/visual/table/corner.webp" alt="" width="1254" height="1254"></div><figcaption><b>回纹边角</b><small>U01</small></figcaption></figure></a></div></section>
+</div><section class="icons marks"><div class="block-title"><span class="rank">09</span><h2>资源、阵营与状态</h2><p>声望与财富、两方阵营、回合与赏罚</p></div>
+<div class="grid" style="--cols:8"><a class="tile" href="visual-gallery.html#R01" data-asset="R01"><figure><div class="art"><img src="../assets/visual/resources/fame-v2.webp" alt="" width="1312" height="1199"></div><figcaption><b>声望</b><small>R01</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#R02" data-asset="R02"><figure><div class="art"><img src="../assets/visual/resources/wealth.webp" alt="" width="1254" height="1254"></div><figcaption><b>财富</b><small>R02</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#F01" data-asset="F01"><figure><div class="art"><img src="../assets/visual/factions/yan.webp" alt="" width="1254" height="1254"></div><figcaption><b>严党</b><small>F01</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#F02" data-asset="F02"><figure><div class="art"><img src="../assets/visual/factions/qing.webp" alt="" width="1254" height="1254"></div><figcaption><b>清流</b><small>F02</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#S01" data-asset="S01"><figure><div class="art"><img src="../assets/visual/status/turn.webp" alt="" width="1254" height="1254"></div><figcaption><b>当前回合</b><small>S01</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#S02" data-asset="S02"><figure><div class="art"><img src="../assets/visual/status/reward.webp" alt="" width="1254" height="1254"></div><figcaption><b>受赏</b><small>S02</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#S03" data-asset="S03"><figure><div class="art"><img src="../assets/visual/status/penalty.webp" alt="" width="1254" height="1254"></div><figcaption><b>受罚</b><small>S03</small></figcaption></figure></a>
+<a class="tile" href="visual-gallery.html#S04" data-asset="S04"><figure><div class="art"><img src="../assets/visual/status/neutral.webp" alt="" width="1254" height="1254"></div><figcaption><b>无事</b><small>S04</small></figcaption></figure></a></div></section>
+<footer><strong>大明王朝 1566</strong><span>图录编号对应实际素材清单　·　每项仅收录推荐版本</span></footer>
+</main>
+</body></html>

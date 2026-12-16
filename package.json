@@ -7,10 +7,11 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node tests/simulate.js 300",
+    "test": "node tests/simulate.js 300 && node tests/art.js",
     "sim": "node tests/simulate.js"
   },
   "devDependencies": {
+    "sharp": "0.34.5",
     "vite": "^6.0.0"
   }
 }

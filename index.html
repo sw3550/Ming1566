@@ -3,15 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>大明王朝1566 卡牌原型</title>
+<title>大明王朝 1566 · 六人卡牌</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
 
 <header><div class="wrap">
-  <div><h1>大明王朝1566</h1><div id="status">原型 · 6 人局</div></div>
-  <div class="ctl"><button id="btnSpeed">速度 正常</button><button id="btnTip">重看提示</button><button id="btnNew">新开一局</button></div>
+  <div class="brand"><span class="stamp" aria-hidden="true">嘉靖</span><div>
+    <h1>大明王朝 <span>1566</span></h1><div id="status">六人局</div>
+  </div></div>
+  <button id="btnTheme">夜色</button>
+  <div class="ctl">
+    <button id="btnRoster" aria-haspopup="dialog">人物志</button>
+    <button id="btnSpeed">速度 正常</button>
+    <button id="btnTip">重看提示</button>
+    <button id="btnNew">新开一局</button>
+  </div>
 </div></header>
 
 <main class="wrap">
@@ -22,13 +30,16 @@
 </div>
 
 <div class="col side">
-  <!-- 我的面板：任务、眼下要紧的事、动作按钮、私人笔记。电脑上在右栏最上面，轮到你时不用往下翻 -->
+  <!-- 我的面板：任务、动作按钮、眼下要紧的事、私人笔记。电脑上在右栏最上面，轮到你时不用往下翻 -->
   <section class="panel" id="me">
     <div id="meTask"></div>
     <div class="mute" id="meTeam"></div>
-    <div id="turnMsg"></div>
+    <div id="decision">
+      <div class="turn"><span id="turnMsg" role="status"></span><span id="turnInfo"></span></div>
+      <div id="acts"></div>
+    </div>
     <div id="hint"></div>
-    <div id="acts"></div>
+    <div id="scores"></div>
     <ul id="notes"></ul>
   </section>
   <details id="logBox" open><summary class="loghead"><span>朝报</span><button id="btnCopy">复制本局记录</button></summary><ul id="log"></ul></details>
@@ -40,7 +51,18 @@
 </main>
 
 <div id="toast" aria-live="polite"></div>
-<div id="modal" role="dialog" aria-modal="true"><div id="mbox"><h3 id="mt"></h3><div id="md" class="mute"></div><div id="mbtns"></div></div></div>
+<dialog id="modal" aria-labelledby="mt" aria-describedby="md">
+  <h3 id="mt"></h3>
+  <div id="prompt"><div id="promptArt"></div><div id="md" class="mute"></div></div>
+  <div id="mbtns"></div>
+</dialog>
+<dialog id="roster" aria-labelledby="rosterTitle">
+  <div class="roster-head"><h2 id="rosterTitle">人物志</h2><button id="closeRoster" autofocus>关闭</button></div>
+  <div class="roster-body">
+    <div id="profile" aria-live="polite"></div>
+    <div id="cast" role="group" aria-label="选择人物"></div>
+  </div>
+</dialog>
 
 <script type="module" src="/src/main.js"></script>
 </body>

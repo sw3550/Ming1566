@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>大明王朝 1566 · 牌桌样张</title>
+<style>
+:root{color-scheme:light;--ground:#e9dfcd;--card:#fbf5e9;--inner:#f1e6d2;--line:#d2c1a4;--ink:#2b211b;--quiet:#6b5845;--red:#903423;--jade:#20584e;--stroke:#a97d47;--fig:none;--ink2:#4d3623;--song:"Noto Serif SC","Songti SC",STSong,SimSun,serif;--body:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif}
+:root.night{color-scheme:dark;--ground:#171413;--card:#302924;--inner:#44372b;--line:#6e5a46;--ink:#fff2dd;--quiet:#d6c3aa;--red:#ffac94;--jade:#94ddc5;--stroke:#b48f5d;--fig:brightness(0) invert(86%) sepia(22%) saturate(536%);--ink2:#ecd3b0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ground);color:var(--ink);font:14px/1.5 var(--body);font-variant-numeric:tabular-nums}
+.wrap{width:min(100%,1240px);padding:0 16px;margin:auto}
+h1,h2,h3,ul,p,figure{margin:0}h1,h2,h3{font-family:var(--song);line-height:1.24}
+img{display:block;object-fit:contain;max-width:100%}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+button,select{font:inherit;color:inherit;background:transparent;border:1px solid #8f7557;border-radius:3px;min-height:40px;padding:6px 12px;cursor:pointer}
+button:disabled{opacity:.38;cursor:default}
+select{background:#34251d;color:#fff3de}header button:hover:enabled,header select:hover{border-color:#ffdeb2;background:#493526}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b88036;outline-offset:2px}
+header{background:#2c211c;color:#fff3de;border-bottom:3px double #b4905b}
+header .wrap,.namebar,.tools,.brand,.pair,.metas,.title,.fame,.facts,.flex,.tasktop,.known,.ref,.footlinks,.turn,.award,.emperor,.minds,.choice,.controls,.stat{display:flex;align-items:center}
+header .wrap{justify-content:space-between;gap:12px;padding-block:13px;flex-wrap:wrap}
+.brand{gap:14px}
+.brand h1{font-size:26px;letter-spacing:.04em}
+.brand h1 small{font-weight:400;color:#eed1a3;font-size:24px}
+.brand p{color:#d5b991;font-size:13px;margin-top:2px}
+.seal{font:700 18px/1.08 var(--song);display:grid;place-items:center;white-space:nowrap;flex:none;background:#923626;border:1px solid #e3bc8d;outline:1px solid #ab6541;outline-offset:2px;width:48px;height:48px;color:#fff4df;padding:1px;letter-spacing:0;text-align:center}
+.tools,.controls{gap:6px;flex-wrap:wrap}.tools{gap:14px}.tools a{color:#f5dfbc;text-decoration:none;white-space:nowrap}
+.controls button{font-size:19px;line-height:1;padding:5px 12px;min-width:40px}.tools label{font-size:13px;color:#ddc6a1;margin-right:4px}
+main{padding-top:16px!important;padding-bottom:12px!important;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+#board{background:linear-gradient(140deg,#23120a30 0%,#140b0738 50%,#20120760),url('../assets/visual/table/table.webp') center/650px;box-shadow:0 3px 8px #22100120,inset 0 0 38px #12080580;display:grid;position:relative;border:1px solid #5c3f26;outline:1px solid #b8975d99;outline-offset:-6px;border-radius:6px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:". s3 s4 ." "s2 c c s5" ". s1 me .";gap:10px;padding:15px;align-items:stretch}
+.c1,.c2,.c3,.c4{width:clamp(52px,8vw,104px);height:auto;position:absolute;opacity:.74;filter:brightness(0) invert(68%) sepia(28%) saturate(600%) hue-rotate(355deg);pointer-events:none}
+.c1{left:15px;top:15px}.c2{right:15px;top:15px;transform:scaleX(-1)}.c3{left:15px;bottom:15px;transform:scaleY(-1)}.c4{right:15px;bottom:15px;transform:scale(-1)}
+.pos0{grid-area:me}.pos1{grid-area:s1}.pos2{grid-area:s2}.pos3{grid-area:s3}.pos4{grid-area:s4}.pos5{grid-area:s5}
+.seat,.paper,.panel{background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:0 2px 5px #24170c18}
+.seat,.paper{border-color:var(--stroke);box-shadow:0 2px 5px #180d0690}
+.seat{padding:9px;display:flex;flex-direction:column;gap:4px;position:relative;justify-content:center;background:linear-gradient(135deg,var(--inner),var(--card) 42%)}
+.seat.now{outline:3px solid #e26749;outline-offset:1px}
+.identity{display:grid;grid-template-columns:min(40%,70px) minmax(0,1fr);align-items:center;gap:9px}
+.face,.ruler{width:100%;border-radius:2px;border:1px solid var(--stroke);aspect-ratio:auto 4/5;object-fit:contain;height:auto;background:var(--inner)}
+.namebar{gap:4px;flex-wrap:wrap}.namebar h3{font-size:21px;letter-spacing:.02em;white-space:nowrap}
+.mine{padding:1px 4px;font-size:12px;font-weight:600;background:#8c3326;color:#fff3db;border-radius:2px}
+.metas{flex-wrap:wrap;gap:2px 8px;font-size:12px;color:var(--quiet)}
+.fame{gap:4px}.fame b{font:700 20px/1.3 Georgia,serif;color:var(--ink)}
+.up{color:var(--jade)}.dn{color:var(--red)}.delta{font-weight:600;white-space:nowrap}
+.g{width:18px;height:18px;filter:var(--fig);object-fit:contain;flex:none}
+.small{width:15px;height:15px}.flag{width:14px;height:14px}.muted{color:var(--quiet)}
+.facts{font-size:12px;margin-top:3px;flex-wrap:wrap;gap:3px 7px;line-height:1.35}
+.facts span,.tag,.role,.job,.aff,.plain{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.aff,.tag{font-weight:600}.skill{font-size:13px;color:var(--ink2)}
+.skill strong{display:inline-block;color:var(--ink);margin-right:5px}.skill em{font-style:normal;color:var(--quiet);font-size:12px}
+.bio{color:var(--quiet);font-size:12px;line-height:1.47;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+.acts{border-top:1px solid var(--line);padding-top:5px;display:flex;gap:4px 8px;flex-wrap:wrap;color:var(--quiet);font-size:12px;line-height:1.45;margin-top:auto}
+.acts span{overflow-wrap:anywhere}.acts b{font-family:Georgia,serif;margin-right:4px}.acts .current{color:var(--red);font-weight:600}
+.compact{display:none}
+@media(min-width:700px){
+ .pos2,.pos5{align-self:center;padding:12px;gap:8px}
+ :is(.pos2,.pos5) .identity{grid-template-columns:1fr;gap:8px}
+ :is(.pos2,.pos5) .face{width:min(100%,100px);margin:auto}
+ :is(.pos2,.pos5) :is(.namebar,.metas,.facts){justify-content:center}
+ :is(.pos2,.pos5) .skill{text-align:center}
+ :is(.pos2,.pos5) .bio{min-height:0;text-align:center}
+ :is(.pos2,.pos5) .acts{justify-content:center;margin-top:0}
+}
+#center{grid-area:c;align-self:center}
+.paper{overflow:hidden;border-color:#c99b60}
+.emperor,.minds,.pair,.known{gap:8px}
+.emperor{justify-content:space-between;padding:7px 11px;background:#33261deb;color:#ffefd3;box-shadow:inset 0 0 0 1px #b48b53b0;border-radius:3px;margin-bottom:8px;flex-wrap:wrap}
+.ruler{width:32px}.pair strong{font:700 19px var(--song);white-space:nowrap}
+.round{color:#eed4aa;font-size:13px;white-space:nowrap}
+.minds{gap:6px;font-size:13px;color:#e8d1aa;flex-wrap:wrap}
+.back{width:22px;height:30px;border-radius:2px}.known{gap:5px;color:#ffe7bd;font-size:13px;white-space:nowrap}
+.known img{width:28px;height:28px;object-fit:contain;border-radius:2px}
+.painting{width:100%;aspect-ratio:auto 2;height:auto;object-fit:contain}
+.title{padding:10px 12px 9px;justify-content:center;gap:12px}
+.title:before,.title:after{content:"";height:1px;flex:1;background:var(--line)}
+.title h2{font-size:27px;color:var(--ink);letter-spacing:.09em}
+.title span{font-size:12px;letter-spacing:.1em;color:var(--quiet)}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px 11px}
+.choice{gap:8px;min-height:43px;padding:7px 9px;background:var(--inner);border:1px solid var(--line);border-radius:3px;font-size:14px}
+.choice b{font:700 19px var(--song);color:var(--red);flex:none}
+.pool{display:flex;gap:5px 8px;flex-wrap:wrap;align-items:center;padding:8px 11px;border-top:1px solid var(--line);font-size:12px}
+.pool .muted{margin-right:2px}.job{white-space:nowrap}
+#detail{display:none}
+.gloss>summary{font:700 17px var(--song);padding:12px 16px;cursor:pointer}
+.gloss>summary small{font:13px var(--body);color:var(--quiet);padding-left:8px}
+.gloss>summary:focus-visible{outline-offset:-3px}
+.gloss[open]>summary{border-bottom:1px solid var(--line)}
+.gloss>p{padding:10px 16px;font-size:13px;color:var(--quiet);line-height:1.7}
+.thought{display:grid;gap:10px;grid-template-columns:48px auto;align-items:start;margin-inline:16px;padding-block:10px;border-top:1px solid var(--line);font-size:13px}
+.thought img{width:48px;height:48px;border-radius:3px;object-fit:contain}
+.thought h3{margin:0 0 4px}.thought p{color:var(--quiet)}.thought p+p{margin-top:4px}
+.thought p b{color:var(--ink);font-weight:600}
+
+aside{display:grid;gap:12px}
+.panel{overflow:hidden}
+.task{padding:14px 16px}
+.tasktop{gap:8px;justify-content:space-between;margin-bottom:10px;font-size:13px}
+.aff{gap:6px}.tasktop .aff{font-size:16px;font-family:var(--song)}
+.private{font-size:12px;color:var(--quiet);letter-spacing:.1em}
+.taskbody{display:grid;grid-template-columns:1fr 46%;align-items:center;gap:8px}
+.taskbody .painting{border-radius:2px;border:1px solid var(--stroke)}
+.taskbody h2{font-size:23px;margin-bottom:4px}.taskbody p{font-size:13px}
+.progress{margin:10px 0 5px;display:flex;gap:12px;align-items:center;color:var(--jade);font-weight:600}
+.progress div{display:flex;gap:4px;flex:1}.progress i{display:block;flex:1;background:var(--line);height:5px;border-radius:1px}.progress .full{background:var(--jade)}
+.task .muted{font-size:13px}
+.actionbox{background:var(--inner);border-block:1px solid var(--line);padding:12px 16px}
+.turn{gap:6px;font-size:15px;font-weight:600;color:var(--red)}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.action{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;font-weight:600;background:var(--card);border:1px solid var(--stroke);border-radius:3px;line-height:1.35;padding:6px}
+.action .g{width:21px;height:21px}.action.lead{background:#913626;color:#fff2dd;border-color:#8c3326}
+.action.lead img{filter:brightness(0) invert(91%) sepia(17%) saturate(448%)}
+.action.skillact{grid-column:1/-1;color:var(--jade)}.action.off{border:1px dashed var(--stroke);background:transparent;color:var(--quiet);font-weight:400}.action.off img{opacity:.69}.action{white-space:nowrap}
+.hint,.notes,.log{font-size:13px;line-height:1.65}
+.hint{margin-top:10px;color:var(--ink2)}.hint div+div,.notes div+div{margin-top:4px}
+.notes{padding:12px 16px;color:var(--quiet)}
+.notes h3,.log h3,.history h3,.ref h3{font-size:17px;color:var(--ink)}
+.notes h3{margin-bottom:6px}
+.log,.history{padding:13px 16px}
+.log .flex,.history .flex{justify-content:space-between;padding-bottom:7px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.log p,.history p{padding:3px 0}
+.log p+p{border-top:1px dotted var(--line)}
+.flex small{font:12px var(--body);color:var(--quiet)}
+.history{font-size:13px}.history p{display:grid;gap:4px;grid-template-columns:1.5em 4em 1fr 4em}
+.award{gap:5px}.award img{width:14px;height:14px}
+.scores{display:flex;gap:12px;align-items:center;justify-content:space-between}.stat{gap:6px}
+.scores b{font:700 22px Georgia,serif}.win{font:700 18px var(--song);color:var(--red)}
+footer{font-size:13px;color:var(--quiet);padding-bottom:22px!important}
+.footlinks{flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.footlinks nav{display:flex;gap:20px}
+@media(max-width:1160px) and (min-width:1000px),(min-width:700px) and (max-width:819px){
+ #board{padding:12px;gap:8px}.seat{padding:7px}
+ .identity{grid-template-columns:50px 1fr;gap:6px}.namebar h3{font-size:18px;letter-spacing:0}
+ .fame{font-size:12px;gap:2px}.fame b{font-size:17px}.fame img{display:none}
+ .choice{font-size:13px;padding:6px;gap:5px}.options{gap:6px;padding-inline:7px}
+ .title h2{font-size:24px}.pool{gap:5px 7px;padding:7px}
+ .role{width:100%}.facts{gap:3px 5px}.facts .aff{gap:2px}.facts .small{width:13px;height:13px}.namebar{gap:3px}.namebar .flag{display:none}.seat.now{outline-width:2px}
+ .pos2,.pos5{padding:8px}.round{font-size:12px}
+}
+@media(max-width:999px){
+ main{grid-template-columns:minmax(0,1fr);gap:12px}
+ .wrap{padding-inline:12px}header .wrap{padding-block:9px}
+ .brand{gap:10px}.brand h1,.brand h1 small{font-size:22px}
+ .tools{gap:8px}.tools label{display:none}
+}
+@media(min-width:700px) and (max-width:999px){
+ aside{grid-template-columns:1fr 1fr;align-items:start;grid-template-rows:auto 1fr}
+ .personal{grid-row:1/3}.actionbox,.notes,.log,.task,.history{padding:12px}
+}
+@media(max-width:699px){
+ header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand brand home" "controls size mode";gap:8px;padding-inline:13px}
+ .brand{grid-area:brand}.tools a{grid-area:home}.controls{grid-area:controls}#paper{grid-area:mode}#shrink{grid-area:size;padding-inline:10px}.brand{flex:1}.brand h1,.brand h1 small{font-size:21px}.brand p{font-size:12px}
+ .seal{font-size:15px;width:38px;height:38px}
+ .tools{display:contents}.tools a{font-size:13px}.controls{order:1;flex:1 1 75%;flex-wrap:nowrap;gap:5px}
+ #paper{order:2;padding:5px 10px}.controls select{flex:1;font-size:14px}
+ main{padding-top:10px!important}.wrap{padding-inline:9px}
+ #board{grid-template-columns:repeat(5,1fr);grid-template-areas:"c c c c c" "s1 s2 s3 s4 s5" "det det det det det" "me me me me me";gap:6px;padding:10px}
+ #board:has(#detail:empty){grid-template-areas:"c c c c c" "s1 s2 s3 s4 s5" "me me me me me"}
+ #detail{grid-area:det;display:block}#detail:empty{display:none}
+ .c1,.c2,.c3,.c4{display:none}.emperor{padding:5px 8px;margin-bottom:6px}.pair{gap:6px}
+ .minds{gap:5px}.title{padding-block:7px}.title h2{font-size:25px}
+ .options{padding-inline:7px;gap:6px;padding-bottom:8px}
+ .choice{font-size:14px;gap:6px;padding:6px}
+ .pool{padding:7px;gap:4px 8px}
+ .seat:not(.pos0):not(.detail){display:none}
+ .compact{display:flex;gap:3px;align-items:center;flex-direction:column;color:var(--ink);font-size:13px;background:var(--card);border:1px solid var(--line);padding:5px 0;border-radius:3px}
+ .compact[aria-expanded=true]{border-color:var(--jade);outline:2px solid #84b4a9}
+ .compact .miniframe{width:40px;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--stroke);border-radius:2px}
+ .compact .miniframe img{width:100%;height:100%;border:none;object-fit:cover}
+ .compact strong{white-space:nowrap;font:700 15px/1.2 var(--song)}
+ .compact span{font-size:12px;color:var(--quiet)}.compact span b{font:700 15px Georgia,serif;color:var(--ink)}
+ .seat.now{outline-width:2px}.seat.pos0,.seat.detail{padding:9px;display:grid;grid-template-columns:76px 1fr;gap:3px 10px;align-items:center}
+ .identity,.identity>div{display:contents}
+ .face{grid-column:1;grid-row:1/6}.namebar{grid-area:1/2/2/3;gap:6px}
+ .metas{grid-area:2/2/3/3}.facts{grid-area:3/2/4/3;margin-top:0}.skill{grid-area:4/2/5/3}
+ .bio{grid-area:5/2/6/3;min-height:0;font-size:13px}
+ .acts{grid-column:1/-1;margin-top:3px}.namebar h3{font-size:20px}
+ .taskbody{grid-template-columns:1fr min(48%,175px)}.personal{font-size:14px}
+ .hint,.notes,.log,.history{font-size:14px}
+ footer{font-size:12px}
+}
+@media(max-width:374px){
+ #status span{display:none}#status{letter-spacing:-.14px}
+ .brand h1,.brand h1 small{font-size:18px}.brand{gap:8px}.brand p{font-size:11px}.tools a{font-size:12px}
+ #board{gap:4px;padding:8px}.choice{font-size:13px;gap:4px}.choice b{font-size:16px}.emperor .round{font-size:11px}.title h2{font-size:22px}
+ .compact strong{font-size:14px}.compact span{font-size:11px}.compact .miniframe{width:38px}
+ .ruler{width:28px}.emperor{gap:4px}.round,.minds{font-size:12px}
+ .task,.actionbox,.notes,.log,.history{padding:11px}.taskbody p{font-size:12px}.taskbody h2{font-size:21px}
+ .seat.pos0,.seat.detail{grid-template-columns:67px 1fr;column-gap:7px}
+}
+@media print{.tools,footer{display:none!important}.wrap{max-width:none}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}#board,.panel{break-inside:avoid}}
+
+#shrink[aria-pressed="true"]{background:#e8d7b7;color:#32271f}
+.tight .paper{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.tight .paper>.painting{width:min(100%,192px);justify-self:end;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:8px}
+.tight .title{gap:4px;flex-direction:column;padding:5px 5px 11px}
+.tight .title:before,.tight .title:after{display:none}
+.tight .title h2{font-size:24px;letter-spacing:.05em}
+.tight .options,.tight .pool{grid-column:1/-1}
+.tight .taskbody{grid-template-columns:auto 112px}.tight .taskbody img{max-width:112px}
+@media(min-width:700px){
+ .tight .paper{grid-template-columns:min(50%,192px) 1fr}
+ .tight .pos2,.tight .pos5{gap:5px;padding:9px}
+ .tight :is(.pos2,.pos5) .face{width:77px}
+ .tight :is(.pos2,.pos5) .identity{gap:5px}
+ .tight .seat{gap:3px}
+ .tight .seat:not(.pos2):not(.pos5) .identity{grid-template-columns:min(37%,60px) 1fr}
+}
+@media(max-width:699px){
+ .tight .paper{grid-template-columns:min(45%,192px) 1fr}.tight .title h2{font-size:22px}
+ .tight .title{padding:4px 2px 9px}
+ .tight .tasktop{margin-bottom:5px}.tight .task,.tight .actionbox{padding-block:10px}
+ .tight .compact{gap:2px}.tight .actions{margin-top:6px}.tight #center{align-self:stretch}
+}
+@media(max-width:374px){
+ .controls button{padding-inline:7px;min-width:32px}.controls select{padding-inline:5px;font-size:13px}#shrink,#paper{padding-inline:7px}
+ header .wrap{gap:8px 5px}
+ .tight .title h2{font-size:20px}.tight .title span{font-size:11px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><span class="seal"><span>静态<br>样张</span></span><div><h1>大明王朝 <small>1566</small></h1><p id="status" aria-live="polite"></p></div></div>
+<nav class="tools" aria-label="查看样张"><div class="controls"><label for="scene">样张</label><button id="prev" aria-label="上一帧">‹</button><select id="scene" aria-label="选择样张"></select><button id="next" aria-label="下一帧">›</button></div>
+<button id="shrink" aria-label="切换插画尺寸" aria-pressed="false">小图</button><button id="paper" aria-label="切换样张配色">夜色</button><a href="visual-gallery.html">图录 ↗</a></nav>
+</div></header>
+<main class="wrap"><section id="board" aria-label="朝堂"></section><aside aria-label="我的面板及记录"></aside></main>
+<noscript>请在浏览器中启用 JavaScript，或打开<a href="visual-table-desktop.webp">静态桌面样张</a>。</noscript>
+<footer class="wrap"><div class="footlinks"><span>同一局的静态记录 · 仅作美术评审。动作与主张只展示样式，窄屏可点人物查看详情。</span><nav><a href="visual-atlas.html">查看全图</a><a href="visual-gallery.html">返回图录 ↑</a></nav></div></footer>
+<script type="application/json" id="data">{"frames":[{"done":false,"r":1,"event":"改稻为桑","ps":[{"k":"严嵩","f":3,"delta":0,"off":null,"acts":[],"w":2},{"k":"海瑞","f":3,"delta":0,"off":null,"acts":[]},{"k":"高拱","f":3,"delta":0,"off":null,"acts":[]},{"k":"张居正","f":3,"delta":0,"off":null,"acts":[]},{"k":"朱七","f":3,"delta":0,"off":null,"acts":[]},{"k":"芸娘","f":3,"delta":0,"off":null,"acts":[]}],"task":{"fac":"清流","k":"充盈国库","d":"本阵营累计捐输 3 次","progress":"已捐输 0 / 3"},"xs":[null,null],"pool":["浙江巡抚","锦衣卫","吏部尚书","户部尚书","都察院","江南织造总管","司礼监掌印","内阁首辅"],"log":["第 1 轮　改稻为桑"],"notes":[],"hist":[],"hint":[],"skill":true,"canDonate":false,"result":null},{"done":false,"r":2,"event":"宗室请禄","ps":[{"k":"严嵩","f":3,"delta":0,"off":null,"acts":[{"r":1,"t":"揣摩"}],"w":2},{"k":"海瑞","f":0,"delta":0,"off":"内阁首辅","acts":[{"r":1,"t":"收钱"},{"r":2,"t":"买内阁首辅"}]},{"k":"高拱","f":3,"delta":0,"off":null,"acts":[{"r":1,"t":"收钱"},{"r":2,"t":"收钱"}]},{"k":"张居正","f":4,"delta":0,"off":null,"acts":[{"r":1,"t":"查海瑞说收了"},{"r":2,"t":"收钱"}]},{"k":"朱七","f":5,"delta":0,"off":null,"acts":[{"r":1,"t":"弹劾海瑞 成功"},{"r":2,"t":"查高拱说没收、张居正说没收"}]},{"k":"芸娘","f":4,"delta":2,"off":null,"acts":[{"r":1,"t":"收钱"},{"r":2,"t":"捐输"}]}],"task":{"fac":"清流","k":"充盈国库","d":"本阵营累计捐输 3 次","progress":"已捐输 1 / 3"},"xs":[{"k":"恶贪墨"},null],"pool":["浙江巡抚","锦衣卫","吏部尚书","户部尚书","都察院","江南织造总管","司礼监掌印"],"log":["芸娘 捐输，声望 +2","朱七 查了 张居正 的账，说他没收孝敬","朱七 查了 高拱 的账，说他没收孝敬","张居正 收了钱","高拱 收了钱"],"notes":["第1轮 揣摩得知嘉靖心思之一是 恶贪墨（严惩）"],"hist":[],"hint":["朱七 说 高拱 没收孝敬","朱七 说 张居正 没收孝敬"],"skill":false,"canDonate":false,"result":null},{"done":false,"r":3,"event":"百官行述","ps":[{"k":"严嵩","f":2,"delta":0,"off":null,"acts":[{"r":1,"t":"揣摩"},{"r":2,"t":"收钱"}],"w":5},{"k":"海瑞","f":0,"delta":0,"off":"内阁首辅","acts":[{"r":1,"t":"收钱"},{"r":2,"t":"买内阁首辅"}]},{"k":"高拱","f":5,"delta":2,"off":null,"acts":[{"r":1,"t":"收钱"},{"r":2,"t":"收钱"},{"r":3,"t":"捐输"}]},{"k":"张居正","f":3,"delta":-1,"off":null,"acts":[{"r":1,"t":"查海瑞说收了"},{"r":2,"t":"收钱"},{"r":3,"t":"上疏"}]},{"k":"朱七","f":4,"delta":-1,"off":null,"acts":[{"r":1,"t":"弹劾海瑞 成功"},{"r":2,"t":"查高拱说没收、张居正说没收"},{"r":3,"t":"上疏"}]},{"k":"芸娘","f":4,"delta":0,"off":null,"acts":[{"r":1,"t":"收钱"},{"r":2,"t":"捐输"},{"r":3,"t":"收钱"}]}],"task":{"fac":"清流","k":"充盈国库","d":"本阵营累计捐输 3 次","progress":"已捐输 2 / 3"},"xs":[{"k":"恶贪墨"},null],"pool":["浙江巡抚","锦衣卫","吏部尚书","户部尚书","都察院","江南织造总管","司礼监掌印"],"log":["芸娘 收了钱","朱七 押 1 声望上疏，主张密封","张居正 押 1 声望上疏，主张密封","高拱 捐输，声望 +2","第 3 轮　百官行述"],"notes":["第2轮 你收孝敬 +3 财富","第1轮 揣摩得知嘉靖心思之一是 恶贪墨（严惩）"],"hist":[],"hint":["收过钱还没被查：芸娘，可能有孝敬"],"skill":false,"canDonate":true,"result":null},{"done":false,"r":4,"event":"开海禁","ps":[{"k":"严嵩","f":2,"delta":0,"off":"户部尚书","acts":[{"r":1,"t":"揣摩"},{"r":2,"t":"收钱"},{"r":3,"t":"买户部尚书"}],"w":2},{"k":"海瑞","f":3,"delta":0,"off":"内阁首辅","acts":[{"r":1,"t":"收钱"},{"r":2,"t":"买内阁首辅"},{"r":3,"t":"上疏甲 赏"}]},{"k":"高拱","f":5,"delta":0,"off":null,"acts":[{"r":1,"t":"收钱"},{"r":2,"t":"收钱"},{"r":3,"t":"捐输"}]},{"k":"张居正","f":1,"delta":0,"off":null,"acts":[{"r":2,"t":"收钱"},{"r":3,"t":"上疏乙 罚"},{"r":4,"t":"查芸娘说没收"}]},{"k":"朱七","f":7,"delta":0,"off":null,"acts":[{"r":2,"t":"查高拱说没收、张居正说没收"},{"r":3,"t":"上疏甲 赏"},{"r":4,"t":"查芸娘说没收"}]},{"k":"芸娘","f":4,"delta":0,"off":null,"acts":[{"r":2,"t":"捐输"},{"r":3,"t":"收钱"},{"r":4,"t":"收钱"}]}],"task":{"fac":"清流","k":"充盈国库","d":"本阵营累计捐输 3 次","progress":"已捐输 2 / 3"},"xs":[{"k":"恶贪墨"},null],"pool":["浙江巡抚","锦衣卫","吏部尚书","都察院","江南织造总管","司礼监掌印"],"log":["芸娘 收了钱","朱七 查了 芸娘 的账，说他没收孝敬","张居正 查了 芸娘 的账，说他没收孝敬","第 4 轮　开海禁","圣上有意制衡，落后的一方暗中得了照应"],"notes":["第2轮 你收孝敬 +3 财富","第1轮 揣摩得知嘉靖心思之一是 恶贪墨（严惩）"],"hist":[{"r":3,"w":"朱七","o":"从严查","sg":1},{"r":3,"w":"张居正","o":"从宽查","sg":-1},{"r":3,"w":"海瑞","o":"从严查","sg":1}],"hint":["收过钱还没被查：芸娘，可能有孝敬","上轮上疏：海瑞赏，张居正罚，朱七赏"],"skill":false,"canDonate":false,"result":null},{"done":false,"r":5,"event":"毁堤淹田","ps":[{"k":"严嵩","f":-1,"delta":0,"off":"户部尚书","acts":[{"r":2,"t":"收钱"},{"r":3,"t":"买户部尚书"},{"r":4,"t":"上疏乙 罚"}],"w":3},{"k":"海瑞","f":3,"delta":0,"off":"内阁首辅","acts":[{"r":2,"t":"买内阁首辅"},{"r":3,"t":"上疏甲 赏"},{"r":4,"t":"查芸娘说没收"}]},{"k":"高拱","f":4,"delta":0,"off":null,"acts":[{"r":2,"t":"收钱"},{"r":3,"t":"捐输"},{"r":4,"t":"收钱"}]},{"k":"张居正","f":1,"delta":0,"off":null,"acts":[{"r":2,"t":"收钱"},{"r":3,"t":"上疏乙 罚"},{"r":4,"t":"查芸娘说没收"}]},{"k":"朱七","f":6,"delta":-1,"off":null,"acts":[{"r":3,"t":"上疏甲 赏"},{"r":4,"t":"查芸娘说没收"},{"r":5,"t":"上疏"}]},{"k":"芸娘","f":4,"delta":0,"off":null,"acts":[{"r":3,"t":"收钱"},{"r":4,"t":"收钱"},{"r":5,"t":"收钱"}]}],"task":{"fac":"清流","k":"充盈国库","d":"本阵营累计捐输 3 次","progress":"已捐输 2 / 3"},"xs":[{"k":"恶贪墨"},null],"pool":["浙江巡抚","锦衣卫","吏部尚书","都察院","江南织造总管","司礼监掌印"],"log":["芸娘 收了钱","朱七 押 1 声望上疏，主张密封","第 5 轮　毁堤淹田","圣上有意制衡，落后的一方暗中得了照应","高拱 贪墨被察，声望 −1"],"notes":["第4轮 你上疏主张继续禁海","第2轮 你收孝敬 +3 财富","第1轮 揣摩得知嘉靖心思之一是 恶贪墨（严惩）"],"hist":[{"r":4,"w":"严嵩","o":"继续禁海","sg":-1},{"r":3,"w":"朱七","o":"从严查","sg":1},{"r":3,"w":"张居正","o":"从宽查","sg":-1},{"r":3,"w":"海瑞","o":"从严查","sg":1}],"hint":["收过钱还没被查：高拱、芸娘，可能有孝敬","上轮上疏：严嵩罚"],"skill":false,"canDonate":false,"result":null},{"done":false,"r":6,"event":"宫中失火","ps":[{"k":"严嵩","f":1,"delta":0,"off":"户部尚书","acts":[{"r":3,"t":"买户部尚书"},{"r":4,"t":"上疏乙 罚"},{"r":5,"t":"上疏甲 赏"}],"w":4},{"k":"海瑞","f":3,"delta":0,"off":"内阁首辅","acts":[{"r":3,"t":"上疏甲 赏"},{"r":4,"t":"查芸娘说没收"},{"r":5,"t":"查高拱说收了"}]},{"k":"高拱","f":4,"delta":0,"off":null,"acts":[{"r":3,"t":"捐输"},{"r":4,"t":"收钱"},{"r":5,"t":"收钱"}]},{"k":"张居正","f":3,"delta":0,"off":null,"acts":[{"r":3,"t":"上疏乙 罚"},{"r":4,"t":"查芸娘说没收"},{"r":5,"t":"上疏甲 赏"}]},{"k":"朱七","f":9,"delta":0,"off":null,"acts":[{"r":3,"t":"上疏甲 赏"},{"r":4,"t":"查芸娘说没收"},{"r":5,"t":"上疏甲 赏"}]},{"k":"芸娘","f":5,"delta":2,"off":null,"acts":[{"r":4,"t":"收钱"},{"r":5,"t":"收钱"},{"r":6,"t":"捐输"}]}],"task":{"fac":"清流","k":"充盈国库","d":"本阵营累计捐输 3 次","progress":"已捐输 3 / 3"},"xs":[{"k":"恶贪墨"},null],"pool":["浙江巡抚","锦衣卫","吏部尚书","都察院","江南织造总管","司礼监掌印"],"log":["芸娘 捐输，声望 +2","第 6 轮　宫中失火","圣上有意制衡，落后的一方暗中得了照应","芸娘 贪墨被察，声望 −1","朱七 上疏受赏，收回押注，声望再 +2"],"notes":["第5轮 你上疏主张彻查毁堤之人","第4轮 你上疏主张继续禁海","第2轮 你收孝敬 +3 财富","第1轮 揣摩得知嘉靖心思之一是 恶贪墨（严惩）"],"hist":[{"r":5,"w":"朱七","o":"彻查毁堤之人","sg":1},{"r":5,"w":"张居正","o":"彻查毁堤之人","sg":1},{"r":5,"w":"严嵩","o":"彻查毁堤之人","sg":1},{"r":4,"w":"严嵩","o":"继续禁海","sg":-1}],"hint":["收过钱还没被查：高拱，可能有孝敬","上轮上疏：严嵩赏，张居正赏，朱七赏"],"skill":false,"canDonate":true,"result":null},{"done":false,"r":7,"event":"科场舞弊","ps":[{"k":"严嵩","f":3,"delta":0,"off":"户部尚书","acts":[{"r":4,"t":"上疏乙 罚"},{"r":5,"t":"上疏甲 赏"},{"r":6,"t":"捐输"}],"w":1},{"k":"海瑞","f":6,"delta":0,"off":"内阁首辅","acts":[{"r":4,"t":"查芸娘说没收"},{"r":5,"t":"查高拱说收了"},{"r":6,"t":"上疏乙 赏"}]},{"k":"高拱","f":6,"delta":0,"off":null,"acts":[{"r":4,"t":"收钱"},{"r":5,"t":"收钱"},{"r":6,"t":"捐输"}]},{"k":"张居正","f":5,"delta":0,"off":null,"acts":[{"r":4,"t":"查芸娘说没收"},{"r":5,"t":"上疏甲 赏"},{"r":6,"t":"上疏乙 赏"}]},{"k":"朱七","f":9,"delta":0,"off":null,"acts":[{"r":4,"t":"查芸娘说没收"},{"r":5,"t":"上疏甲 赏"},{"r":6,"t":"收钱"}]},{"k":"芸娘","f":5,"delta":0,"off":null,"acts":[{"r":4,"t":"收钱"},{"r":5,"t":"收钱"},{"r":6,"t":"捐输"}]}],"task":{"fac":"清流","k":"充盈国库","d":"本阵营累计捐输 3 次","progress":"已完成"},"xs":[{"k":"恶贪墨"},null],"pool":["浙江巡抚","锦衣卫","吏部尚书","都察院","江南织造总管","司礼监掌印"],"log":["第 7 轮　科场舞弊","清流完成了阵营任务，阵营 +6","张居正 上疏受赏，收回押注，声望再 +2","海瑞 上疏受赏，收回押注，声望再 +3","奏疏揭晓：海瑞乙，张居正乙"],"notes":["第5轮 你上疏主张彻查毁堤之人","第4轮 你上疏主张继续禁海","第2轮 你收孝敬 +3 财富","第1轮 揣摩得知嘉靖心思之一是 恶贪墨（严惩）"],"hist":[{"r":6,"w":"张居正","o":"节省开支","sg":1},{"r":6,"w":"海瑞","o":"节省开支","sg":1},{"r":5,"w":"朱七","o":"彻查毁堤之人","sg":1},{"r":5,"w":"张居正","o":"彻查毁堤之人","sg":1}],"hint":["收过钱还没被查：朱七，可能有孝敬","上轮上疏：海瑞赏，张居正赏"],"skill":false,"canDonate":false,"result":null},{"done":true,"r":7,"event":"科场舞弊","ps":[{"k":"严嵩","f":5,"delta":2,"off":"户部尚书","acts":[{"r":5,"t":"上疏甲 赏"},{"r":6,"t":"捐输"},{"r":7,"t":"上疏甲 赏"}],"fac":"清流","w":1},{"k":"海瑞","f":9,"delta":3,"off":"内阁首辅","acts":[{"r":5,"t":"查高拱说收了"},{"r":6,"t":"上疏乙 赏"},{"r":7,"t":"上疏甲 赏"}],"fac":"严党","w":1},{"k":"高拱","f":5,"delta":-1,"off":null,"acts":[{"r":5,"t":"收钱"},{"r":6,"t":"捐输"},{"r":7,"t":"收钱"}],"fac":"清流","w":3},{"k":"张居正","f":2,"delta":-3,"off":null,"acts":[{"r":5,"t":"上疏甲 赏"},{"r":6,"t":"上疏乙 赏"},{"r":7,"t":"上疏乙 罚"}],"fac":"严党","w":3},{"k":"朱七","f":11,"delta":2,"off":null,"acts":[{"r":5,"t":"上疏甲 赏"},{"r":6,"t":"收钱"},{"r":7,"t":"上疏甲 赏"}],"fac":"严党","w":3},{"k":"芸娘","f":5,"delta":0,"off":null,"acts":[{"r":5,"t":"收钱"},{"r":6,"t":"捐输"},{"r":7,"t":"收钱"}],"fac":"清流","w":3}],"task":{"fac":"清流","k":"充盈国库","d":"本阵营累计捐输 3 次","progress":"已完成"},"xs":[{"k":"恶贪墨","v":"严惩"},{"k":"国库空","v":"节流"}],"pool":["浙江巡抚","锦衣卫","吏部尚书","都察院","江南织造总管","司礼监掌印"],"log":["任务：严党 把持内阁（本阵营连续两轮结算时握有内阁首辅）完成；清流 充盈国库（本阵营累计捐输 3 次）完成","阵营：严嵩清流，海瑞严党，高拱清流，张居正严党，朱七严党，芸娘清流","嘉靖这局的心思是 恶贪墨（严惩）、国库空（节流）。","游戏结束。严党 28，清流 27。严党胜。","高拱 贪墨被察，声望 −1","朱七 上疏受赏，收回押注，声望再 +2","张居正 上疏受罚，押注没收，声望再 −2"],"notes":["第7轮 你上疏主张彻查","第5轮 你上疏主张彻查毁堤之人","第4轮 你上疏主张继续禁海","第2轮 你收孝敬 +3 财富","第1轮 揣摩得知嘉靖心思之一是 恶贪墨（严惩）"],"hist":[{"r":7,"w":"朱七","o":"彻查","sg":1},{"r":7,"w":"张居正","o":"压下","sg":-1},{"r":7,"w":"海瑞","o":"彻查","sg":1},{"r":7,"w":"严嵩","o":"彻查","sg":1}],"hint":[],"skill":false,"canDonate":false,"result":{"w":"严党","t":{"严党":28,"清流":27}}}],"art":[{"name":"海瑞","id":"P01","src":"../assets/visual/portraits/hai-rui.webp"},{"name":"高拱","id":"P02","src":"../assets/visual/portraits/gao-gong.webp"},{"name":"张居正","id":"P03","src":"../assets/visual/portraits/zhang-juzheng-v2.webp"},{"name":"徐阶","id":"P04","src":"../assets/visual/portraits/xu-jie.webp"},{"name":"严嵩","id":"P05","src":"../assets/visual/portraits/yan-song.webp"},{"name":"严世蕃","id":"P06","src":"../assets/visual/portraits/yan-shifan.webp"},{"name":"胡宗宪","id":"P07","src":"../assets/visual/portraits/hu-zongxian-v3.webp"},{"name":"吕芳","id":"P08","src":"../assets/visual/portraits/lyu-fang-v2.webp"},{"name":"杨金水","id":"P09","src":"../assets/visual/portraits/yang-jinshui-v2.webp"},{"name":"沈一石","id":"P10","src":"../assets/visual/portraits/shen-yishi-v2.webp"},{"name":"郑泌昌","id":"P11","src":"../assets/visual/portraits/zheng-michang.webp"},{"name":"何茂才","id":"P12","src":"../assets/visual/portraits/he-maocai.webp"},{"name":"朱七","id":"P13","src":"../assets/visual/portraits/zhu-qi-v3.webp"},{"name":"齐大柱","id":"P14","src":"../assets/visual/portraits/qi-dazhu-v2.webp"},{"name":"芸娘","id":"P15","src":"../assets/visual/portraits/yun-niang-v2.webp"},{"name":"赵贞吉","id":"P16","src":"../assets/visual/portraits/zhao-zhenji-v2.webp"},{"name":"李玉湖","id":"P17","src":"../assets/visual/portraits/li-yuhu-v3.webp"},{"name":"嘉靖","id":"P18","src":"../assets/visual/portraits/jiajing-v2.webp"},{"name":"改稻为桑","id":"E01","src":"../assets/visual/events/mulberry.webp"},{"name":"毁堤淹田","id":"E02","src":"../assets/visual/events/flooded-fields-v2.webp"},{"name":"倭寇犯境","id":"E03","src":"../assets/visual/events/coastal-alarm.webp"},{"name":"修宫观","id":"E04","src":"../assets/visual/events/temple.webp"},{"name":"献祥瑞","id":"E05","src":"../assets/visual/events/omen.webp"},{"name":"北边告急","id":"E06","src":"../assets/visual/events/northern-alarm.webp"},{"name":"天降瑞雪","id":"E07","src":"../assets/visual/events/first-snow.webp"},{"name":"百官行述","id":"E08","src":"../assets/visual/events/official-records.webp"},{"name":"开海禁","id":"E09","src":"../assets/visual/events/maritime-trade.webp"},{"name":"宗室请禄","id":"E10","src":"../assets/visual/events/stipends-v2.webp"},{"name":"宫中失火","id":"E11","src":"../assets/visual/events/palace-fire.webp"},{"name":"科场舞弊","id":"E12","src":"../assets/visual/events/exams-v2.webp"},{"name":"黄河决口","id":"E13","src":"../assets/visual/events/yellow-river.webp"},{"name":"边将请饷","id":"E14","src":"../assets/visual/events/frontier-pay.webp"},{"name":"京畿大旱","id":"E15","src":"../assets/visual/events/drought.webp"},{"name":"国库空","id":"X01","src":"../assets/visual/thoughts/treasury.webp"},{"name":"求长生","id":"X02","src":"../assets/visual/thoughts/longevity.webp"},{"name":"好面子","id":"X03","src":"../assets/visual/thoughts/face.webp"},{"name":"求安稳","id":"X04","src":"../assets/visual/thoughts/stability.webp"},{"name":"防边患","id":"X05","src":"../assets/visual/thoughts/border.webp"},{"name":"疑心重","id":"X06","src":"../assets/visual/thoughts/suspicion.webp"},{"name":"恶贪墨","id":"X07","src":"../assets/visual/thoughts/corruption-v2.webp"},{"name":"守祖制","id":"X08","src":"../assets/visual/thoughts/precedent.webp"},{"name":"把持内阁","id":"T01","src":"../assets/visual/tasks/cabinet.webp"},{"name":"执掌钱粮","id":"T02","src":"../assets/visual/tasks/granary.webp"},{"name":"耳目天下","id":"T03","src":"../assets/visual/tasks/dispatch.webp"},{"name":"广开财路","id":"T04","src":"../assets/visual/tasks/trade.webp"},{"name":"充盈国库","id":"T05","src":"../assets/visual/tasks/contribution.webp"},{"name":"两袖清风","id":"T06","src":"../assets/visual/tasks/salary.webp"},{"name":"内阁首辅","id":"O01","src":"../assets/visual/offices/cabinet-v2.webp"},{"name":"户部尚书","id":"O02","src":"../assets/visual/offices/revenue-v2.webp"},{"name":"吏部尚书","id":"O03","src":"../assets/visual/offices/personnel-v2.webp"},{"name":"都察院","id":"O04","src":"../assets/visual/offices/censorate-v2.webp"},{"name":"司礼监掌印","id":"O05","src":"../assets/visual/offices/seal-keeper-v3.webp"},{"name":"浙江巡抚","id":"O06","src":"../assets/visual/offices/zhejiang-v2.webp"},{"name":"江南织造总管","id":"O07","src":"../assets/visual/offices/weaving-v2.webp"},{"name":"锦衣卫","id":"O08","src":"../assets/visual/offices/guard-v2.webp"},{"name":"收钱","id":"A01","src":"../assets/visual/actions/receive-v2.webp"},{"name":"上疏","id":"A02","src":"../assets/visual/actions/memorial-v2.webp"},{"name":"查账","id":"A03","src":"../assets/visual/actions/audit-v2.webp"},{"name":"弹劾","id":"A04","src":"../assets/visual/actions/impeach-v2.webp"},{"name":"捐输","id":"A05","src":"../assets/visual/actions/donate-v2.webp"},{"name":"密奏","id":"A06","src":"../assets/visual/actions/secret-v2.webp"},{"name":"技能","id":"A07","src":"../assets/visual/actions/skill-v2.webp"},{"name":"领俸禄","id":"A08","src":"../assets/visual/actions/salary-v2.webp"},{"name":"收孝敬","id":"A09","src":"../assets/visual/actions/gift-v2.webp"},{"name":"买官","id":"A10","src":"../assets/visual/actions/buy-office-v2.webp"},{"name":"隐忍","id":"K01","src":"../assets/visual/skills/patience.webp"},{"name":"揣摩","id":"K02","src":"../assets/visual/skills/insight.webp"},{"name":"庇护","id":"K03","src":"../assets/visual/skills/shelter.webp"},{"name":"知音","id":"K04","src":"../assets/visual/skills/harmony.webp"},{"name":"营救","id":"K05","src":"../assets/visual/skills/restore.webp"},{"name":"声望","id":"R01","src":"../assets/visual/resources/fame-v2.webp"},{"name":"财富","id":"R02","src":"../assets/visual/resources/wealth.webp"},{"name":"严党","id":"F01","src":"../assets/visual/factions/yan.webp"},{"name":"清流","id":"F02","src":"../assets/visual/factions/qing.webp"},{"name":"当前回合","id":"S01","src":"../assets/visual/status/turn.webp"},{"name":"受赏","id":"S02","src":"../assets/visual/status/reward.webp"},{"name":"受罚","id":"S03","src":"../assets/visual/status/penalty.webp"},{"name":"无事","id":"S04","src":"../assets/visual/status/neutral.webp"},{"name":"朝堂","id":"D01","src":"../assets/visual/table/table.webp"},{"name":"心思牌","id":"B01","src":"../assets/visual/table/hidden.webp"},{"name":"边角","id":"U01","src":"../assets/visual/table/corner.webp"}],"people":{"海瑞":{"k":"海瑞","s":"铁面","t":"触发","d":"弹劾成功时，对方多掉 2 声望"},"高拱":{"k":"高拱","s":"裕邸旧臣","t":"触发","d":"上疏受赏时，指定另一人加 1 声望"},"张居正":{"k":"张居正","s":"隐忍","t":"主动","d":"这回合不做事，下回合连做两个动作"},"严嵩":{"k":"严嵩","s":"揣摩","t":"主动","d":"整局一次，偷看一张心思牌"},"朱七":{"k":"朱七","s":"缇骑","t":"触发","d":"查账时一次查两个人"},"芸娘":{"k":"芸娘","s":"知音","t":"主动","d":"整局一次，私下看一个人的阵营"}},"events":{"改稻为桑":{"k":"改稻为桑","A":"推行改稻为桑","B":"缓行，先保民田"},"毁堤淹田":{"k":"毁堤淹田","A":"彻查毁堤之人","B":"压下此事"},"百官行述":{"k":"百官行述","A":"从严查","B":"从宽查"},"开海禁":{"k":"开海禁","A":"开海通商","B":"继续禁海"},"宗室请禄":{"k":"宗室请禄","A":"照数拨给","B":"削减宗禄"},"宫中失火":{"k":"宫中失火","A":"立即重修","B":"节省开支"},"科场舞弊":{"k":"科场舞弊","A":"彻查","B":"压下"}},"office":{"内阁首辅":"上疏受赏时多加 1 声望","户部尚书":"每轮开始多拿 1 财富","吏部尚书":"买官职少花 1 财富","都察院":"诬告时少掉 1 声望","司礼监掌印":"被弹劾成功时少掉 1 声望","浙江巡抚":"捐输多换 1 声望","江南织造总管":"收孝敬多拿 1 财富","锦衣卫":"弹劾成功时对方多掉 1 声望"},"glossary":[{"k":"国库空","v":["开源","想多来钱，喜欢能生财的主张"],"w":["节流","想少花钱，讨厌拨银、重修、照数给钱"]},{"k":"求长生","v":["好祥瑞","喜欢贺表、祥瑞、修宫观、设坛"],"w":["求清修","嫌人扰他修道，喜欢少生事，讨厌浮夸"]},{"k":"好面子","v":["爱颂扬","喜欢歌功颂德，讨厌被人进谏"],"w":["怕丢脸","讨厌家丑外扬，喜欢压下、从宽"]},{"k":"求安稳","v":["息事宁人","喜欢压下、安抚，不想闹大"],"w":["安民为先","喜欢赈灾、修堤、为民做主"]},{"k":"防边患","v":["重兵备","喜欢增兵、拨饷"],"w":["防边将","怕边将坐大，喜欢招抚、先查军账"]},{"k":"疑心重","v":["防臣子","喜欢严查百官"],"w":["防言官","讨厌谏言和借机进言"]},{"k":"恶贪墨","v":["严惩","喜欢彻查、从严"],"w":["防经手","讨厌银子过手，喜欢先查账、地方自筹"]},{"k":"守祖制","v":["守旧例","讨厌变法，喜欢照旧给钱"],"w":["守体统","喜欢整肃纲纪，讨厌借机进言"]}],"config":{"maxRounds":10,"target":28}}</script>
+<script>
+'use strict'
+const $=key=>document.querySelector(key)
+const {frames,art,people,events,office,config,glossary}=JSON.parse($('#data').textContent)
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const data=Object.fromEntries(art.map(a=>[a.name,a]))
+const scene=$('#scene'),board=$('#board'),side=$('aside')
+const index=()=>Math.max(0,frames.findIndex((f,i)=>location.hash==='#'+(f.done?'end':f.r)))
+const img=(key,css='g',alt='')=>'<img class="'+css+'" src="'+data[key].src+'" data-art="'+data[key].id+'" alt="'+esc(alt)+'">'
+const badge=(f)=>'<span class="aff '+(f==='清流'?'up':'dn')+'">'+img(f)+' '+f+'</span>'
+const job=o=>o?'<span class="job" title="'+esc(office[o])+'">'+img(o,'g small')+o+'</span>':'<span class="muted">无官职</span>'
+const signed=d=>d>0?'+'+d:String(d).replace('-','−')
+function seat(p,pos,f,expanded=false){
+ const c=people[p.k],me=pos===0,now=me&&!f.done
+ const badgeMe=me?'<span class="mine">你</span>':''
+ const delta=p.delta?'<span class="delta '+(p.delta>0?'up':'dn')+'">本轮'+signed(p.delta)+'</span>':''
+ const face='<img class="face" src="'+data[p.k].src+'" data-art="'+data[p.k].id+'" alt="">'
+ const html='<article class="seat '+(expanded?'detail':'pos'+pos)+(now?' now':'')+'" aria-label="'+p.k+'">'+
+  '<div class="identity">'+face+'<div><div class="namebar"><h3>'+p.k+'</h3>'+badgeMe+(now?img('当前回合','g flag','当前回合'):'')+'</div>'+
+  '<div class="metas"><span class="fame">'+img('声望','g small')+'声望 <b>'+signed(p.f).replace('+','')+'</b></span>'+delta+'</div>'+
+  '<div class="facts">'+(p.fac?badge(p.fac):'')+job(p.off)+(p.w!==undefined?'<span class="wealth">'+img('财富','g small')+'财富 '+p.w+'</span>':'')+'</div></div></div>'+
+  '<div class="skill"><strong>'+c.s+'</strong><em>· '+c.t+'</em></div><div class="bio">'+esc(c.d).replaceAll('，','，<wbr>')+'</div>'+
+  '<div class="acts">'+(p.acts.map(a=>'<span class="'+(a.r===f.r?'current':'')+'"><b>'+a.r+'</b>'+esc(a.t)+'</span>').join('')||'还没行动')+'</div></article>'
+ if(!pos||expanded)return html
+ return html+'<button type="button" class="compact pos'+pos+'" data-p="'+pos+'" aria-expanded="false" aria-controls="detail">'+
+   '<span class="miniframe">'+img(p.k,'mini face')+'</span><strong>'+p.k+'</strong><span>声望 <b>'+String(p.f).replace('-','−')+'</b></span></button>'
+}
+function center(f){
+ const ev=events[f.event]
+ const hand=f.xs.map(x=>x?'<span class="known">'+img(x.k,'motive')+x.k+(x.v?'（'+x.v+'）':'')+'</span>':img('心思牌','back','扣着的心思牌')).join('')
+ return '<section id="center" aria-label="朝局事件">'+
+ '<div class="emperor"><div class="pair">'+img('嘉靖','ruler')+'<strong>嘉靖</strong><span class="round">第 '+f.r+' / '+config.maxRounds+' 轮</span></div>'+
+ '<div class="minds">'+(f.done?'':'<span>心思牌</span>')+hand+'</div></div>'+
+ '<div class="paper">'+img(f.event,'painting',f.event+'场景')+
+ '<div class="title"><span>朝局事件</span><h2>'+f.event+'</h2></div>'+
+ '<div class="options">'+[[ev.A,'甲'],[ev.B,'乙']].map(([v,k])=>'<div class="choice"><b>'+k+'</b><span>'+esc(v)+'</span></div>').join('')+'</div>'+
+ '<div class="pool"><span class="muted">官职池</span>'+(f.pool.map(job).join('')||'空')+'</div></div></section>'
+}
+function panel(f){
+ let t=f.task
+ const progress=t.progress==='已完成'?3:Number(t.progress.match(/\d+/)?.[0]||0)
+ const meter='<div aria-hidden="true">'+[1,2,3].map(n=>'<i class="'+(n<=progress?'full':'')+'"></i>').join('')+'</div>'
+ const task='<div class="task"><div class="tasktop">'+badge(t.fac)+'<span class="private">'+(f.done?'阵营任务 · 已公开':'阵营任务 · 仅己方可见')+'</span></div>'+
+  '<div class="taskbody"><div><h2>'+t.k+'</h2><p>'+esc(t.d)+'</p></div>'+img(t.k,'painting',t.k+'任务图')+'</div>'+
+  '<div class="progress">'+esc(t.progress)+meter+'</div>'+(f.done?'':'<p class="muted">你不知道谁和你同阵营</p>')+'</div>'
+ const actions=['收钱','上疏','查账','弹劾','捐输','密奏',people[f.ps[0].k].s]
+ const samples=actions.map((k,i)=>{
+  let off=(i===4&&!f.canDonate)||(i===6&&!f.skill)
+  return '<span class="action'+(off?' off':'')+(i===1?' lead':'')+(i===6?' skillact':'')+'">'+img(k)+k+(i===6&&!f.skill?' · 已用':'')+'</span>'
+ }).join('')
+ const turn='<div class="turn">'+img('当前回合')+'轮到你了，选一个动作。</div>'+
+ (f.hint.length?'<div class="hint">'+f.hint.map(h=>'<div>'+esc(h)+'</div>').join('')+'</div>':'')+
+ '<div class="actions" aria-label="动作样式，静态展示">'+samples+'</div>'
+ const scores=f.done?'<div class="scores">'+['严党','清流'].map(k=>'<span class="stat">'+badge(k)+'<b>'+f.result.t[k]+'</b></span>').join('')+'<span class="win">'+(f.result.w?f.result.w+'胜':'平局')+'</span></div>':''
+ const notes='<div class="notes"><h3>私人笔记</h3>'+(f.notes.map(n=>'<div>'+esc(n)+'</div>').join('')||'还没有笔记')+'</div>'
+ const log='<section class="panel log"><div class="flex"><h3>朝报</h3><small>公开记录 · 节选</small></div>'+f.log.map(l=>'<p>'+esc(l)+'</p>').join('')+'</section>'
+ const history=f.hist.length?'<section class="panel history"><div class="flex"><h3>上疏记录</h3><small>已揭晓 · 节选</small></div>'+f.hist.map(h=>{
+   const k=h.sg>0?'受赏':h.sg<0?'受罚':'无事'
+   return '<p><span>'+h.r+'</span><span>'+h.w+'</span><span>'+esc(h.o)+'</span><span class="award '+(h.sg>0?'up':h.sg<0?'dn':'')+'">'+img(k)+k+'</span></p>'
+ }).join('')+'</section>':''
+ return '<section class="panel personal">'+task+'<div class="actionbox">'+(f.done?scores:turn)+'</div>'+notes+'</section>'+log+history+thoughtList()
+}
+function thoughtList(){
+ const explain=glossary.map(x=>'<div class="thought">'+img(x.k,'thoughtpic')+'<div><h3>'+x.k+'</h3>'+[x.v,x.w].map(r=>'<p><b>'+esc(r[0])+'</b>　'+esc(r[1])+'</p>').join('')+'</div></div>').join('')
+ return '<details class="panel gloss"><summary>心思牌<small>8 张里藏着 2 张</small></summary><p>每张心思有两种理解，开局随机定一种。这里列出全部可能。</p>'+explain+'<p>恶贪墨两种理解都会罚本轮收孝敬的人 1 声望。</p></details>'
+}
+function show(n,save){
+ const f=frames[n]
+ if(!f)return
+ scene.selectedIndex=n
+ $('#prev').disabled=!n
+ $('#next').disabled=n===frames.length-1
+ $('#status').innerHTML=(f.done?'本局结束':'第 '+f.r+' / '+config.maxRounds+' 轮 · <span>目标 </span>'+config.target+' 声望')+' · 密封上疏'
+ board.innerHTML=[1,2,3,4].map(i=>img('边角','c'+i)).join('')+center(f)+f.ps.map((p,i)=>seat(p,i,f)).join('')+'<div id="detail"></div>'
+ side.innerHTML=panel(f)
+ if(save)try{history.replaceState(null,'','#'+(f.done?'end':f.r))}catch{}
+}
+board.onclick=e=>{
+ const b=e.target.closest('.compact')
+ if(!b)return
+ let open=b.getAttribute('aria-expanded')!=='true'
+ board.querySelectorAll('.compact').forEach(x=>x.setAttribute('aria-expanded','false'))
+ b.setAttribute('aria-expanded',String(open))
+ const n=Number(b.dataset.p),f=frames[scene.selectedIndex]
+ $('#detail').innerHTML=open?seat(f.ps[n],n,f,true):''
+}
+function scheme(night){
+ document.documentElement.classList.toggle('night',night)
+ $('#paper').textContent=night?'纸色':'夜色'
+}
+function resizeArt(small){
+ document.documentElement.classList.toggle('tight',small)
+ $('#shrink').setAttribute('aria-pressed',String(small))
+ $('#shrink').textContent=small?'大图':'小图'
+}
+$('#shrink').onclick=()=>resizeArt(!document.documentElement.classList.contains('tight'))
+resizeArt(new URLSearchParams(location.search).has('small'))
+scheme(matchMedia('(prefers-color-scheme: dark)').matches)
+$('#paper').onclick=()=>scheme(!document.documentElement.classList.contains('night'))
+const narrow=matchMedia('(max-width:480px)')
+function nameFrames(){
+ let keep=scene.selectedIndex
+ scene.innerHTML=frames.map(f=>'<option>'+(f.done?(narrow.matches?'终局 · 揭晓':'终局 · 心思揭晓'):(narrow.matches?f.r:'第 '+f.r+' 轮')+' · '+f.event)+'</option>').join('')
+ if(keep>=0)scene.selectedIndex=keep
+}
+nameFrames()
+narrow.addEventListener('change',nameFrames)
+scene.onchange=()=>show(scene.selectedIndex,true)
+$('#prev').onclick=()=>show(scene.selectedIndex-1,true)
+$('#next').onclick=()=>show(scene.selectedIndex+1,true)
+window.addEventListener('hashchange',()=>show(index(),false))
+show(index(),false)
+</script>
+</body>
+</html>

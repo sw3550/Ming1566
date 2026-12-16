@@ -22,7 +22,7 @@ export function myInfo(q) {
 
 // 轮到真人时，先出提示，然后等玩家点按钮
 export async function humanTurn(p, canDbl) {
-  await tip('turn', '你的回合', '每回合只能做一个动作。收钱攒财富，上疏争声望，查账和弹劾打击对手，捐输把财富换成声望。动作按钮上方的框列出了眼下要紧的事，拿不准时先看那里。');
+  await tip('turn', '你的回合', '每回合只能做一个动作。收钱攒财富，上疏争声望，查账和弹劾打击对手，捐输把财富换成声望。拿不准时，可以先看面板里的“眼下要紧的事”。');
   if (p.w >= Math.min(CFG.donCost, buyCost(p))) await tip('donate', '捐输和官职', '你的财富够捐输了。捐输可以花 4 财富换 2 声望，也可以花 4 财富买一个官职。开局所有官职都在池子里。每个官职给一个小好处，每人只能握一个。');
   if (p.c.t === '主动' && skillOK(p)) await tip('skill', '你的技能', '你的技能' + p.c.s + '是主动技能。' + p.c.d + '。使用它要占掉这回合的动作，按钮在动作列表的最后。');
   return new Promise(res => { S.G.pend = { p, canDbl, res }; hooks.render(); });
@@ -34,8 +34,8 @@ export const H = {
     ok: () => true,
     run: async p => {
       const v = await ask('收钱', '别人只会看到你收了钱。', [
-        { l: '领俸禄 +' + salaryAmt(p) + ' 财富', v: 's' },
-        { l: '收孝敬 +' + bribeAmt(p) + ' 财富（本轮可能被查、被弹劾）', v: 'b' },
+        { l: '领俸禄 +' + salaryAmt(p) + ' 财富', v: 's', icon: '领俸禄' },
+        { l: '收孝敬 +' + bribeAmt(p) + ' 财富（本轮可能被查、被弹劾）', v: 'b', icon: '收孝敬' },
       ], 1);
       if (!v) return false; await income(p, v === 'b'); return true;
     },
@@ -81,8 +81,10 @@ export const H = {
     ok: p => p.w >= Math.min(donCost(p), buyCost(p)),
     run: async p => {
       const G = S.G, dc = donCost(p), bc = buyCost(p);
-      const opts = [{ l: '花 ' + dc + ' 财富，声望 +' + donFame(p), v: 'd', d: p.w < dc }]
-        .concat(G.pool.map(o => ({ l: '花 ' + bc + ' 财富买 ' + o + '（' + OFF[o] + '）', v: o, d: p.w < bc })));
+      const opts = [{ l: '花 ' + dc + ' 财富，声望 +' + donFame(p), v: 'd', d: p.w < dc, icon: '捐输' }]
+        .concat(G.pool.map((o, i) => ({
+          group: i === 0 ? '买官' : '', icon: o, l: o, detail: bc + ' 财富 · ' + OFF[o], v: o, d: p.w < bc,
+        })));
       const v = await ask('捐输', '你有 ' + p.w + ' 财富。' + (p.off ? '买新官职要把 ' + p.off + ' 交回池子。' : ''), opts, 1);
       if (!v) return false;
       if (v === 'd') await donate(p); else await buy(p, v);
@@ -115,7 +117,7 @@ async function humanSkill(p, canDbl) {
   if (k === '芸娘') { const t = await askP('知音', '私下看谁的阵营？', others(p), 1); if (!t) return false; await skill(p, t); return true; }
   if (k === '李玉湖') {
     const t = await askP('营救', '给谁官职？只能给被弹劾丢了官的人。', G.ps.filter(q => !q.off && q.lostImp), 1); if (!t) return false;
-    const o = await ask('营救', '给 ' + t.c.k + ' 哪个官职？', G.pool.map(o => ({ l: o + '　' + OFF[o], v: o })), 1); if (!o) return false;
+    const o = await ask('营救', '给 ' + t.c.k + ' 哪个官职？', G.pool.map(o => ({ l: o, detail: OFF[o], v: o, icon: o })), 1); if (!o) return false;
     await skill(p, [t, o]); return true;
   }
   return false;
